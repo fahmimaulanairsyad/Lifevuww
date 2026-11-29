@@ -2906,26 +2906,48 @@ html:has(.landing-body),
     margin-bottom: 0.5rem;
 }
 
-/* 3. 3D Perspective App Window Showcase */
+/* 3. Tactical Flat App Window Showcase (Spotlight + Tab Sweep) */
 .lp-mockup-window {
     max-width: 1040px;
     margin: 40px auto 0;
     border-radius: 20px;
     background: #0c0c10;
     border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 32px 100px rgba(0, 0, 0, 0.8), 0 -1px 0 rgba(255, 255, 255, 0.18) inset, 0 0 80px rgba(16, 185, 129, 0.08);
+    box-shadow: 0 32px 100px rgba(0, 0, 0, 0.8), 0 -1px 0 rgba(255, 255, 255, 0.16) inset, 0 0 72px rgba(16, 185, 129, 0.07);
     overflow: hidden;
-    transform: perspective(1400px) rotateX(12deg) scale(0.96);
-    transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.4s ease;
+    transform: translate3d(0, 0, 0);
+    transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease, box-shadow 0.32s ease, opacity 0.45s ease;
     text-align: left;
     position: relative;
     z-index: 5;
 }
 
-.lp-mockup-window:hover,
-.lp-mockup-window.straightened {
-    transform: perspective(1400px) rotateX(0deg) scale(1);
-    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.9), 0 -1px 0 rgba(255, 255, 255, 0.22) inset, 0 0 100px rgba(16, 185, 129, 0.12);
+.lp-mockup-window::after {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: -40%;
+    width: 40%;
+    height: 2px;
+    background: linear-gradient(90deg, transparent, rgba(52, 211, 153, 0.95), transparent);
+    opacity: 0;
+    pointer-events: none;
+    z-index: 8;
+}
+
+.lp-mockup-window.is-tab-switching::after {
+    animation: lpShowcaseSweep 0.52s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
+
+@keyframes lpShowcaseSweep {
+    0% { left: -40%; opacity: 0.95; }
+    100% { left: 100%; opacity: 0; }
+}
+
+.lp-mockup-window:hover {
+    transform: translate3d(0, -3px, 0);
+    border-color: rgba(16, 185, 129, 0.32);
+    box-shadow: 0 38px 115px rgba(0, 0, 0, 0.88), 0 -1px 0 rgba(16, 185, 129, 0.32) inset, 0 0 95px rgba(16, 185, 129, 0.14);
 }
 
 .lp-window-topbar {
@@ -3408,6 +3430,29 @@ html:has(.landing-body),
     .lp-reel-section {
         padding: 0 1rem;
         margin-bottom: 3.5rem;
+    }
+    .lp-reel-section .landing-section-title {
+        font-size: clamp(1.42rem, 5.8vw, 1.85rem) !important;
+        line-height: 1.24;
+    }
+    #miniHeatTrack {
+        flex-wrap: wrap;
+    }
+    .lp-closing-cta {
+        margin: 0 1rem 3.5rem 1rem;
+        padding: 2.25rem 1.25rem;
+    }
+    .lp-closing-cta .btn-core,
+    .lp-closing-cta form {
+        width: 100%;
+        max-width: 260px;
+    }
+    .lp-closing-cta form {
+        display: flex;
+        justify-content: center;
+    }
+    .lp-closing-cta .btn-core {
+        justify-content: center;
     }
     .lp-reel-window {
         border-radius: 14px;
@@ -5073,13 +5118,58 @@ body.is-reordering-active {
     }
 }
 
+/* Auth Pages (Login & Register): Seamless Emerald Portal Entry + Mobile Clearance */
+.lv-portal-entry-veil {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    pointer-events: none;
+    opacity: 0;
+    background: radial-gradient(circle at 50% 42%, rgba(16, 185, 129, 0.72) 0%, rgba(5, 78, 53, 0.92) 45%, #07130f 82%, #09090b 100%);
+    transition: opacity 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+    will-change: opacity;
+}
+
+.lv-portal-entry-veil.is-entering {
+    opacity: 1;
+}
+
+.lv-auth-shell {
+    animation: lvAuthSettle 0.42s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes lvAuthSettle {
+    from {
+        opacity: 0;
+        transform: translate3d(0, 10px, 0);
+    }
+    to {
+        opacity: 1;
+        transform: translate3d(0, 0, 0);
+    }
+}
+
+@media (max-width: 768px), (max-height: 760px) {
+    .lv-auth-body {
+        align-items: flex-start !important;
+        padding: calc(max(16px, env(safe-area-inset-top, 16px)) + 58px) 1rem 2rem 1rem !important;
+    }
+    .lv-auth-shell {
+        margin: auto 0;
+    }
+}
+
 @media (prefers-reduced-motion: reduce) {
-    .lp-center-relic-inner { animation: none; }
+    .lp-center-relic-inner,
+    .lv-auth-shell { animation: none; }
     .lp-hand-wrap,
     .lp-center-relic-img,
     .lp-stage-aura,
     .lp-emerald-swell,
-    .lp-page-transition-veil { transition: none; }
+    .lp-page-transition-veil,
+    .lv-portal-entry-veil,
+    .lp-mockup-window { transition: none; }
     .lp-creation-stage.is-surge .lp-emerald-surge,
-    .lp-creation-stage.is-surge .lp-contact-ring { animation: none; }
+    .lp-creation-stage.is-surge .lp-contact-ring,
+    .lp-mockup-window.is-tab-switching::after { animation: none; }
 }

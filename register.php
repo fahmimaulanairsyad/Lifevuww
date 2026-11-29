@@ -87,7 +87,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha384-3B6NwesSXE7YJlcLI9RpRqGf2p/EgVH8BgoKTaUrmKNDkHPStTQ3EyoYjCGXaOTS" crossorigin="anonymous">
-    <link href="assets/css/style.css?v=20261116_01" rel="stylesheet">
+    <link href="assets/css/style.css?v=20261129_01" rel="stylesheet">
     <style>
         .password-field-wrapper { position: relative; display: flex; align-items: center; width: 100%; }
         .password-field-wrapper .form-control { padding-right: 2.5rem !important; }
@@ -113,11 +113,30 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         }
     </script>
 </head>
-<body style="background-color: var(--bg-base); display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 1.5rem; position: relative;">
+<body class="lv-auth-body" style="background-color: var(--bg-base); display: flex; align-items: center; justify-content: center; min-height: 100dvh; padding: 1.5rem; position: relative;">
     
     <!-- Interactive Antigravity Canvas & Film Grain Noise Overlay -->
     <canvas id="antigravity-canvas" class="antigravity-canvas"></canvas>
     <div class="film-grain"></div>
+    <div class="lv-portal-entry-veil" id="lvPortalEntryVeil" aria-hidden="true"></div>
+    <script>
+        (function() {
+            try {
+                if (sessionStorage.getItem('lvPortalTransition') === '1') {
+                    sessionStorage.removeItem('lvPortalTransition');
+                    var veil = document.getElementById('lvPortalEntryVeil');
+                    if (veil && !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                        veil.classList.add('is-entering');
+                        requestAnimationFrame(function() {
+                            requestAnimationFrame(function() {
+                                veil.classList.remove('is-entering');
+                            });
+                        });
+                    }
+                }
+            } catch (e) {}
+        })();
+    </script>
     <div class="cursor-dot" id="cursorDot"></div>
     <div class="cursor-ring" id="cursorRing"></div>
 
@@ -126,7 +145,7 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
         <i class="fas fa-arrow-left"></i> Kembali ke Beranda
     </a>
 
-    <div style="width: 100%; max-width: 380px; position: relative; z-index: 10;">
+    <div class="lv-auth-shell" style="width: 100%; max-width: 380px; position: relative; z-index: 10;">
         <div class="text-center mb-4">
             <a href="index.php" title="Kembali ke Beranda">
                 <img src="assets/images/logo.svg" alt="Lifevuww Logo" style="width: 44px; height: 44px; margin-bottom: 1rem;">
@@ -247,8 +266,12 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                 const dot = document.getElementById('cursorDot'), ring = document.getElementById('cursorRing');
                 if (dot && ring) {
                     let rx = window.innerWidth / 2, ry = window.innerHeight / 2, mx = rx, my = ry;
+                    dot.style.opacity = '0';
+                    ring.style.opacity = '0';
                     window.addEventListener('mousemove', e => {
                         mx = e.clientX; my = e.clientY;
+                        dot.style.opacity = '1';
+                        ring.style.opacity = '1';
                         dot.style.transform = `translate3d(${mx}px, ${my}px, 0) translate(-50%, -50%)`;
                         const card = document.querySelector('.spotlight-card');
                         if (card) {
@@ -263,6 +286,18 @@ if ($_SERVER['REQUEST_METHOD'] == 'POST') {
                         requestAnimationFrame(animRing);
                     }
                     requestAnimationFrame(animRing);
+                    document.addEventListener('pointerenter', e => {
+                        const t = e.target;
+                        if (t && typeof t.closest === 'function' && t.closest('.btn-core, a, button, input, .spotlight-card')) {
+                            ring.classList.add('magnetic');
+                        }
+                    }, true);
+                    document.addEventListener('pointerleave', e => {
+                        const t = e.target;
+                        if (t && typeof t.closest === 'function' && t.closest('.btn-core, a, button, input, .spotlight-card')) {
+                            ring.classList.remove('magnetic');
+                        }
+                    }, true);
                 }
             }
         })();

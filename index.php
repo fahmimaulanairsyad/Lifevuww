@@ -38,7 +38,7 @@ if (isset($_SESSION['user_id'])) {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha384-3B6NwesSXE7YJlcLI9RpRqGf2p/EgVH8BgoKTaUrmKNDkHPStTQ3EyoYjCGXaOTS" crossorigin="anonymous">
-    <link href="assets/css/style.css?v=20261128_05" rel="stylesheet">
+    <link href="assets/css/style.css?v=20261129_01" rel="stylesheet">
 
     <!-- Motion Libraries: GSAP via CDN -->
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
@@ -482,19 +482,19 @@ if (isset($_SESSION['user_id'])) {
             <span class="marquee-item"><img src="assets/images/badges/s_rank_sovereign.png" alt="" width="24" height="24" class="badge-pixel-icon"> S-Rank Sovereign</span>
             <span class="text-muted">✦</span>
             <!-- Duplicate for seamless infinite loop -->
-            <span class="marquee-item"><i class="fas fa-crown text-muted"></i> F-Rank Novice</span>
+            <span class="marquee-item"><img src="assets/images/badges/f_rank_novice.png" alt="" width="24" height="24" class="badge-pixel-icon"> F-Rank Novice</span>
             <span class="text-muted">✦</span>
-            <span class="marquee-item"><i class="fas fa-crown text-muted"></i> E-Rank Rookie</span>
+            <span class="marquee-item"><img src="assets/images/badges/e_rank_rookie.png" alt="" width="24" height="24" class="badge-pixel-icon"> E-Rank Rookie</span>
             <span class="text-muted">✦</span>
-            <span class="marquee-item"><i class="fas fa-compass text-accent"></i> D-Rank Explorer</span>
+            <span class="marquee-item"><img src="assets/images/badges/d_rank_explorer.png" alt="" width="24" height="24" class="badge-pixel-icon"> D-Rank Explorer</span>
             <span class="text-muted">✦</span>
-            <span class="marquee-item"><i class="fas fa-shield-alt text-info"></i> C-Rank Vanguard</span>
+            <span class="marquee-item"><img src="assets/images/badges/c_rank_vanguard.png" alt="" width="24" height="24" class="badge-pixel-icon"> C-Rank Vanguard</span>
             <span class="text-muted">✦</span>
-            <span class="marquee-item"><i class="fas fa-award text-accent"></i> B-Rank Elite</span>
+            <span class="marquee-item"><img src="assets/images/badges/b_rank_elite.png" alt="" width="24" height="24" class="badge-pixel-icon"> B-Rank Elite</span>
             <span class="text-muted">✦</span>
-            <span class="marquee-item"><i class="fas fa-dragon text-warning"></i> A-Rank Master</span>
+            <span class="marquee-item"><img src="assets/images/badges/a_rank_master.png" alt="" width="24" height="24" class="badge-pixel-icon"> A-Rank Master</span>
             <span class="text-muted">✦</span>
-            <span class="marquee-item"><i class="fas fa-medal text-warning"></i> S-Rank Sovereign</span>
+            <span class="marquee-item"><img src="assets/images/badges/s_rank_sovereign.png" alt="" width="24" height="24" class="badge-pixel-icon"> S-Rank Sovereign</span>
             <span class="text-muted">✦</span>
         </div>
     </div>
@@ -735,13 +735,20 @@ if (isset($_SESSION['user_id'])) {
             setTimeout(() => el.remove(), 900);
         }
 
-        // 1. Tab Switching Function
+        // 1. Tab Switching Function with Topbar Emerald Scan Sweep
         function switchMockTab(tabId, btn) {
             document.querySelectorAll('.lp-tab-btn').forEach(b => b.classList.remove('active'));
             document.querySelectorAll('.lp-tab-pane').forEach(p => p.classList.remove('active'));
             btn.classList.add('active');
             const pane = document.getElementById(tabId);
             if (pane) pane.classList.add('active');
+
+            const showcase = document.getElementById('lp-showcase');
+            if (showcase) {
+                showcase.classList.remove('is-tab-switching');
+                void showcase.offsetWidth;
+                showcase.classList.add('is-tab-switching');
+            }
         }
 
         // 2. Tab 1: Multi-Count Stepper & Single-Click Habit Simulation
@@ -1068,6 +1075,7 @@ if (isset($_SESSION['user_id'])) {
                     }, 820);
 
                     setTimeout(() => {
+                        try { sessionStorage.setItem('lvPortalTransition', '1'); } catch (err) {}
                         window.location.href = targetHref;
                     }, 1150);
                 });
@@ -1163,28 +1171,36 @@ if (isset($_SESSION['user_id'])) {
             requestAnimationFrame(frameLoop);
         })();
 
-        // 8. GSAP 3D Scroll Scrub on App Mockup (Native Scroll Friendly)
-        (function initGsapScrub() {
+        // 8. Tactical Spotlight Rim Tracking & Quick Portal Auth Links (Flat, zero skew)
+        (function initShowcaseAndSpotlight() {
             const canHover = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
             const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-            if (!canHover || reduceMotion) return;
 
-            if (typeof gsap !== 'undefined' && typeof ScrollTrigger !== 'undefined') {
-                gsap.registerPlugin(ScrollTrigger);
-                gsap.fromTo("#lp-showcase",
-                    { transform: "perspective(1400px) rotateX(12deg) scale(0.96)" },
-                    {
-                        transform: "perspective(1400px) rotateX(0deg) scale(1)",
-                        ease: "power2.out",
-                        scrollTrigger: {
-                            trigger: "#lp-showcase",
-                            start: "top 80%",
-                            end: "top 45%",
-                            scrub: 1
-                        }
-                    }
-                );
+            if (canHover) {
+                document.querySelectorAll('.spotlight-card').forEach(card => {
+                    card.addEventListener('mousemove', e => {
+                        const rect = card.getBoundingClientRect();
+                        card.style.setProperty('--mouse-x', (e.clientX - rect.left) + 'px');
+                        card.style.setProperty('--mouse-y', (e.clientY - rect.top) + 'px');
+                    }, { passive: true });
+                });
             }
+
+            // Smooth quick emerald veil for direct auth links (navbar & closing CTA)
+            const veil = document.getElementById('lpPageTransitionVeil');
+            document.querySelectorAll('a[href="register.php"], a[href="login.php"]').forEach(link => {
+                if (link.id === 'btnMulaiPetualangan') return;
+                link.addEventListener('click', e => {
+                    if (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                    const href = link.getAttribute('href');
+                    if (!href) return;
+                    try { sessionStorage.setItem('lvPortalTransition', '1'); } catch (err) {}
+                    if (reduceMotion || !veil) return;
+                    e.preventDefault();
+                    veil.classList.add('is-active');
+                    setTimeout(() => { window.location.href = href; }, 220);
+                });
+            });
         })();
 
         // 8.5. Motion Reel Interactive Player Controls & Viewport Optimizer
