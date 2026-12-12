@@ -89,9 +89,8 @@ if (isset($_SESSION['user_id'])) {
         <!-- Center Nav Anchor Links (Hidden on < 768px) -->
         <ul class="lp-nav-links d-none d-md-flex">
             <li><a href="#lp-showcase" class="lp-nav-link">Simulasi Live</a></li>
-            <li><a href="#lp-reel" class="lp-nav-link">Teaser 15s</a></li>
-            <li><a href="#lp-bento" class="lp-nav-link">Fitur RPG</a></li>
             <li><a href="#lp-ranks" class="lp-nav-link">Sistem Rank</a></li>
+            <li><a href="#lp-bento" class="lp-nav-link">Fitur RPG</a></li>
         </ul>
 
         <!-- Right CTA Buttons -->
@@ -119,7 +118,7 @@ if (isset($_SESSION['user_id'])) {
             </h1>
 
             <p class="lp-hero-subtitle">
-                Ubah rutinitas harianmu menjadi petualangan level-up. Raih kendali atas disiplinmu, kalahkan Boss Quest, dan bangun karakter terbaikmu.
+                Ubah rutinitas harian jadi misi RPG. Kalahkan Boss Quest dan naikkan levelmu.
             </p>
 
             <div class="lp-cta-group">
@@ -169,7 +168,6 @@ if (isset($_SESSION['user_id'])) {
                     <span class="lp-dot red"></span>
                     <span class="lp-dot yellow"></span>
                     <span class="lp-dot green"></span>
-                    <span class="text-muted ms-2 font-mono d-none d-sm-inline" style="font-size: 0.7rem;">lifevuww-os // v2.0</span>
                 </div>
 
                 <!-- 3 Interactive Tabs -->
@@ -245,7 +243,7 @@ if (isset($_SESSION['user_id'])) {
                                     </div>
                                 </div>
                                 <div class="text-muted mt-3" style="font-size: 0.7rem;">
-                                    <i class="fas fa-info-circle me-1"></i> Klik kebiasaan atau tombol stepper [ - ] [ + ] di atas untuk menguji penambahan EXP & Gold secara real-time.
+                                    <i class="fas fa-info-circle me-1"></i> Coba klik kebiasaan atau tombol [ - ] [ + ] untuk uji EXP & Gold.
                                 </div>
                             </div>
                         </div>
@@ -333,10 +331,9 @@ if (isset($_SESSION['user_id'])) {
                         </div>
 
                         <div class="col-md-6">
-                            <span class="badge-status accent font-mono mb-2" style="font-size: 0.68rem;">Pohon Atribut Karakter</span>
-                            <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: 0.5rem;">Latih Atribut & Perluas Radar</h3>
+                            <h3 style="font-size: 1.15rem; font-weight: 600; margin-bottom: 0.4rem;">Latih Atribut & Perluas Radar</h3>
                             <p class="text-secondary mb-3" style="font-size: 0.8rem; line-height: 1.5;">
-                                Klik tombol di bawah untuk menyimulasikan latihan. Setiap aksi menambah EXP dan memperlebar matriks radar kehidupanmu secara langsung:
+                                Klik latihan di bawah untuk melihat radar karaktermu berkembang langsung.
                             </p>
 
                             <div class="d-flex flex-column gap-2">
@@ -499,53 +496,6 @@ if (isset($_SESSION['user_id'])) {
         </div>
     </div>
 
-    <!-- 3.5. 15-Second High-Octane Motion Reel Showcase -->
-    <section class="lp-reel-section" id="lp-reel">
-        <div class="text-center mb-4">
-            <span class="badge-status accent font-mono mb-2" style="font-size: 0.72rem; padding: 0.28rem 0.75rem; border-radius: 999px;">
-                <i class="fas fa-play me-1"></i> 15-SECOND HIGH-OCTANE REEL
-            </span>
-            <h2 class="landing-section-title" style="font-size: 2rem; font-weight: 700; letter-spacing: -0.02em; margin-bottom: 0.4rem;">
-                Aksi Gamifikasi Produktivitas dalam 15 Detik
-            </h2>
-            <p class="text-muted" style="font-size: 0.88rem; max-width: 600px; margin: 0 auto;">
-                Dari rentetan streak habit, radar 5 pilar karakter, lorong misi 3D, hingga kenaikan gelar RPG.
-            </p>
-        </div>
-
-        <div class="lp-reel-window spotlight-card">
-            <!-- Window Topbar with Interactive Player Controls -->
-            <div class="lp-window-topbar">
-                <div class="lp-window-dots">
-                    <span class="lp-dot red"></span>
-                    <span class="lp-dot yellow"></span>
-                    <span class="lp-dot green"></span>
-                    <span class="text-muted ms-2 font-mono d-none d-sm-inline" style="font-size: 0.7rem;" id="lpReelTopbarLabel">lifevuww-reel-15s // 120-bpm</span>
-                </div>
-                <div class="lp-reel-controls">
-                    <button type="button" class="lp-reel-btn lp-reel-duration-btn active" id="btnReel15" onclick="switchReelDuration('15s', this)" title="Versi 15 detik">
-                        <i class="fas fa-bolt text-accent"></i> <span>15s Cut</span>
-                    </button>
-                    <button type="button" class="lp-reel-btn lp-reel-duration-btn" id="btnReel30" onclick="switchReelDuration('30s', this)" title="Versi 30 detik">
-                        <i class="fas fa-film text-warning"></i> <span>30s Cut</span>
-                    </button>
-                    <button type="button" class="lp-reel-btn" id="btnReelReplay" onclick="replayReel()" title="Putar ulang animasi dari frame 0.00s">
-                        <i class="fas fa-redo-alt"></i> <span>Replay</span>
-                    </button>
-                    <button type="button" class="lp-reel-btn" id="btnReelFullscreen" onclick="toggleReelFullscreen()" title="Layar Penuh (1920x1080)">
-                        <i class="fas fa-expand"></i> <span>Fullscreen</span>
-                    </button>
-                </div>
-            </div>
-
-            <!-- Player Body (16:9) -->
-            <div class="lp-reel-body" id="lpReelBody">
-                <button type="button" class="reel-fs-exit-floating" onclick="exitReelFullscreenAll()" aria-label="Keluar dari layar penuh">← Kembali</button>
-                <iframe id="lpReelIframe" src="assets/reel-15s.html?v=20261031_03" allow="autoplay; fullscreen" allowfullscreen="true" title="Lifevuww 15s High-Octane Motion Reel"></iframe>
-            </div>
-        </div>
-    </section>
-
     <!-- 4. Re-Engineered Bento Grid with Living Micro-UI Illustrations -->
     <section class="landing-bento-grid" id="lp-bento">
         <!-- Bento Card 1: 7 Ranks (Span 7) -->
@@ -571,12 +521,9 @@ if (isset($_SESSION['user_id'])) {
                     </div>
                 </div>
 
-                <div class="landing-bento-icon text-accent">
-                    <i class="fas fa-crown"></i>
-                </div>
                 <h3 class="landing-bento-title">7 Tingkatan Gelar & Level Up</h3>
                 <p class="landing-bento-desc">
-                    Mulai dari F-Rank Novice hingga S-Rank Sovereign. Setiap kebiasaan positif yang kamu selesaikan menambah akumulasi EXP, menaikkan tingkat karakter, dan membuka rank baru.
+                    Naik dari F-Rank Novice ke S-Rank Sovereign lewat akumulasi EXP harian.
                 </p>
             </div>
         </div>
@@ -597,12 +544,9 @@ if (isset($_SESSION['user_id'])) {
                     </div>
                 </div>
 
-                <div class="landing-bento-icon text-accent">
-                    <i class="fas fa-brain"></i>
-                </div>
                 <h3 class="landing-bento-title">5 Atribut Radar Kehidupan</h3>
                 <p class="landing-bento-desc">
-                    Kebiasaanmu dipetakan ke 5 pilar karakter: Intelligence, Physical, Wealth, Health, dan Social yang divisualisasikan dalam bentuk poligon radar taktis.
+                    Petakan kebiasaan ke 5 pilar: Intelligence, Physical, Wealth, Health, dan Social.
                 </p>
             </div>
         </div>
@@ -625,12 +569,9 @@ if (isset($_SESSION['user_id'])) {
                     </div>
                 </div>
 
-                <div class="landing-bento-icon text-danger">
-                    <i class="fas fa-heartbeat"></i>
-                </div>
                 <h3 class="landing-bento-title">Konsekuensi Nyata & Sistem HP</h3>
                 <p class="landing-bento-desc">
-                    Aktivitas yang terlewat dapat mengurangi HP. Jika HP habis, karaktermu dipulihkan tanpa kehilangan EXP atau level. Mulai lagi dengan satu langkah kecil.
+                    Kebiasaan terlewat mengurangi HP, tapi EXP dan levelmu tetap aman.
                 </p>
             </div>
         </div>
@@ -662,12 +603,9 @@ if (isset($_SESSION['user_id'])) {
                     </div>
                 </div>
 
-                <div class="landing-bento-icon text-warning">
-                    <i class="fas fa-fire"></i>
-                </div>
                 <h3 class="landing-bento-title">Streak Multiplier & Toko Hadiah</h3>
                 <p class="landing-bento-desc">
-                    Jaga konsistensi harianmu untuk membuka multiplier hingga 1.5x EXP & Gold. Tukarkan Gold di Toko untuk ramuan pemulih HP, perisai Streak Freeze, atau hadiah impianmu.
+                    Jaga streak untuk bonus hingga 1.5x EXP & Gold, lalu tukarkan di Toko.
                 </p>
             </div>
         </div>
@@ -675,12 +613,11 @@ if (isset($_SESSION['user_id'])) {
 
     <!-- 5. Closing CTA Section -->
     <section class="lp-closing-cta spotlight-card holo-card" id="lp-cta">
-        <span class="badge-status accent font-mono mb-3" style="font-size: 0.74rem;">MULAI PETUALANGAN</span>
         <h2 class="lp-closing-title">
             Siap Mengubah Hidupmu Menjadi Petualangan?
         </h2>
         <p class="lp-closing-desc">
-            Bangun karakter terkuatmu mulai hari ini. Gratis, tanpa kartu kredit, dan langsung bisa dicoba dalam mode demo tamu.
+            Gratis tanpa kartu kredit, atau langsung coba lewat akun demo.
         </p>
         <div class="d-flex justify-content-center gap-2 flex-wrap">
             <a href="register.php" class="btn-core btn-primary" style="padding: 0.75rem 1.6rem; font-size: 0.9rem; border-radius: 999px;">
