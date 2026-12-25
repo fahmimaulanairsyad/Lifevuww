@@ -38,11 +38,13 @@ if (isset($_SESSION['user_id'])) {
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Syne:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha384-3B6NwesSXE7YJlcLI9RpRqGf2p/EgVH8BgoKTaUrmKNDkHPStTQ3EyoYjCGXaOTS" crossorigin="anonymous">
-    <link href="assets/css/style.css?v=20261129_01" rel="stylesheet">
+    <link href="assets/css/style.css?v=20261225_02" rel="stylesheet">
 
-    <!-- Motion Libraries: GSAP via CDN -->
+    <!-- Motion Stack: GSAP + ScrollTrigger + Lenis + Motion -->
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+    <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
+    <script defer src="assets/js/lv-motion.js?v=20261225_02"></script>
     <!-- Confetti library for Interactive Preview -->
     <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" integrity="sha384-HAH79XdRvHr6axVGh4xQWVCp14kcd32bNk4Xu0sHDHtFQ42n6BAM8ykvB47dGz6D" crossorigin="anonymous"></script>
 
@@ -53,6 +55,10 @@ if (isset($_SESSION['user_id'])) {
             var root = document.documentElement;
             if (isMobile) { root.classList.add('is-mobile'); } else { root.classList.add('is-desktop'); }
             if (isCap) { root.classList.add('is-apk'); }
+            if (!window.matchMedia || !window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+                root.classList.add('lv-gsap-pending');
+                setTimeout(function() { root.classList.remove('lv-gsap-pending'); }, 900);
+            }
         })();
 
         if ('serviceWorker' in navigator) {
@@ -660,6 +666,9 @@ if (isset($_SESSION['user_id'])) {
             document.getElementById('mockGold').textContent = mockGold;
             document.getElementById('mockHp').textContent = mockHp;
             document.getElementById('mockLevel').textContent = mockLevel;
+            if (window.LVMotion) {
+                window.LVMotion.springPulse(document.querySelector('.lp-mock-capsule'), 1.055);
+            }
         }
 
         function spawnCombatText(x, y, textHtml) {
@@ -678,7 +687,10 @@ if (isset($_SESSION['user_id'])) {
             document.querySelectorAll('.lp-tab-pane').forEach(p => p.classList.remove('active'));
             btn.classList.add('active');
             const pane = document.getElementById(tabId);
-            if (pane) pane.classList.add('active');
+            if (pane) {
+                pane.classList.add('active');
+                if (window.LVMotion) window.LVMotion.revealTabPane(pane);
+            }
 
             const showcase = document.getElementById('lp-showcase');
             if (showcase) {
@@ -1138,267 +1150,6 @@ if (isset($_SESSION['user_id'])) {
                     setTimeout(() => { window.location.href = href; }, 220);
                 });
             });
-        })();
-
-        // 8.5. Motion Reel Interactive Player Controls & Viewport Optimizer
-        function switchReelDuration(duration, btn) {
-            const iframe = document.getElementById('lpReelIframe');
-            const label = document.getElementById('lpReelTopbarLabel');
-            const navLink = document.querySelector('.lp-nav-link[href="#lp-reel"]');
-            if (!iframe) return;
-
-            document.querySelectorAll('.lp-reel-duration-btn').forEach(b => b.classList.remove('active'));
-            if (btn) btn.classList.add('active');
-
-            // Cache-buster: pastikan HP memuat versi reel terbaru, bukan salinan lama
-            const reelVer = '20261031_03';
-            const targetSrc = (duration === '30s') ? `assets/reel-30s.html?v=${reelVer}` : `assets/reel-15s.html?v=${reelVer}`;
-            if (iframe.getAttribute('src') !== targetSrc) {
-                iframe.src = targetSrc;
-            } else {
-                replayReel();
-            }
-
-            if (label) {
-                label.textContent = `lifevuww-reel-${duration} // 120-bpm`;
-            }
-            if (navLink) {
-                navLink.textContent = `Teaser ${duration}`;
-            }
-        }
-
-        function replayReel() {
-            const iframe = document.getElementById('lpReelIframe');
-            if (!iframe) return;
-            try {
-                if (iframe.contentWindow) {
-                    iframe.contentWindow.postMessage({ type: 'REEL_RESTART' }, '*');
-                }
-            } catch (e) {
-                iframe.src = iframe.src;
-            }
-        }
-
-        function toggleReelFullscreen() {
-            const reelWindow = document.querySelector('.lp-reel-window');
-            const container = document.getElementById('lpReelBody');
-            const iframe = document.getElementById('lpReelIframe');
-            const elem = container || iframe;
-            if (!elem) return;
-
-            // Check if already in CSS fallback fullscreen
-            if (reelWindow && reelWindow.classList.contains('is-css-fullscreen')) {
-                reelWindow.classList.remove('is-css-fullscreen');
-                clearReelFullscreenHistory();
-                updateReelFullscreenState();
-                notifyReelResize();
-                return;
-            }
-
-            const isNativeFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
-
-            if (!isNativeFs) {
-                let reqPromise = null;
-                try {
-                    if (elem.requestFullscreen) {
-                        reqPromise = elem.requestFullscreen();
-                    } else if (elem.webkitRequestFullscreen) {
-                        reqPromise = elem.webkitRequestFullscreen();
-                    } else if (elem.mozRequestFullScreen) {
-                        reqPromise = elem.mozRequestFullScreen();
-                    } else if (elem.msRequestFullscreen) {
-                        reqPromise = elem.msRequestFullscreen();
-                    } else if (iframe && iframe.requestFullscreen) {
-                        reqPromise = iframe.requestFullscreen();
-                    } else {
-                        enableCssFullscreen(reelWindow);
-                        return;
-                    }
-
-                    if (reqPromise && typeof reqPromise.then === 'function') {
-                        reqPromise.then(() => {
-                            pushReelFullscreenHistory();
-                        }).catch(() => {
-                            enableCssFullscreen(reelWindow);
-                        });
-                    } else {
-                        pushReelFullscreenHistory();
-                    }
-                } catch (e) {
-                    enableCssFullscreen(reelWindow);
-                }
-            } else {
-                try {
-                    if (document.exitFullscreen) {
-                        document.exitFullscreen();
-                    } else if (document.webkitExitFullscreen) {
-                        document.webkitExitFullscreen();
-                    } else if (document.mozCancelFullScreen) {
-                        document.mozCancelFullScreen();
-                    } else if (document.msExitFullscreen) {
-                        document.msExitFullscreen();
-                    }
-                    clearReelFullscreenHistory();
-                } catch (e) {
-                    if (reelWindow) reelWindow.classList.remove('is-css-fullscreen');
-                    clearReelFullscreenHistory();
-                    updateReelFullscreenState();
-                    notifyReelResize();
-                }
-            }
-        }
-
-        /* ===== Riwayat fullscreen: tombol Back bawaan HP keluar dari fullscreen ===== */
-        function pushReelFullscreenHistory() {
-            if (window.lvReelFsPushed) return;
-            try {
-                history.pushState({ lvReelFullscreen: true }, '');
-                window.lvReelFsPushed = true;
-            } catch (e) {
-                window.lvReelFsPushed = false;
-            }
-        }
-
-        function clearReelFullscreenHistory() {
-            if (!window.lvReelFsPushed) return;
-            window.lvReelFsPushed = false;
-            // Hanya pop jika entri aktif masih milik kita (state belum terkonsumsi aliran lain)
-            if (history.state && history.state.lvReelFullscreen) {
-                try { history.back(); } catch (e) {}
-            }
-        }
-
-        function isReelFullscreenActive() {
-            const reelWindow = document.querySelector('.lp-reel-window');
-            const isNativeFs = !!(document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement);
-            const isCssFs = !!(reelWindow && reelWindow.classList.contains('is-css-fullscreen'));
-            return isNativeFs || isCssFs;
-        }
-
-        // Dipakai tombol melayang "← Kembali" di dalam player reel
-        function exitReelFullscreenAll() {
-            const reelWindow = document.querySelector('.lp-reel-window');
-            try {
-                if (document.fullscreenElement || document.webkitFullscreenElement || document.mozFullScreenElement || document.msFullscreenElement) {
-                    if (document.exitFullscreen) {
-                        document.exitFullscreen();
-                    } else if (document.webkitExitFullscreen) {
-                        document.webkitExitFullscreen();
-                    } else if (document.mozCancelFullScreen) {
-                        document.mozCancelFullScreen();
-                    } else if (document.msExitFullscreen) {
-                        document.msExitFullscreen();
-                    }
-                }
-            } catch (e) {}
-            if (reelWindow && reelWindow.classList.contains('is-css-fullscreen')) {
-                reelWindow.classList.remove('is-css-fullscreen');
-                updateReelFullscreenState();
-                notifyReelResize();
-            }
-            clearReelFullscreenHistory();
-        }
-
-        window.addEventListener('popstate', function(e) {
-            if (isReelFullscreenActive()) {
-                // State history sudah dikonsumsi oleh tombol Back: cukup keluar fullscreen
-                window.lvReelFsPushed = false;
-                const reelWindow = document.querySelector('.lp-reel-window');
-                try {
-                    if (document.fullscreenElement || document.webkitFullscreenElement) {
-                        if (document.exitFullscreen) document.exitFullscreen();
-                        else if (document.webkitExitFullscreen) document.webkitExitFullscreen();
-                    }
-                } catch (err) {}
-                if (reelWindow && reelWindow.classList.contains('is-css-fullscreen')) {
-                    reelWindow.classList.remove('is-css-fullscreen');
-                    updateReelFullscreenState();
-                    notifyReelResize();
-                }
-            }
-        });
-
-        function enableCssFullscreen(reelWindow) {
-            if (!reelWindow) return;
-            reelWindow.classList.add('is-css-fullscreen');
-            pushReelFullscreenHistory();
-            updateReelFullscreenState();
-            notifyReelResize();
-        }
-
-        function notifyReelResize() {
-            const iframe = document.getElementById('lpReelIframe');
-            if (iframe && iframe.contentWindow) {
-                try {
-                    iframe.contentWindow.dispatchEvent(new Event('resize'));
-                    iframe.contentWindow.postMessage({ type: 'REEL_RESIZE' }, '*');
-                } catch (e) {}
-            }
-        }
-
-        document.addEventListener('fullscreenchange', updateReelFullscreenState);
-        document.addEventListener('webkitfullscreenchange', updateReelFullscreenState);
-        document.addEventListener('keydown', function(e) {
-            if (e.key === 'Escape' || e.key === 'Esc') {
-                const reelWindow = document.querySelector('.lp-reel-window');
-                if (reelWindow && reelWindow.classList.contains('is-css-fullscreen')) {
-                    reelWindow.classList.remove('is-css-fullscreen');
-                    clearReelFullscreenHistory();
-                    updateReelFullscreenState();
-                    notifyReelResize();
-                }
-            }
-        });
-
-        function updateReelFullscreenState() {
-            const btn = document.getElementById('btnReelFullscreen');
-            const reelWindow = document.querySelector('.lp-reel-window');
-            const isNativeFs = !!(document.fullscreenElement || document.webkitFullscreenElement);
-            const isCssFs = !!(reelWindow && reelWindow.classList.contains('is-css-fullscreen'));
-
-            // Tombol Back fisik Android saat native fullscreen keluar fullscreen TANPA
-            // memicu popstate, sehingga entri pushState palsu tertinggal dan Back
-            // berikutnya terasa "mati". Buang entri tersebut tepat di sini.
-            if (!isNativeFs && !isCssFs && window.lvReelFsPushed) {
-                window.lvReelFsPushed = false;
-                if (history.state && history.state.lvReelFullscreen) {
-                    try { history.back(); } catch (e) {}
-                }
-            }
-
-            if (!btn) return;
-            const isFs = isNativeFs || isCssFs;
-            const icon = btn.querySelector('i');
-            const span = btn.querySelector('span');
-            if (icon) icon.className = isFs ? 'fas fa-compress' : 'fas fa-expand';
-            if (span) span.textContent = isFs ? 'Exit' : 'Fullscreen';
-        }
-
-        (function initReelViewportObserver() {
-            const reelSection = document.getElementById('lp-reel');
-            const iframe = document.getElementById('lpReelIframe');
-            if (!reelSection || !iframe) return;
-
-            function sendReelMsg(action) {
-                try {
-                    if (iframe && iframe.contentWindow) {
-                        iframe.contentWindow.postMessage({ type: action }, '*');
-                    }
-                } catch (e) {}
-            }
-
-            if ('IntersectionObserver' in window) {
-                const observer = new IntersectionObserver((entries) => {
-                    entries.forEach(entry => {
-                        if (entry.isIntersecting) {
-                            sendReelMsg('REEL_PLAY');
-                        } else {
-                            sendReelMsg('REEL_PAUSE');
-                        }
-                    });
-                }, { threshold: 0.15 });
-                observer.observe(reelSection);
-            }
         })();
 
         // 9. Antigravity Stardust Canvas
