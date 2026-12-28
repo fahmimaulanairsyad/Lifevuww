@@ -103,6 +103,13 @@ try:
     dashboard=request('pages/dashboard.php',{'dismiss_recovery':1})
     assert 'id="recovery-title"' not in dashboard
     print('PASS: rollover failure shows recovery, daily dismissal persists')
+    fixture('legacy_attributes',account['uid'])
+    journey=request('pages/journey.php')
+    skills=request('pages/skills.php')
+    for category,count in [('Health',100),('Intelligence',54),('Wealth',12),('Social',5),('Physical',4)]:
+        assert re.search(r'aria-label="[^"\n]*, '+category+r', [^"\n]*, '+str(count)+r' aktivitas"',journey),(category,'wrong Journey count')
+        assert re.search(r'class="data-title"[^>]*>\s*'+category+r'</div>\s*<div[^>]*>\s*'+str(count)+r'x aktivitas selesai',skills),(category,'wrong Skills count')
+    print('PASS: Journey and Skills agree on all five screenshot values despite conflicting legacy labels')
 finally:
     fixture('cleanup',account['uid'])
     print('Fixture account and related rows removed')

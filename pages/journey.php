@@ -85,7 +85,7 @@ $goalsStmt=$pdo->prepare('SELECT * FROM life_goals WHERE user_id=? ORDER BY goal
 $habitsStmt=$pdo->prepare('SELECT habit_id,habit_name FROM habits WHERE user_id=?');$habitsStmt->execute([$uid]);$habits=$habitsStmt->fetchAll();
 $questsStmt=$pdo->prepare('SELECT quest_id,quest_name FROM quests WHERE user_id=?');$questsStmt->execute([$uid]);$quests=$questsStmt->fetchAll();
 $breakStmt=$pdo->prepare('SELECT * FROM planned_breaks WHERE user_id=? AND end_date>=CURDATE() ORDER BY start_date');$breakStmt->execute([$uid]);$breaks=$breakStmt->fetchAll();
-$regionStmt=$pdo->prepare('SELECT skill_type,progress FROM skills WHERE user_id=?');$regionStmt->execute([$uid]);$regionProgress=$regionStmt->fetchAll(PDO::FETCH_KEY_PAIR);
+$regionProgress=get_user_attribute_progress($pdo,$uid);
 $worldRegions=game_world()['regions'];
 $selectedRegionKey=(string)($_GET['region']??array_key_first($worldRegions));
 if(!isset($worldRegions[$selectedRegionKey]))$selectedRegionKey=array_key_first($worldRegions);

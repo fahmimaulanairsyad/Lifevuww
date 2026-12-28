@@ -18,6 +18,11 @@ if($action==='state') {
     $m=$pdo->prepare('SELECT m.milestone_id,m.completed FROM goal_milestones m JOIN life_goals g ON g.goal_id=m.goal_id WHERE g.user_id=? ORDER BY m.milestone_id');$m->execute([$uid]);
     $f=$pdo->prepare('SELECT COUNT(*) FROM goal_focus_sessions WHERE user_id=?');$f->execute([$uid]);
     echo json_encode(['user'=>$u->fetch(),'milestones'=>$m->fetchAll(),'focus_count'=>(int)$f->fetchColumn()]);
+} elseif($action==='legacy_attributes') {
+    foreach([1=>12,2=>54,3=>4,4=>100,5=>5] as $skillId=>$count) {
+        $pdo->prepare("INSERT INTO skills(user_id,skill_id,skill_name,skill_type,progress) VALUES (?,?,'Legacy','Wealth',?) ON DUPLICATE KEY UPDATE skill_type='Wealth',progress=VALUES(progress)")->execute([$uid,$skillId,$count]);
+    }
+    echo 'ok';
 } elseif($action==='expire_quest') {
     $pdo->prepare("INSERT INTO quests(user_id,quest_name,difficulty,start_date,end_date,duration_days,exp_reward,status,category) VALUES (?,'Expired fixture','Easy',DATE_SUB(CURDATE(),INTERVAL 8 DAY),DATE_SUB(CURDATE(),INTERVAL 1 DAY),7,5,'In Progress','Intelligence')")->execute([$uid]);
     $pdo->prepare("INSERT INTO quests(user_id,quest_name,difficulty,start_date,end_date,duration_days,exp_reward,status,category) VALUES (?,'Available fixture','Easy',CURDATE(),DATE_ADD(CURDATE(),INTERVAL 7 DAY),7,5,'In Progress','Intelligence')")->execute([$uid]);

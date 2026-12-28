@@ -13,6 +13,20 @@ function game_world_label(string $group, string $key): string {
     return game_world()[$group][$key] ?? $key;
 }
 
+function game_attribute_progress(array $skillRows): array {
+    $byId=[];
+    foreach($skillRows as $row) $byId[(int)($row['skill_id']??0)]=max(0,(int)($row['progress']??0));
+    $progress=[];
+    foreach(game_categories() as $category=>$info) $progress[$category]=$byId[$info['id']]??0;
+    return $progress;
+}
+
+function get_user_attribute_progress(PDO $pdo,int $userId): array {
+    $stmt=$pdo->prepare('SELECT skill_id,progress FROM skills WHERE user_id=?');
+    $stmt->execute([$userId]);
+    return game_attribute_progress($stmt->fetchAll(PDO::FETCH_ASSOC));
+}
+
 function game_world_visual_state(int $progress): string {
     $progress=max(0,$progress);
     if($progress>=5) return 'flourishing';

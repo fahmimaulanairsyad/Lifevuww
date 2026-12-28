@@ -126,21 +126,10 @@ require_once __DIR__ . '/../includes/header.php';
 
 // Ambil data progres skill berdasarkan kategori (1 query tunggal)
 $categories = ['Intelligence', 'Physical', 'Health', 'Wealth', 'Social'];
-$stat_data = array_fill_keys($categories, 0);
-$maxProgress = 0;
-
-$stmt = $pdo->prepare("SELECT skill_id, progress FROM skills WHERE user_id = ?");
-$stmt->execute([$_SESSION['user_id']]);
-$userSkills = $stmt->fetchAll(PDO::FETCH_KEY_PAIR);
-
-foreach ($categories as $category) {
-    $skillId = skill_id_for_category($category)[0];
-    $progress = (int) ($userSkills[$skillId] ?? 0);
-    $stat_data[$category] = $progress;
-    if ($progress > $maxProgress) {
-        $maxProgress = $progress;
-    }
-}
+$attributeProgress=get_user_attribute_progress($pdo,(int)$_SESSION['user_id']);
+$stat_data=[];
+foreach($categories as $category) $stat_data[$category]=$attributeProgress[$category];
+$maxProgress=max($stat_data);
 
 // Urutkan tampilan stat dari level tertinggi ke terendah untuk list
 $sorted_stats = $stat_data;
