@@ -616,8 +616,8 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
             <div class="filter-sort-wrap">
                 <label for="sortQuests" class="text-muted" style="font-size: 0.74rem; white-space: nowrap;"><i class="fas fa-sort me-1"></i>Urutkan:</label>
-                <select id="sortQuests" class="form-select form-select-sm font-mono" style="font-size: 0.76rem; width: auto; padding-right: 1.75rem; background-color: var(--bg-surface-hover); border-color: var(--border-hairline);">
-                    <option value="default">Prioritas Kustom (Pin &amp; Geser)</option>
+                <select id="sortQuests" class="form-select form-select-sm font-mono" style="font-size: 0.76rem; width: auto; background-color: var(--bg-surface-hover); border-color: var(--border-hairline);">
+                    <option value="default">Prioritas Kustom</option>
                     <option value="deadline">Deadline Terdekat</option>
                     <option value="exp-desc">EXP Terbanyak</option>
                     <option value="newest">Terbaru</option>

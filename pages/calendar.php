@@ -366,7 +366,7 @@ $nowMinutes = time_to_minutes(date('H:i'));
             <span class="text-muted" style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">
                 <i class="fas fa-sun text-warning me-1"></i> Sepanjang Hari (All-Day Tasks)
             </span>
-            <span class="badge-status font-mono" style="font-size: 0.68rem;"><?php echo count($dayAllDayItems); ?> Agenda</span>
+            <span class="badge-status font-mono allday-count-badge" style="font-size: 0.68rem; white-space: nowrap;"><?php echo count($dayAllDayItems); ?> Agenda</span>
         </div>
         <?php if (!empty($dayAllDayItems)): ?>
             <div class="d-flex flex-wrap gap-2">
@@ -374,7 +374,7 @@ $nowMinutes = time_to_minutes(date('H:i'));
                     <div class="allday-chip d-inline-flex align-items-center gap-2 px-2 py-1" style="background: var(--bg-surface-hover); border: 1px solid var(--border-hairline); border-radius: 6px; font-size: 0.78rem;">
                         <span class="badge-status font-mono" style="font-size: 0.62rem;"><?php echo $ad['kind'] === 'quest' ? 'Misi' : 'Habit'; ?></span>
                         <span class="allday-title" style="<?php echo $ad['is_done'] ? 'text-decoration: line-through; opacity: 0.6;' : 'color: var(--text-primary);'; ?>"><?php echo htmlspecialchars($ad['title']); ?></span>
-                        <span class="text-accent font-mono" style="font-size: 0.7rem;">+<?php echo $ad['exp']; ?> EXP</span>
+                        <span class="text-accent font-mono allday-exp" style="font-size: 0.7rem; white-space: nowrap;">+<?php echo $ad['exp']; ?> EXP</span>
                         <?php if ($selectedDate === $todayDate && !$ad['is_done']): ?>
                             <?php if ($ad['kind'] === 'habit'): ?>
                                 <button type="button" class="btn-core btn-accent btn-sm py-0 px-2 btn-cal-checkin-habit" data-habit-id="<?php echo $ad['id']; ?>" style="font-size: 0.65rem;" title="Selesaikan Habit">

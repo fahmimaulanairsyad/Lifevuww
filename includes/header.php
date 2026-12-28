@@ -45,10 +45,13 @@ $activeHtmlAura = $serverAura ?: 'emerald';
     <meta name="apple-mobile-web-app-title" content="Lifevuww">
     <link rel="apple-touch-icon" href="../assets/icons/apple-touch-icon.png">
 
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha384-3B6NwesSXE7YJlcLI9RpRqGf2p/EgVH8BgoKTaUrmKNDkHPStTQ3EyoYjCGXaOTS" crossorigin="anonymous">
     <!-- Unified Stylesheet (desktop + mobile + APK via media queries) -->
-    <link href="../assets/css/style.css?v=20261225_02" rel="stylesheet">
+    <link href="../assets/css/style.css?v=20261228_01" rel="stylesheet">
     <!-- Cache-proof mobile v3 fix: inline di head agar tidak pernah tertahan
          cache CSS eksternal di WebView APK / browser HP -->
     <style id="lv-mobile-v3-fix">
@@ -74,7 +77,7 @@ $activeHtmlAura = $serverAura ?: 'emerald';
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
-    <script defer src="../assets/js/lv-motion.js?v=20261225_02"></script>
+    <script defer src="../assets/js/lv-motion.js?v=20261228_01"></script>
     <style>
         /* Scoped resilience styles for filters & heatmap */
         .filter-pills-category { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.4rem; margin-bottom: 1.25rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }

@@ -1,7 +1,7 @@
 const fs = require('node:fs');
 const vm = require('node:vm');
 const assert = require('node:assert/strict');
-const source = fs.readFileSync(require('node:path').join(__dirname, '../includes/footer.php'), 'utf8');
+const source = fs.readFileSync(require('node:path').join(__dirname, '../assets/js/app-core.js'), 'utf8');
 const start = source.indexOf('(function() {', source.indexOf('Focus Rift Pomodoro Timer Engine'));
 const end = source.indexOf('/* ============ HTML5 Canvas Status Card', start);
 const script = source.slice(start, end).replace(/<\?php[\s\S]*?\?>/g, 'fixture-csrf');
@@ -28,7 +28,7 @@ async function run(mode) {
     Date: class extends Date { static now() { return now; } },
     fetch: async (url, options) => { requests.push({ url, token: options.body.values.get('session_token') }); return { json: async () => ({ success: true }) }; },
     innerWidth: 390, innerHeight: 844,
-    lvRequestWakeLock() {}, lvReleaseWakeLock() {},
+    LV_CSRF_TOKEN: 'fixture-csrf', lvRequestWakeLock() {}, lvReleaseWakeLock() {},
   };
   sandbox.window = sandbox;
   vm.runInNewContext(script, sandbox);

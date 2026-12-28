@@ -748,8 +748,8 @@ require_once '../includes/header.php';
             </div>
             <div class="filter-sort-wrap">
                 <label for="sortHabits" class="text-muted" style="font-size: 0.74rem; white-space: nowrap;"><i class="fas fa-sort me-1"></i>Urutkan:</label>
-                <select id="sortHabits" class="form-select form-select-sm font-mono" style="font-size: 0.76rem; width: auto; padding-right: 1.75rem; background-color: var(--bg-surface-hover); border-color: var(--border-hairline);">
-                    <option value="default">Prioritas Kustom (Pin &amp; Geser)</option>
+                <select id="sortHabits" class="form-select form-select-sm font-mono" style="font-size: 0.76rem; width: auto; background-color: var(--bg-surface-hover); border-color: var(--border-hairline);">
+                    <option value="default">Prioritas Kustom</option>
                     <option value="streak-desc">Streak Tertinggi</option>
                     <option value="exp-desc">EXP Terbanyak</option>
                     <option value="newest">Terbaru</option>

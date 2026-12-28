@@ -6,7 +6,6 @@
    Android APK          : .is-apk native enhancements
    ========================================================================== */
 
-@import url('https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Syne:wght@600;700;800&family=Space+Grotesk:wght@500;600;700&display=swap');
 
 /* ==========================================================
    CSS VIEW TRANSITIONS API (Seamless Cross-Page Navigation)
@@ -1538,6 +1537,16 @@ body.drawer-open {
     transition: border-color 0.15s ease;
 }
 
+.form-select {
+    padding-right: 2.25rem !important;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    appearance: none !important;
+    -webkit-appearance: none !important;
+    -moz-appearance: none !important;
+}
+
 .form-control:focus, .form-select:focus {
     border-color: var(--border-focus) !important;
     outline: none !important;
@@ -2837,7 +2846,6 @@ html:has(.landing-body),
 }
 
 #lp-showcase,
-#lp-reel,
 #lp-bento,
 #lp-ranks {
     scroll-margin-top: 100px;
@@ -3039,170 +3047,6 @@ html:has(.landing-body),
 @keyframes fadeIn {
     from { opacity: 0; transform: translateY(4px); }
     to { opacity: 1; transform: translateY(0); }
-}
-
-/* 3.5. 30s High-Octane Motion Reel Player Section */
-.lp-reel-section {
-    max-width: 1040px;
-    margin: 0 auto 5rem auto;
-    padding: 0 1.5rem;
-    text-align: center;
-}
-
-.lp-reel-window {
-    margin: 24px auto 0;
-    border-radius: 20px;
-    background: #0c0c10;
-    border: 1px solid rgba(255, 255, 255, 0.12);
-    box-shadow: 0 32px 100px rgba(0, 0, 0, 0.8), 0 -1px 0 rgba(255, 255, 255, 0.18) inset, 0 0 80px rgba(16, 185, 129, 0.08);
-    overflow: hidden;
-    text-align: left;
-    position: relative;
-    transition: border-color 0.3s ease, box-shadow 0.3s ease;
-}
-
-.lp-reel-window:hover {
-    border-color: rgba(16, 185, 129, 0.35);
-    box-shadow: 0 40px 120px rgba(0, 0, 0, 0.9), 0 -1px 0 rgba(255, 255, 255, 0.22) inset, 0 0 100px rgba(16, 185, 129, 0.14);
-}
-
-.lp-reel-window .lp-window-topbar {
-    display: flex !important;
-    align-items: center !important;
-    justify-content: space-between !important;
-    padding: 10px 18px !important;
-    background: rgba(18, 18, 22, 0.9);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.08);
-    gap: 12px;
-}
-
-.lp-reel-controls {
-    display: flex;
-    align-items: center;
-    gap: 6px;
-}
-
-.lp-reel-btn {
-    border: 1px solid rgba(255, 255, 255, 0.1);
-    background: rgba(255, 255, 255, 0.04);
-    color: var(--text-muted);
-    font-size: 0.72rem;
-    font-weight: 500;
-    padding: 4px 11px;
-    border-radius: 999px;
-    cursor: pointer;
-    transition: all 0.15s cubic-bezier(0.16, 1, 0.3, 1);
-    white-space: nowrap;
-    display: inline-flex;
-    align-items: center;
-    gap: 5px;
-    font-family: var(--font-sans);
-}
-
-.lp-reel-btn:hover {
-    color: var(--text-primary);
-    background: rgba(255, 255, 255, 0.08);
-    border-color: rgba(255, 255, 255, 0.2);
-}
-
-.lp-reel-btn.active {
-    background: rgba(16, 185, 129, 0.14);
-    border-color: rgba(16, 185, 129, 0.45);
-    color: #10b981;
-    font-weight: 600;
-    box-shadow: 0 0 12px rgba(16, 185, 129, 0.2);
-}
-
-.lp-reel-window.is-css-fullscreen {
-    position: fixed !important;
-    inset: 0 !important;
-    width: 100vw !important;
-    height: 100dvh !important;
-    max-width: 100vw !important;
-    margin: 0 !important;
-    border-radius: 0 !important;
-    z-index: 10095 !important;
-    display: flex;
-    flex-direction: column;
-    background: #09090b;
-}
-
-.lp-reel-window.is-css-fullscreen .lp-reel-body {
-    flex: 1;
-    height: auto !important;
-    aspect-ratio: auto !important;
-}
-
-.lp-reel-body {
-    position: relative;
-    width: 100%;
-    aspect-ratio: 16/9;
-    background: #000;
-    overflow: hidden;
-}
-
-.lp-reel-body:fullscreen,
-.lp-reel-body:-webkit-full-screen {
-    width: 100vw !important;
-    height: 100vh !important;
-    max-width: none !important;
-    background: #000 !important;
-}
-
-.lp-reel-body:fullscreen iframe,
-.lp-reel-body:-webkit-full-screen iframe {
-    width: 100% !important;
-    height: 100% !important;
-}
-
-.lp-reel-body iframe {
-    position: absolute;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    border: none;
-    display: block;
-}
-
-/* Tombol melayang keluar fullscreen reel (tampak pojok kiri atas, ikut Back gesture HP) */
-.reel-fs-exit-floating {
-    position: absolute;
-    top: max(14px, env(safe-area-inset-top, 14px));
-    left: 14px;
-    z-index: 10099;
-    display: none;
-    align-items: center;
-    gap: 6px;
-    padding: 0.5rem 0.95rem;
-    border-radius: 999px;
-    border: 1px solid rgba(255, 255, 255, 0.22);
-    background: rgba(9, 9, 11, 0.78);
-    backdrop-filter: blur(12px);
-    -webkit-backdrop-filter: blur(12px);
-    color: var(--text-primary);
-    font-size: 0.8rem;
-    font-weight: 600;
-    font-family: var(--font-sans);
-    line-height: 1.2;
-    cursor: pointer;
-    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.55);
-    transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.15s ease;
-    -webkit-tap-highlight-color: transparent;
-}
-
-.reel-fs-exit-floating:hover {
-    background: rgba(24, 24, 28, 0.92);
-    border-color: rgba(255, 255, 255, 0.4);
-}
-
-.reel-fs-exit-floating:active {
-    transform: scale(0.96);
-}
-
-#lpReelBody:fullscreen .reel-fs-exit-floating,
-#lpReelBody:-webkit-full-screen .reel-fs-exit-floating,
-.lp-reel-window.is-css-fullscreen .reel-fs-exit-floating {
-    display: inline-flex !important;
 }
 
 /* 4. Bento Grid with Animated Micro-UI Illustrations */
@@ -3427,14 +3271,6 @@ html:has(.landing-body),
         width: 100%;
         justify-content: center;
     }
-    .lp-reel-section {
-        padding: 0 1rem;
-        margin-bottom: 3.5rem;
-    }
-    .lp-reel-section .landing-section-title {
-        font-size: clamp(1.42rem, 5.8vw, 1.85rem) !important;
-        line-height: 1.24;
-    }
     #miniHeatTrack {
         flex-wrap: wrap;
     }
@@ -3454,10 +3290,6 @@ html:has(.landing-body),
     .lp-closing-cta .btn-core {
         justify-content: center;
     }
-    .lp-reel-window {
-        border-radius: 14px;
-        margin-top: 16px;
-    }
     .lp-mockup-window {
         margin-top: 20px;
         border-radius: 14px;
@@ -3466,30 +3298,6 @@ html:has(.landing-body),
     .lp-mockup-window:hover,
     .lp-mockup-window.straightened {
         transform: none !important;
-    }
-    .lp-reel-window .lp-window-topbar {
-        display: flex !important;
-        align-items: center !important;
-        justify-content: space-between !important;
-        padding: 8px 12px !important;
-        gap: 6px !important;
-    }
-    .lp-reel-controls {
-        gap: 4px !important;
-        flex-wrap: nowrap !important;
-        overflow-x: auto !important;
-        scrollbar-width: none !important;
-    }
-    .lp-reel-controls::-webkit-scrollbar {
-        display: none;
-    }
-    .lp-reel-btn {
-        padding: 3px 8px !important;
-        font-size: 0.68rem !important;
-        gap: 3px !important;
-    }
-    .lp-reel-btn span {
-        font-size: 0.68rem !important;
     }
     .lp-mockup-window .lp-window-topbar {
         display: grid !important;
@@ -5242,4 +5050,65 @@ html.lv-gsap-active .char-reveal {
     opacity: 0.6;
     cursor: not-allowed;
     pointer-events: none;
+}
+
+/* ==========================================================
+   AUDIT MOBILE 360px POLISH (Calendar, Habits, Quests, Cursor)
+   ========================================================== */
+.allday-count-badge,
+.allday-chip .allday-exp {
+    white-space: nowrap;
+    flex-shrink: 0;
+}
+
+@media (max-width: 768px) {
+    /* Never leave custom mouse ring visible on narrow mobile viewports */
+    .cursor-dot,
+    .cursor-ring {
+        display: none !important;
+    }
+
+    /* Compact single-line sort dropdown on Habits & Quests */
+    .filter-sort-wrap select.form-select {
+        font-size: 0.78rem !important;
+        min-height: 38px !important;
+        padding: 0.42rem 2.1rem 0.42rem 0.7rem !important;
+    }
+
+    /* Full-width symmetrical All-Day task rows on Calendar */
+    .allday-chip {
+        width: 100%;
+        justify-content: space-between;
+        padding: 0.5rem 0.65rem !important;
+    }
+    .allday-chip .allday-title {
+        flex: 1;
+        min-width: 0;
+    }
+
+    /* Reclaim horizontal breathing room inside Habits & Quests cards */
+    .data-main {
+        align-items: flex-start !important;
+        gap: 0.5rem !important;
+    }
+    .data-main > div:last-child {
+        min-width: 0;
+        flex: 1;
+    }
+    .drag-handle {
+        width: 30px !important;
+        min-width: 30px !important;
+        height: 34px !important;
+        min-height: 34px !important;
+    }
+    .boss-card-container {
+        padding: 0.75rem !important;
+    }
+    .boss-card-container > .d-flex.justify-content-between {
+        flex-wrap: wrap;
+        gap: 0.2rem 0.5rem;
+    }
+    .boss-hp-label {
+        white-space: nowrap;
+    }
 }
