@@ -2364,6 +2364,7 @@
             // 3. Gray Sunderland: Tactile Mechanical Audio Ticks on Interaction (Throttled 50ms)
             let lastTickTime = 0;
             document.addEventListener('pointerenter', (e) => {
+                if (!e.target || typeof e.target.closest !== 'function') return;
                 const el = e.target.closest('.btn-filter-pill, .nav-item, .dock-item, .cp-item, .btn-command-palette-trigger, .hud-cmd-trigger');
                 if (el) {
                     const now = performance.now();
