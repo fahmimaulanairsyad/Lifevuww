@@ -132,7 +132,7 @@
                 <i class="fas <?php echo $isBossToast ? 'fa-crown text-warning' : (($toast['type'] === 'quest') ? 'fa-scroll' : 'fa-check'); ?>"></i>
             </div>
             <div class="toast-body">
-                <div class="toast-title"><?php echo htmlspecialchars($toast['name']); ?><?php echo $isBossToast ? '' : ' selesai!'; ?></div>
+                <div class="toast-title"><?php echo htmlspecialchars($toast['name']); ?><?php echo $isBossToast ? '' : ' selesai'; ?></div>
                 <div class="toast-rewards">
                     <span class="toast-reward exp">+<?php echo $toast['exp']; ?> EXP</span>
                     <span class="toast-reward gold"><i class="fas fa-coins"></i> +<?php echo $toast['gold']; ?></span>
@@ -175,27 +175,27 @@
                     <div style="width: 72px; height: 72px; border-radius: 50%; background-color: var(--accent-dim); border: 2px solid var(--accent); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 2.2rem; margin: 0 auto 1.25rem auto;">
                         <i class="fas <?php echo $lvlUp['is_rank_up'] ? 'fa-crown' : 'fa-arrow-circle-up'; ?>"></i>
                     </div>
-                    <span class="badge-status accent font-mono mb-2" style="font-size: 0.8rem; padding: 0.3rem 0.8rem;">
-                        <?php echo $lvlUp['is_rank_up'] ? 'RANK UP ACHIEVED!' : 'LEVEL UP!'; ?>
+                    <span class="badge-status accent font-mono mb-2" style="font-size: 0.78rem; padding: 0.3rem 0.8rem;">
+                        <?php echo $lvlUp['is_rank_up'] ? 'Rank Up' : 'Level Up'; ?>
                     </span>
-                    <h2 class="fw-bold mb-1" style="font-size: 1.75rem; letter-spacing: -0.02em;">
-                        Tingkat <?php echo $lvlUp['new_level']; ?> Tercapai!
+                    <h2 class="mb-1" style="font-size: 1.65rem; font-weight: 500; letter-spacing: -0.02em;">
+                        Level <?php echo $lvlUp['new_level']; ?> Tercapai
                     </h2>
                     <p class="text-secondary" style="font-size: 0.85rem; margin-bottom: 1.25rem;">
-                        Disiplin dan konsistensimu membuahkan hasil. Karaktermu bertambah kuat!
+                        Konsistensimu menaikkan level karakter dan memberi +1 Skill Point.
                     </p>
                     
                     <?php if ($lvlUp['is_rank_up']): ?>
                         <div class="p-3 mb-4 text-center" style="background-color: var(--bg-surface-hover); border-radius: var(--radius); border: 1px solid var(--border-subtle);">
-                            <div class="text-muted" style="font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; margin-bottom: 4px;">Gelar Baru Terbuka</div>
-                            <div class="font-mono text-accent" style="font-size: 1.15rem; font-weight: 600;">
+                            <div class="text-muted" style="font-size: 0.72rem; margin-bottom: 4px;">Rank baru</div>
+                            <div class="font-mono text-accent" style="font-size: 1.1rem; font-weight: 500;">
                                 <i class="fas fa-medal me-1"></i> <?php echo htmlspecialchars($lvlUp['new_rank']); ?>
                             </div>
                         </div>
                     <?php endif; ?>
 
                     <button type="button" class="btn-core btn-primary w-100 py-2" onclick="document.getElementById('levelUpModal').remove();">
-                        Lanjutkan Perjuangan
+                        Lanjutkan
                     </button>
                 </div>
             </div>
@@ -311,8 +311,8 @@
                             <i class="fas fa-hourglass-half"></i>
                         </div>
                         <div>
-                            <h5 class="modal-title mb-0" style="font-size: 1rem; font-weight: 600;">Ruang Fokus <small class="text-muted">/ Focus Rift</small></h5>
-                            <span class="text-muted" style="font-size: 0.72rem;">Deep Work Raid • Pomodoro RPG</span>
+                            <h5 class="modal-title mb-0" style="font-size: 1rem; font-weight: 500;">Focus Rift</h5>
+                            <span class="text-muted" style="font-size: 0.74rem;">Timer fokus Pomodoro berhadiah EXP &amp; Gold</span>
                         </div>
                     </div>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
@@ -320,7 +320,7 @@
 
                 <!-- Intensity Selection (Alpha, Beta, Crimson) -->
                 <div class="mb-3">
-                    <label class="form-label text-muted" style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em;">Pilih Intensitas Rift</label>
+                    <label class="form-label text-secondary" style="font-size: 0.78rem;">Pilih durasi</label>
                     <div class="row g-2" id="riftIntensityGroup">
                         <div class="col-4">
                             <div class="rift-intensity-card" data-key="alpha" data-seconds="900" data-exp="10" data-gold="8" style="border-color: rgba(16, 185, 129, 0.3);">
@@ -348,7 +348,7 @@
 
                 <!-- Attribute Training Selection -->
                 <div class="mb-3">
-                    <label class="form-label text-muted" style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em;">Latih Atribut Fokus</label>
+                    <label class="form-label text-secondary" style="font-size: 0.78rem;">Atribut yang dilatih</label>
                     <div class="d-flex flex-wrap gap-1" id="riftAttributeGroup">
                         <button type="button" class="rift-attr-pill active" data-attr="Intelligence"><i class="fas fa-brain"></i> Intelligence</button>
                         <button type="button" class="rift-attr-pill" data-attr="Physical"><i class="fas fa-dumbbell"></i> Physical</button>
@@ -371,13 +371,13 @@
                 </div>
 
                 <div class="p-2 mb-3 text-center" style="background: rgba(255, 255, 255, 0.03); border: 1px solid var(--border-hairline); border-radius: var(--radius); font-size: 0.75rem; color: var(--text-secondary);" id="riftChallengeNote">
-                    <i class="fas fa-shield-alt text-accent me-1"></i> Tetap fokus hingga waktu habis untuk membuka segel hadiah penuh!
+                    <i class="fas fa-clock text-accent me-1"></i> Selesaikan timer sampai habis untuk menerima reward penuh.
                 </div>
 
                 <!-- Ambient Focus Audio (procedural Web Audio, tanpa file MP3) -->
                 <div class="mb-3">
-                    <label for="riftAmbientSelect" class="form-label text-muted" style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em;">
-                        <i class="fas fa-music me-1"></i> Ambient Focus Audio
+                    <label for="riftAmbientSelect" class="form-label text-secondary" style="font-size: 0.78rem;">
+                        Audio latar
                     </label>
                     <select class="form-select form-select-sm font-mono" id="riftAmbientSelect" style="font-size: 0.78rem;">
                         <option value="off" selected>Mati (Tanpa Suara Latar)</option>
@@ -431,8 +431,8 @@
                     <i class="fas fa-th-large text-accent"></i>
                 </div>
                 <div>
-                    <h5 class="drawer-title">Menu &amp; Fitur Tambahan</h5>
-                    <span class="drawer-subtitle font-mono">Modul RPG Lifevuww</span>
+                    <h5 class="drawer-title">Menu Lainnya</h5>
+                    <span class="drawer-subtitle font-mono">Navigasi Lifevuww</span>
                 </div>
             </div>
             <button type="button" class="drawer-close-btn" id="btnMobileMoreClose" aria-label="Tutup Menu">
@@ -443,91 +443,102 @@
         <div class="drawer-grid">
             <a href="journey.php" class="drawer-card <?php echo $curDrawerPage === 'journey.php' ? 'active' : ''; ?>">
                 <div class="drawer-card-icon skills"><i class="fas fa-route" aria-hidden="true"></i></div>
-                <div class="drawer-card-info"><div class="drawer-card-title">Perjalanan</div><div class="drawer-card-desc">Tujuan, langkah, dan jeda</div></div>
+                <div class="drawer-card-info"><div class="drawer-card-title">Journey</div><div class="drawer-card-desc">Goal &amp; World Map</div></div>
             </a>
-            <!-- 1. Dungeon Raid -->
+            <!-- 1. Dungeon -->
             <a href="dungeon.php" class="drawer-card <?php echo $curDrawerPage === 'dungeon.php' ? 'active' : ''; ?>">
                 <div class="drawer-card-icon dungeon">
                     <i class="fas fa-dungeon"></i>
                 </div>
                 <div class="drawer-card-info">
-                    <div class="drawer-card-title">Ekspedisi Poros</div>
-                    <div class="drawer-card-desc">Boss &amp; Ekspedisi</div>
+                    <div class="drawer-card-title">Dungeon</div>
+                    <div class="drawer-card-desc">Boss mingguan &amp; loot</div>
                 </div>
                 <?php if ($curDrawerPage === 'dungeon.php'): ?>
                     <span class="drawer-card-active-indicator"><i class="fas fa-circle"></i></span>
                 <?php endif; ?>
             </a>
 
-            <!-- 2. Jurnal Taktis -->
+            <!-- 2. Jurnal -->
             <a href="journal.php" class="drawer-card <?php echo $curDrawerPage === 'journal.php' ? 'active' : ''; ?>">
                 <div class="drawer-card-icon journal">
                     <i class="fas fa-feather-pointed"></i>
                 </div>
                 <div class="drawer-card-info">
-                    <div class="drawer-card-title">Jurnal Taktis</div>
-                    <div class="drawer-card-desc">Catatan &amp; Refleksi</div>
+                    <div class="drawer-card-title">Jurnal</div>
+                    <div class="drawer-card-desc">Catatan, mood &amp; energi</div>
                 </div>
                 <?php if ($curDrawerPage === 'journal.php'): ?>
                     <span class="drawer-card-active-indicator"><i class="fas fa-circle"></i></span>
                 <?php endif; ?>
             </a>
 
-            <!-- 3. Keahlian & Pet -->
+            <!-- 3. Skills & Companion -->
             <a href="skills.php" class="drawer-card <?php echo $curDrawerPage === 'skills.php' ? 'active' : ''; ?>">
                 <div class="drawer-card-icon skills">
                     <i class="fas fa-book-open"></i>
                 </div>
                 <div class="drawer-card-info">
-                    <div class="drawer-card-title">Keahlian &amp; Pet</div>
-                    <div class="drawer-card-desc">Pohon Skill &amp; Pasif</div>
+                    <div class="drawer-card-title">Skills &amp; Pet</div>
+                    <div class="drawer-card-desc">Atribut, Skill Tree &amp; Companion</div>
                 </div>
                 <?php if ($curDrawerPage === 'skills.php'): ?>
                     <span class="drawer-card-active-indicator"><i class="fas fa-circle"></i></span>
                 <?php endif; ?>
             </a>
 
-            <!-- 4. Toko & Relik -->
+            <!-- 4. Shop -->
             <a href="shop.php" class="drawer-card <?php echo $curDrawerPage === 'shop.php' ? 'active' : ''; ?>">
                 <div class="drawer-card-icon shop">
                     <i class="fas fa-store"></i>
                 </div>
                 <div class="drawer-card-info">
-                    <div class="drawer-card-title">Toko &amp; Relik</div>
-                    <div class="drawer-card-desc">Item &amp; Artefak</div>
+                    <div class="drawer-card-title">Shop</div>
+                    <div class="drawer-card-desc">Potion, Relic &amp; hadiah</div>
                 </div>
                 <?php if ($curDrawerPage === 'shop.php'): ?>
                     <span class="drawer-card-active-indicator"><i class="fas fa-circle"></i></span>
                 <?php endif; ?>
             </a>
 
-            <!-- 5. Riwayat & Heatmap -->
+            <!-- 5. Riwayat -->
             <a href="history.php" class="drawer-card <?php echo $curDrawerPage === 'history.php' ? 'active' : ''; ?>">
                 <div class="drawer-card-icon history">
                     <i class="fas fa-chart-line"></i>
                 </div>
                 <div class="drawer-card-info">
-                    <div class="drawer-card-title">Riwayat &amp; Heatmap</div>
-                    <div class="drawer-card-desc">Audit &amp; Konsistensi</div>
+                    <div class="drawer-card-title">Riwayat</div>
+                    <div class="drawer-card-desc">Heatmap &amp; log selesai</div>
                 </div>
                 <?php if ($curDrawerPage === 'history.php'): ?>
                     <span class="drawer-card-active-indicator"><i class="fas fa-circle"></i></span>
                 <?php endif; ?>
             </a>
 
-            <!-- 6. Profil Hunter -->
+            <!-- 6. Profil -->
             <a href="profile.php" class="drawer-card <?php echo $curDrawerPage === 'profile.php' ? 'active' : ''; ?>">
                 <div class="drawer-card-icon profile">
                     <i class="fas fa-user-circle"></i>
                 </div>
                 <div class="drawer-card-info">
-                    <div class="drawer-card-title">Profil Hunter</div>
-                    <div class="drawer-card-desc">Gelar &amp; Status</div>
+                    <div class="drawer-card-title">Profil</div>
+                    <div class="drawer-card-desc">Rank, Achievement &amp; akun</div>
                 </div>
                 <?php if ($curDrawerPage === 'profile.php'): ?>
                     <span class="drawer-card-active-indicator"><i class="fas fa-circle"></i></span>
                 <?php endif; ?>
             </a>
+
+            <!-- 7. Panduan Penggunaan -->
+            <button type="button" class="drawer-card text-start" style="background: var(--bg-surface-hover); border: 1px solid var(--border-hairline);" onclick="window.closeMobileMoreDrawer && window.closeMobileMoreDrawer(); window.startLifevuwwTour && window.startLifevuwwTour(true);">
+                <div class="drawer-card-icon skills">
+                    <i class="fas fa-question-circle"></i>
+                </div>
+                <div class="drawer-card-info">
+                    <div class="drawer-card-title">Panduan</div>
+                    <div class="drawer-card-desc">Tour singkat cara pakai</div>
+                </div>
+            </button>
         </div>
         <div class="drawer-footer">
             <a href="../logout.php" class="drawer-logout-btn" data-confirm="Yakin ingin keluar dari akun?" data-confirm-title="Keluar Akun" data-confirm-variant="danger" data-confirm-btn="Keluar">
@@ -540,6 +551,6 @@
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-ka7Sk0Gln4gmtz2MlQnikT1wXgYsOg+OMhuP+IlRH9sENBO0LRn5q+8nbTov4+1p" crossorigin="anonymous"></script>
 
     <script>window.LV_CSRF_TOKEN = <?php echo json_encode(csrf_token()); ?>;</script>
-    <script src="../assets/js/app-core.js?v=20261228_01"></script>
+    <script src="../assets/js/app-core.js?v=20261229_01"></script>
 </body>
 </html>

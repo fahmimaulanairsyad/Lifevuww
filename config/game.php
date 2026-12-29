@@ -169,35 +169,35 @@ function game_categories(): array {
         'Intelligence' => [
             'id' => 2,
             'name' => 'Intelligence',
-            'label' => 'Kecerdasan (Intelligence)',
+            'label' => 'Intelligence (Belajar & Fokus)',
             'icon' => 'fa-brain',
             'color' => 'text-accent'
         ],
         'Physical' => [
             'id' => 3,
             'name' => 'Physical',
-            'label' => 'Gerak & Kebugaran (Physical)',
+            'label' => 'Physical (Olahraga & Gerak)',
             'icon' => 'fa-dumbbell',
             'color' => 'text-danger'
         ],
         'Wealth' => [
             'id' => 1,
             'name' => 'Wealth',
-            'label' => 'Finansial (Wealth)',
+            'label' => 'Wealth (Keuangan & Kerja)',
             'icon' => 'fa-coins',
             'color' => 'text-warning'
         ],
         'Health' => [
             'id' => 4,
             'name' => 'Health',
-            'label' => 'Perawatan & Pemulihan (Health)',
+            'label' => 'Health (Tidur & Perawatan)',
             'icon' => 'fa-heart',
             'color' => 'text-accent'
         ],
         'Social' => [
             'id' => 5,
             'name' => 'Social',
-            'label' => 'Sosial & Relasi (Social)',
+            'label' => 'Social (Relasi & Komunikasi)',
             'icon' => 'fa-users',
             'color' => 'text-muted'
         ],
@@ -209,7 +209,7 @@ function game_difficulties(): array {
     return [
         'Easy' => [
             'key' => 'Easy',
-            'label' => 'Mudah (+5 EXP)',
+            'label' => 'Easy (+5 EXP)',
             'exp' => 5,
             'duration_days' => 7,
             'hp_penalty_habit' => 5,
@@ -217,7 +217,7 @@ function game_difficulties(): array {
         ],
         'Medium' => [
             'key' => 'Medium',
-            'label' => 'Sedang (+10 EXP)',
+            'label' => 'Medium (+10 EXP)',
             'exp' => 10,
             'duration_days' => 14,
             'hp_penalty_habit' => 10,
@@ -225,7 +225,7 @@ function game_difficulties(): array {
         ],
         'Hard' => [
             'key' => 'Hard',
-            'label' => 'Sulit (+15 EXP)',
+            'label' => 'Hard (+15 EXP)',
             'exp' => 15,
             'duration_days' => 21,
             'hp_penalty_habit' => 15,
@@ -274,24 +274,24 @@ function game_calculate_rank(int $level): string {
 function game_potions(): array {
     return [
         'minor' => [
-            'name' => 'Ramuan HP Minor',
+            'name' => 'Minor HP Potion',
             'cost' => 25,
             'heal' => 25,
             'icon' => 'fa-prescription-bottle',
-            'desc' => 'Memulihkan +25 HP seketika'
+            'desc' => 'Pulihkan +25 HP langsung'
         ],
         'full' => [
-            'name' => 'Elixir HP Penuh',
+            'name' => 'Full HP Elixir',
             'cost' => 75,
             'heal' => 100,
             'icon' => 'fa-flask',
-            'desc' => 'Memulihkan 100% HP penuh'
+            'desc' => 'Pulihkan HP sampai penuh'
         ],
         'freeze' => [
-            'name' => 'Perisai Streak Freeze',
+            'name' => 'Streak Freeze',
             'cost' => 50,
             'icon' => 'fa-snowflake',
-            'desc' => 'Melindungi streak selama 1 hari'
+            'desc' => 'Lindungi streak selama 1 hari absen'
         ],
     ];
 }
@@ -329,8 +329,8 @@ function game_achievements(array $stats): array {
     $badges = [
         [
             'id' => 'first_blood',
-            'title' => 'Langkah Pertama',
-            'desc' => 'Menuntaskan minimal 1 rutinitas atau misi petualangan.',
+            'title' => 'First Step',
+            'desc' => 'Selesaikan 1 Habit atau Quest pertama.',
             'icon' => 'fa-shoe-prints',
             'target' => 1,
             'current' => min(1, $totalTasks),
@@ -338,8 +338,8 @@ function game_achievements(array $stats): array {
         ],
         [
             'id' => 'flame_keeper',
-            'title' => 'Penjaga Api',
-            'desc' => 'Membangun streak konsistensi 7 hari berturut-turut.',
+            'title' => '7-Day Streak',
+            'desc' => 'Capai streak 7 hari berturut-turut.',
             'icon' => 'fa-fire',
             'target' => 7,
             'current' => min(7, $maxStreak),
@@ -347,8 +347,8 @@ function game_achievements(array $stats): array {
         ],
         [
             'id' => 'centurion',
-            'title' => 'Disiplin Baja',
-            'desc' => 'Membangun rekor streak spektakuler 30 hari.',
+            'title' => '30-Day Streak',
+            'desc' => 'Pertahankan streak hingga 30 hari.',
             'icon' => 'fa-shield-alt',
             'target' => 30,
             'current' => min(30, $maxStreak),
@@ -356,8 +356,8 @@ function game_achievements(array $stats): array {
         ],
         [
             'id' => 'treasury_master',
-            'title' => 'Saudagar Emas',
-            'desc' => 'Mengumpulkan kekayaan saldo 200 Gold.',
+            'title' => 'Gold Hoarder',
+            'desc' => 'Kumpulkan saldo 200 Gold.',
             'icon' => 'fa-coins',
             'target' => 200,
             'current' => min(200, $gold),
@@ -365,8 +365,8 @@ function game_achievements(array $stats): array {
         ],
         [
             'id' => 'awakened_hunter',
-            'title' => 'Kebangkitan Karakter',
-            'desc' => 'Mencapai Tingkat 5 atau lebih tinggi.',
+            'title' => 'Level 5 Awakened',
+            'desc' => 'Naik ke Level 5 atau lebih.',
             'icon' => 'fa-bolt',
             'target' => 5,
             'current' => min(5, $level),
@@ -374,8 +374,8 @@ function game_achievements(array $stats): array {
         ],
         [
             'id' => 'aegis_bearer',
-            'title' => 'Perisai Abadi',
-            'desc' => 'Memiliki HP penuh (100 HP) dan minimal 1 Perisai Streak Freeze.',
+            'title' => 'Shielded Vital',
+            'desc' => 'Jaga 100 HP penuh dan simpan minimal 1 Streak Freeze.',
             'icon' => 'fa-snowflake',
             'target' => 1,
             'current' => ($hp >= 100 && $freeze >= 1) ? 1 : 0,
@@ -383,8 +383,8 @@ function game_achievements(array $stats): array {
         ],
         [
             'id' => 'quest_master',
-            'title' => 'Penakluk Misi',
-            'desc' => 'Menyelesaikan minimal 5 misi petualangan.',
+            'title' => 'Quest Clearer',
+            'desc' => 'Selesaikan 5 Quest.',
             'icon' => 'fa-scroll',
             'target' => 5,
             'current' => min(5, $questsDone),
@@ -392,8 +392,8 @@ function game_achievements(array $stats): array {
         ],
         [
             'id' => 'sovereign_champion',
-            'title' => 'Kedaulatan Disiplin',
-            'desc' => 'Menuntaskan akumulasi 50 aktivitas produktif seumur hidup.',
+            'title' => '50 Milestones',
+            'desc' => 'Selesaikan total 50 Habit dan Quest.',
             'icon' => 'fa-trophy',
             'target' => 50,
             'current' => min(50, $totalTasks),
@@ -587,9 +587,9 @@ function game_relics(): array {
             'cost' => 150,
             'icon' => 'fa-khanda',
             'slot' => 'Weapon',
-            'badge' => 'Senjata',
-            'effect' => 'Ketajaman fokus eksekusi tugas & disiplin waktu',
-            'desc' => 'Pedang obsidian legendaris yang ditempa dari kristal waktu murni.',
+            'badge' => 'Weapon',
+            'effect' => '+20% EXP & Gold dari Focus Rift',
+            'desc' => 'Relic permanen untuk sesi fokus yang lebih bernilai.',
             'image' => 'assets/images/relics/chrono_blade.png',
         ],
         'archon_signet' => [
@@ -598,9 +598,9 @@ function game_relics(): array {
             'cost' => 300,
             'icon' => 'fa-ring',
             'slot' => 'Ring',
-            'badge' => 'Cincin',
-            'effect' => 'Penguat stabilitas finansial & kejernihan intelektual',
-            'desc' => 'Cincin meterai kuno para arsitek disiplin.',
+            'badge' => 'Ring',
+            'effect' => '+25% Gold dari semua sumber',
+            'desc' => 'Cincin pasif untuk mempercepat tabungan Gold di Shop.',
             'image' => 'assets/images/relics/archon_signet.png',
         ],
         'sovereign_mantle' => [
@@ -610,8 +610,8 @@ function game_relics(): array {
             'icon' => 'fa-shield-halved',
             'slot' => 'Armor',
             'badge' => 'Armor',
-            'effect' => 'Jubah pelindung kasta tertinggi penakluk konsistensi',
-            'desc' => 'Mantle pelindung yang memancarkan aura wibawa bagi mereka yang berdisiplin tanpa henti.',
+            'effect' => '-30% penalti HP & +25 Max HP',
+            'desc' => 'Pelindung pasif agar karakter lebih tahan saat ada jadwal terlewat.',
             'image' => 'assets/images/relics/sovereign_mantle.png',
         ],
     ];
@@ -639,50 +639,50 @@ function game_specializations(): array {
             'id' => 'Obsidian Vanguard',
             'title' => 'Obsidian Vanguard',
             'aura' => 'emerald',
-            'aura_name' => 'Emerald Core',
+            'aura_name' => 'Emerald',
             'color' => '#10b981',
-            'focus' => 'Disiplin Seimbang (All-Rounder)',
-            'desc' => 'Garda terdepan yang teguh menjaga keseimbangan seluruh aspek produktivitas tanpa kompromi.',
+            'focus' => 'All-Rounder (+10% EXP, -20% penalti HP)',
+            'desc' => 'Cocok untuk progres seimbang di semua kategori tanpa penalti berat.',
             'icon' => 'fa-shield-alt'
         ],
         'Arcane Scholar' => [
             'id' => 'Arcane Scholar',
             'title' => 'Arcane Scholar',
             'aura' => 'cyan',
-            'aura_name' => 'Cyan Pulse',
+            'aura_name' => 'Cyan',
             'color' => '#06b6d4',
-            'focus' => 'Fokus Intelligence & Deep Work',
-            'desc' => 'Cendekiawan taktis pemecah masalah rumit yang mendedikasikan waktu untuk eksplorasi pengetahuan murni.',
+            'focus' => 'Intelligence (+20% EXP & Gold)',
+            'desc' => 'Bonus khusus untuk aktivitas belajar, riset, dan pekerjaan analitis.',
             'icon' => 'fa-brain'
         ],
         'Crimson Striker' => [
             'id' => 'Crimson Striker',
             'title' => 'Crimson Striker',
             'aura' => 'crimson',
-            'aura_name' => 'Crimson Blaze',
+            'aura_name' => 'Crimson',
             'color' => '#f43f5e',
-            'focus' => 'Fokus Physical & Health',
-            'desc' => 'Petarung gigih berkekuatan fisik prima yang mengubah keringat dan vitalitas menjadi kemenangan disiplin.',
+            'focus' => 'Physical & Health (+20% EXP & Gold)',
+            'desc' => 'Bonus khusus untuk olahraga, latihan fisik, tidur, dan perawatan diri.',
             'icon' => 'fa-dumbbell'
         ],
         'Solar Sovereign' => [
             'id' => 'Solar Sovereign',
             'title' => 'Solar Sovereign',
             'aura' => 'amber',
-            'aura_name' => 'Amber Gold',
+            'aura_name' => 'Amber',
             'color' => '#f59e0b',
-            'focus' => 'Fokus Wealth & Social',
-            'desc' => 'Pemimpin visioner penguasa kemakmuran finansial dan jejaring relasi sosial yang berpengaruh luas.',
+            'focus' => 'Wealth & Social (+20% EXP & Gold)',
+            'desc' => 'Bonus khusus untuk target kerja, keuangan, dan relasi.',
             'icon' => 'fa-coins'
         ],
         'Abyssal Archon' => [
             'id' => 'Abyssal Archon',
             'title' => 'Abyssal Archon',
             'aura' => 'violet',
-            'aura_name' => 'Phantom Violet',
+            'aura_name' => 'Violet',
             'color' => '#8b5cf6',
-            'focus' => 'Spesialisasi Elit & Eksplorasi Ekstrem',
-            'desc' => 'Arsitek misterius penjelajah zona terdalam produktivitas yang mampu menaklukkan Boss tersulit dengan tenang.',
+            'focus' => 'Hard & Crimson Rift (+25% EXP)',
+            'desc' => 'Bonus tinggi untuk tugas sulit, Boss Quest, dan sesi fokus 45 menit.',
             'icon' => 'fa-wand-magic-sparkles'
         ]
     ];
@@ -694,13 +694,13 @@ function game_focus_rifts(): array {
         'alpha' => [
             'key' => 'alpha',
             'title' => 'Alpha Rift',
-            'badge' => 'Fokus Cepat',
+            'badge' => 'Quick Focus',
             'color' => '#10b981',
             'duration_minutes' => 15,
             'duration_seconds' => 900,
             'exp_reward' => 10,
             'gold_reward' => 8,
-            'desc' => '15 Menit Fokus Cepat untuk sprint tugas kilat.'
+            'desc' => '15 menit untuk sprint tugas singkat.'
         ],
         'beta' => [
             'key' => 'beta',
@@ -711,18 +711,18 @@ function game_focus_rifts(): array {
             'duration_seconds' => 1500,
             'exp_reward' => 20,
             'gold_reward' => 15,
-            'desc' => '25 Menit Deep Work standar Pomodoro taktis.'
+            'desc' => '25 menit sesi Pomodoro standar.'
         ],
         'crimson' => [
             'key' => 'crimson',
-            'title' => 'Crimson Overdrive Rift',
-            'badge' => 'Fokus Intensif',
+            'title' => 'Crimson Rift',
+            'badge' => 'Long Session',
             'color' => '#f43f5e',
             'duration_minutes' => 45,
             'duration_seconds' => 2700,
             'exp_reward' => 40,
             'gold_reward' => 30,
-            'desc' => '45 Menit Fokus Intensif. Tetap fokus hingga waktu habis untuk membuka segel hadiah penuh!'
+            'desc' => '45 menit fokus penuh untuk pekerjaan berat.'
         ],
     ];
 }
@@ -987,7 +987,7 @@ function game_companions(): array {
             'name' => 'Shadow Fang Wolf',
             'icon' => 'fa-paw',
             'accent' => '#10b981',
-            'bonus' => '+8% EXP semua Habit & +5 DMG ke Dungeon Boss',
+            'bonus' => '+8% EXP Habit & +5 DMG ke Dungeon Boss',
             'image' => 'assets/images/companions/obsidian_wolf.png',
             'exp_bonus_habit' => 0.08,
             'dmg_bonus' => 5,
@@ -996,7 +996,7 @@ function game_companions(): array {
             'name' => 'Chrono Starlight Owl',
             'icon' => 'fa-feather-alt',
             'accent' => '#06b6d4',
-            'bonus' => '+12% EXP dari Focus Rift & item ber-Time-Block',
+            'bonus' => '+12% EXP dari Focus Rift & jadwal time-block',
             'image' => 'assets/images/companions/chrono_owl.png',
             'exp_bonus_timed' => 0.12,
         ],
@@ -1004,7 +1004,7 @@ function game_companions(): array {
             'name' => 'Crimson Ember Drake',
             'icon' => 'fa-dragon',
             'accent' => '#f43f5e',
-            'bonus' => '+15% Damage ke Dungeon Boss & +10% EXP Quest',
+            'bonus' => '+15% DMG ke Dungeon Boss & +10% EXP Quest',
             'image' => 'assets/images/companions/crimson_drake.png',
             'dmg_multiplier' => 0.15,
             'exp_bonus_quest' => 0.10,
@@ -1013,7 +1013,7 @@ function game_companions(): array {
             'name' => 'Auric Sovereign Griffin',
             'icon' => 'fa-crown',
             'accent' => '#f59e0b',
-            'bonus' => '+15% perolehan Gold dari semua sumber',
+            'bonus' => '+15% Gold dari semua aktivitas',
             'image' => 'assets/images/companions/auric_griffin.png',
             'gold_multiplier' => 0.15,
         ],
@@ -1021,7 +1021,7 @@ function game_companions(): array {
             'name' => 'Aegis Spirit Tortoise',
             'icon' => 'fa-shield-alt',
             'accent' => '#6366f1',
-            'bonus' => 'Pengurangan penalti HP gagal sebesar 15%',
+            'bonus' => '-15% penalti HP saat ada jadwal terlewat',
             'image' => 'assets/images/companions/aegis_tortoise.png',
             'penalty_reduction' => 0.15,
         ],
@@ -1185,7 +1185,7 @@ function deal_dungeon_damage(PDO $pdo, int $userId, int $baseDamage, string $act
         if ((int) $raid['boss_hp'] <= 0) {
             if ($ownTransaction) $pdo->commit();
             else $pdo->exec('RELEASE SAVEPOINT lv_dungeon_damage');
-            return ['applied' => 0, 'defeated' => true, 'message' => 'Boss minggu ini sudah tumbang. Klaim lootnya!'];
+            return ['applied' => 0, 'defeated' => true, 'message' => 'Boss minggu ini sudah kalah. Klaim reward di halaman Dungeon.'];
         }
 
         // Bonus familiar aktif (diskalakan bond level) — murni via helper
@@ -1222,7 +1222,7 @@ function deal_dungeon_damage(PDO $pdo, int $userId, int $baseDamage, string $act
             'defeated' => $newHp <= 0,
             'boss_hp' => $newHp,
             'boss_name' => $bosses[$raid['boss_key']]['name'] ?? $raid['boss_key'],
-            'message' => $newHp <= 0 ? 'Boss tumbang! Klaim loot kemenanganmu.' : 'Damage diterapkan ke ' . ($bosses[$raid['boss_key']]['name'] ?? ''),
+            'message' => $newHp <= 0 ? 'Boss kalah. Klaim reward di halaman Dungeon.' : 'Damage masuk ke ' . ($bosses[$raid['boss_key']]['name'] ?? ''),
         ];
 
     } catch (Throwable $eDungeon) {

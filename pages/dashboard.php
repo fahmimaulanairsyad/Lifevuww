@@ -57,8 +57,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $_SESSION['dashboard_alert'] = [
                         'type' => 'success',
                         'icon' => 'fa-box-open',
-                        'title' => 'Supply Crate Harian Terbuka!',
-                        'message' => '+20 EXP dan +25 Gold berhasil diklaim ke saldo karaktermu.'
+                        'title' => 'Supply Crate Terbuka',
+                        'message' => '+20 EXP dan +25 Gold masuk ke akunmu.'
                     ];
                     header("Location: dashboard.php");
                     exit();
@@ -102,8 +102,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     $_SESSION['dashboard_alert'] = [
                         'type' => 'danger',
                         'icon' => 'fa-heart',
-                        'title' => 'Protokol Pemulihan Darurat Berhasil!',
-                        'message' => '+30 HP berhasil dipulihkan secara gratis.'
+                        'title' => 'Pemulihan HP Berhasil',
+                        'message' => '+30 HP ditambahkan ke karaktermu.'
                     ];
                     header("Location: dashboard.php");
                     exit();
@@ -119,7 +119,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     }
 }
 
-$pageTitle = 'Dasbor';
+$pageTitle = 'Dashboard';
 require_once __DIR__ . '/../includes/header.php';
 
 try {
@@ -344,28 +344,28 @@ try {
 <div class="page-header dashboard-heading d-flex justify-content-between align-items-end flex-wrap gap-2">
     <div>
         <p class="dashboard-date font-mono"><?php echo htmlspecialchars(indo_short_date($todayDate)); ?></p>
-        <h1 class="page-title">Satu langkah lagi, <?php echo htmlspecialchars($user['username'] ?? 'Hunter'); ?></h1>
-        <p class="page-subtitle">Pilih aktivitas berikutnya. Progresmu tersimpan seiring kamu melangkah.</p>
+        <h1 class="page-title">Dashboard</h1>
+        <p class="page-subtitle">Fokus pada prioritas hari ini dan pantau progres karaktermu.</p>
     </div>
     <div class="dashboard-heading-actions">
-        <a href="journey.php" class="btn-core btn-outline"><i class="fas fa-route me-2" aria-hidden="true"></i>Perjalanan</a>
-        <button type="button" class="btn-core btn-primary" onclick="window.openFocusRiftModal && window.openFocusRiftModal();" title="Mulai sesi fokus">
-            <i class="fas fa-hourglass-half me-2" aria-hidden="true"></i>Mulai Fokus
+        <a href="journey.php" class="btn-core btn-outline"><i class="fas fa-route me-2" aria-hidden="true"></i>Journey</a>
+        <button type="button" class="btn-core btn-primary" onclick="window.openFocusRiftModal && window.openFocusRiftModal();" title="Mulai Focus Rift">
+            <i class="fas fa-hourglass-half me-2" aria-hidden="true"></i>Focus Rift
         </button>
-        <button type="button" class="btn-core btn-quiet dashboard-download" id="btnDownloadCardDashboard" title="Unduh Kartu Status PNG" aria-label="Unduh kartu status PNG">
+        <button type="button" class="btn-core btn-quiet dashboard-download" id="btnDownloadCardDashboard" title="Unduh Kartu Karakter PNG" aria-label="Unduh kartu karakter PNG">
             <i class="fas fa-camera" aria-hidden="true"></i>
         </button>
     </div>
 </div>
 
-<section class="dashboard-next" aria-labelledby="daily-priorities-title">
+<section class="dashboard-next" data-tour-target="dash-priorities" aria-labelledby="daily-priorities-title">
     <?php $dailyPriorities = game_daily_priorities($todayTimeBlocks ?? []); ?>
     <div class="dashboard-next-heading">
         <div>
             <h2 id="daily-priorities-title">Prioritas hari ini</h2>
-            <p><?php echo count($dailyPriorities); ?> langkah berikutnya dipilih dari agenda aktifmu.</p>
+            <p><?php echo count($dailyPriorities); ?> agenda aktif yang perlu dikerjakan berikutnya.</p>
         </div>
-        <a href="habits.php" class="dashboard-text-link">Semua aktivitas <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
+        <a href="habits.php" class="dashboard-text-link">Semua Habit <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
     </div>
     <?php if ($dailyPriorities): ?>
         <div class="dashboard-priority-list">
@@ -374,7 +374,7 @@ try {
                     <span class="dashboard-priority-index font-mono"><?php echo str_pad((string) ($priorityIndex + 1), 2, '0', STR_PAD_LEFT); ?></span>
                     <div class="dashboard-priority-copy">
                         <h3><?php echo htmlspecialchars($priority['title']); ?></h3>
-                        <p><?php echo $priority['kind'] === 'habit' ? 'Kebiasaan' : 'Misi'; ?>
+                        <p><?php echo $priority['kind'] === 'habit' ? 'Habit' : 'Quest'; ?>
                             <span aria-hidden="true">/</span> <?php echo htmlspecialchars($priority['category']); ?>
                             <?php if (!empty($priority['start_time'])): ?>
                                 <span aria-hidden="true">/</span> <?php echo htmlspecialchars(substr($priority['start_time'], 0, 5)); ?>
@@ -391,14 +391,14 @@ try {
     <?php else: ?>
         <div class="dashboard-priority-empty">
             <span class="dashboard-empty-mark"><i class="fas fa-check" aria-hidden="true"></i></span>
-            <div><h3>Agenda hari ini selesai</h3><p>Kamu bisa berhenti di sini atau menyiapkan langkah untuk hari berikutnya.</p></div>
-            <a class="btn-core btn-outline" href="habits.php">Lihat kebiasaan</a>
+            <div><h3>Agenda hari ini selesai</h3><p>Semua Habit dan Quest yang dijadwalkan hari ini sudah tuntas.</p></div>
+            <a class="btn-core btn-outline" href="habits.php">Kelola Habit</a>
         </div>
     <?php endif; ?>
     <div class="dashboard-next-footer">
-        <a href="journey.php"><i class="fas fa-route me-2" aria-hidden="true"></i>Tujuan, rencana, dan jeda</a>
-        <button type="button" class="dashboard-focus-link" onclick="window.openFocusRiftModal && window.openFocusRiftModal();"><i class="fas fa-hourglass-half me-2" aria-hidden="true"></i>Mulai sesi fokus</button>
-        <a href="dungeon.php"><i class="fas fa-dungeon me-2" aria-hidden="true"></i>Lihat dungeon</a>
+        <a href="journey.php"><i class="fas fa-route me-2" aria-hidden="true"></i>Goal &amp; World Map</a>
+        <button type="button" class="dashboard-focus-link" onclick="window.openFocusRiftModal && window.openFocusRiftModal();"><i class="fas fa-hourglass-half me-2" aria-hidden="true"></i>Mulai Focus Rift</button>
+        <a href="dungeon.php"><i class="fas fa-dungeon me-2" aria-hidden="true"></i>Dungeon Boss</a>
     </div>
 </section>
 
@@ -415,21 +415,21 @@ try {
 $hpPercentage = min(100, max(0, ((int) ($user['hp'] ?? 100) / max(1, (int) ($user['max_hp'] ?? 100))) * 100));
 $expPercentage = min(100, max(0, (($totalExp - $currentLevelExp) / max(1, $nextLevelExp - $currentLevelExp)) * 100));
 ?>
-<section class="dashboard-overview" aria-label="Ringkasan karakter">
+<section class="dashboard-overview" data-tour-target="dash-overview" aria-label="Ringkasan karakter">
     <div class="dashboard-overview-main">
-        <div class="dashboard-overview-label"><span class="dashboard-live-dot"></span> <?php echo htmlspecialchars(game_world_label('ranks',$rank)); ?></div>
+        <div class="dashboard-overview-label"><span class="dashboard-live-dot"></span> <?php echo htmlspecialchars($user['username'] ?? 'Player'); ?></div>
         <div class="dashboard-overview-rank">
             <?php $rankBadge = game_badge_asset('rank', $rank); ?><span class="dashboard-rank-emblem"><img src="../assets/images/badges/<?php echo htmlspecialchars($rankBadge); ?>.png" alt="" width="34" height="34"></span>
-            <div><strong><?php echo htmlspecialchars($rank); ?></strong><span>Level <?php echo (int) $level; ?> · <?php echo number_format((int) $totalExp); ?> EXP</span></div>
+            <div><strong><?php echo htmlspecialchars($rank); ?></strong><span>Lv.<?php echo (int) $level; ?> · <?php echo number_format((int) $totalExp); ?> EXP</span></div>
         </div>
         <div class="dashboard-overview-bars">
             <div class="dashboard-overview-bar-row"><span>HP</span><div class="vitals-track"><div class="vitals-fill" style="width: <?php echo $hpPercentage; ?>%; background-color: var(--status-danger);"></div></div><strong><?php echo (int) ($user['hp'] ?? 100); ?>/<?php echo (int) ($user['max_hp'] ?? 100); ?></strong></div>
             <div class="dashboard-overview-bar-row"><span>EXP</span><div class="vitals-track"><div class="vitals-fill" style="width: <?php echo $expPercentage; ?>%; background-color: var(--accent);"></div></div><strong><?php echo number_format((int) max(0, $expToNextLevel)); ?> lagi</strong></div>
         </div>
     </div>
-    <div class="dashboard-overview-stat"><span>Gold</span><strong><i class="fas fa-coins" aria-hidden="true"></i><?php echo number_format((int) ($user['gold'] ?? 0)); ?></strong><a href="shop.php">Buka toko</a></div>
-    <div class="dashboard-overview-stat"><span>Kebiasaan</span><strong><?php echo (int) $completedHabits; ?><small>/<?php echo (int) $totalHabits; ?></small></strong><a href="habits.php">Lihat progres</a></div>
-    <div class="dashboard-overview-stat"><span>Streak tertinggi</span><strong><?php echo (int) $maxStreak; ?><small> hari</small></strong><a href="history.php">Lihat riwayat</a></div>
+    <div class="dashboard-overview-stat"><span>Gold</span><strong><i class="fas fa-coins" aria-hidden="true"></i><?php echo number_format((int) ($user['gold'] ?? 0)); ?></strong><a href="shop.php">Buka Shop</a></div>
+    <div class="dashboard-overview-stat"><span>Habit hari ini</span><strong><?php echo (int) $completedHabits; ?><small>/<?php echo (int) $totalHabits; ?></small></strong><a href="habits.php">Lihat Habit</a></div>
+    <div class="dashboard-overview-stat"><span>Streak tertinggi</span><strong><?php echo (int) $maxStreak; ?><small> hari</small></strong><a href="history.php">Lihat Riwayat</a></div>
 </section>
 
 <?php
@@ -439,18 +439,18 @@ $dashComp = $dashCompanions[$dashCompKey];
 $dashBond = game_companion_level((int) ($user['companion_exp'] ?? 0));
 $dashOverdrive = !empty($user['overdrive_until']) && strtotime((string) $user['overdrive_until']) > time();
 ?>
-<section class="dashboard-companion-strip" aria-label="Status companion dan skill">
+<section class="dashboard-companion-strip" data-tour-target="dash-companion" aria-label="Status Companion dan Skill Points">
     <div class="dashboard-companion-summary">
         <?php if (!empty($dashComp['image']) && file_exists(__DIR__ . '/../' . $dashComp['image'])): ?>
             <img src="../<?php echo htmlspecialchars($dashComp['image'], ENT_QUOTES, 'UTF-8'); ?>" alt="" width="42" height="42">
         <?php else: ?>
             <span class="dashboard-companion-icon"><i class="fas <?php echo htmlspecialchars($dashComp['icon'], ENT_QUOTES, 'UTF-8'); ?>" aria-hidden="true"></i></span>
         <?php endif; ?>
-        <div><span>Companion aktif</span><strong><?php echo htmlspecialchars($dashComp['name']); ?></strong><small><?php echo htmlspecialchars($dashBond['stage']); ?> · Lv.<?php echo (int) $dashBond['bond_level']; ?></small></div>
+        <div><span>Companion aktif</span><strong><?php echo htmlspecialchars($dashComp['name']); ?></strong><small><?php echo htmlspecialchars($dashBond['stage']); ?> · Bond Lv.<?php echo (int) $dashBond['bond_level']; ?></small></div>
     </div>
-    <div class="dashboard-companion-meta"><span>Skill point</span><strong><?php echo game_available_skill_points((int) ($user['level'] ?? 1), (int) ($user['spent_skill_points'] ?? 0)); ?> SP tersedia</strong></div>
+    <div class="dashboard-companion-meta"><span>Skill Points</span><strong><?php echo game_available_skill_points((int) ($user['level'] ?? 1), (int) ($user['spent_skill_points'] ?? 0)); ?> SP tersedia</strong></div>
     <?php if ($dashOverdrive): ?><span class="badge-status warning font-mono"><i class="fas fa-bolt me-1" aria-hidden="true"></i>Overdrive +50% EXP sampai <?php echo htmlspecialchars(date('H:i', strtotime((string) $user['overdrive_until']))); ?></span><?php endif; ?>
-    <a href="skills.php" class="dashboard-text-link">Kelola companion <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
+    <a href="skills.php" class="dashboard-text-link">Skills &amp; Companion <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a>
 </section>
 
 <?php if (isset($_SESSION['dashboard_alert'])): 
@@ -475,16 +475,16 @@ $dashOverdrive = !empty($user['overdrive_until']) && strtotime((string) $user['o
 <?php endif; ?>
 
 <?php if ($isEmergency && !$isHealedToday): ?>
-    <!-- Emergency Recovery Zone (Zona Darurat) -->
-    <div class="alert alert-dismissible fade show mb-3 d-flex align-items-center justify-content-between p-3" role="alert" style="background: rgba(244, 63, 94, 0.12); border: 1px solid rgba(244, 63, 94, 0.35); border-radius: var(--radius);">
+    <!-- Emergency Recovery Banner -->
+    <div class="alert alert-dismissible fade show mb-3 d-flex align-items-center justify-content-between p-3" role="alert" style="background: rgba(244, 63, 94, 0.08); border: 1px solid rgba(244, 63, 94, 0.25); border-radius: var(--radius);">
         <div class="d-flex align-items-center gap-3">
-            <div style="width: 38px; height: 38px; border-radius: 50%; background-color: var(--status-danger-dim); border: 1px solid var(--status-danger); color: var(--status-danger); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0;">
+            <div style="width: 34px; height: 34px; border-radius: 8px; background-color: var(--status-danger-dim); border: 1px solid rgba(244, 63, 94, 0.3); color: var(--status-danger); display: flex; align-items: center; justify-content: center; font-size: 0.95rem; flex-shrink: 0;">
                 <i class="fas fa-heart-crack"></i>
             </div>
             <div>
-                <strong style="font-size: 0.9rem; color: #fca5a5; display: block;"><i class="fas fa-triangle-exclamation me-1"></i> ZONA DARURAT: Vital Karakter Kritis!</strong>
+                <strong style="font-size: 0.88rem; color: #fca5a5; display: block;">HP rendah</strong>
                 <div style="font-size: 0.8rem; color: var(--text-secondary);">
-                    Poin kesehatanmu saat ini tersisa <span class="text-danger font-mono fw-bold"><?php echo (int)($user['hp'] ?? 0); ?> HP</span>. Tuntaskan minimal 1 rutinitas atau misi hari ini untuk mengaktifkan pemulihan darurat (+30 HP).
+                    HP tersisa <span class="text-danger font-mono fw-bold"><?php echo (int)($user['hp'] ?? 0); ?></span>. Selesaikan minimal 1 Habit atau Quest hari ini untuk klaim pemulihan gratis +30 HP.
                 </div>
             </div>
         </div>
@@ -493,12 +493,12 @@ $dashOverdrive = !empty($user['overdrive_until']) && strtotime((string) $user['o
                 <form method="POST" action="dashboard.php" class="m-0">
                     <?php echo csrf_field(); ?>
                     <button type="submit" name="emergency_heal" value="1" class="btn-core btn-accent font-mono" style="background-color: var(--status-danger) !important; border-color: var(--status-danger) !important; color: #fff !important; font-size: 0.78rem;">
-                        <i class="fas fa-heart me-1"></i> Pemulihan Darurat (+30 HP)
+                        Pulihkan +30 HP
                     </button>
                 </form>
             <?php else: ?>
-                <button type="button" class="btn-core btn-outline font-mono text-muted" disabled style="opacity: 0.6; cursor: not-allowed; font-size: 0.76rem;" title="Selesaikan minimal 1 habit atau quest hari ini">
-                    <i class="fas fa-lock me-1"></i> Pemulihan Terkunci (0/1)
+                <button type="button" class="btn-core btn-outline font-mono text-muted" disabled style="opacity: 0.6; cursor: not-allowed; font-size: 0.76rem;" title="Selesaikan minimal 1 Habit atau Quest hari ini">
+                    <i class="fas fa-lock me-1"></i> Terkunci (0/1)
                 </button>
             <?php endif; ?>
         </div>
@@ -512,33 +512,33 @@ $dashOverdrive = !empty($user['overdrive_until']) && strtotime((string) $user['o
     <div class="alert alert-dismissible fade show mb-3 d-flex align-items-center justify-content-between p-3" role="status" style="background-color: var(--bg-surface); border: 1px solid var(--border-subtle); border-radius: var(--radius);">
         <div class="d-flex align-items-center gap-3">
             <?php if (!empty($mReport['damage']) && $mReport['damage'] > 0): ?>
-                <div style="width: 32px; height: 32px; border-radius: 50%; background-color: var(--status-danger-dim); border: 1px solid rgba(244, 63, 94, 0.3); color: var(--status-danger); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <div style="width: 32px; height: 32px; border-radius: 8px; background-color: var(--status-danger-dim); border: 1px solid rgba(244, 63, 94, 0.25); color: var(--status-danger); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                     <i class="fas fa-heart-broken"></i>
                 </div>
                 <div>
-                    <strong style="font-size: 0.88rem; color: var(--text-primary); display: block;">Laporan Hari Baru</strong>
+                    <strong style="font-size: 0.88rem; color: var(--text-primary); display: block;">Ringkasan kemarin</strong>
                     <div style="font-size: 0.8rem; color: var(--text-secondary);">
-                        Ada rutinitas kemarin yang terlewat. Kamu menerima penalti <span class="text-danger font-mono">-<?php echo (int) $mReport['damage']; ?> HP</span>.
+                        Ada Habit kemarin yang terlewat. HP berkurang <span class="text-danger font-mono">-<?php echo (int) $mReport['damage']; ?></span>.
                     </div>
                 </div>
             <?php elseif (!empty($mReport['frozen'])): ?>
-                <div style="width: 32px; height: 32px; border-radius: 50%; background-color: var(--status-info-dim); border: 1px solid rgba(6, 182, 212, 0.3); color: var(--status-info); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <div style="width: 32px; height: 32px; border-radius: 8px; background-color: var(--status-info-dim); border: 1px solid rgba(6, 182, 212, 0.25); color: var(--status-info); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                     <i class="fas fa-snowflake"></i>
                 </div>
                 <div>
-                    <strong style="font-size: 0.88rem; color: var(--text-primary); display: block;">Laporan Hari Baru</strong>
+                    <strong style="font-size: 0.88rem; color: var(--text-primary); display: block;">Ringkasan kemarin</strong>
                     <div style="font-size: 0.8rem; color: var(--text-secondary);">
-                        Perisai Streak Freeze berhasil melindungi HP dan streak rutinitasmu dari hari kemarin!
+                        Streak Freeze melindungi HP dan streak kemarin tanpa penalti.
                     </div>
                 </div>
             <?php else: ?>
-                <div style="width: 32px; height: 32px; border-radius: 50%; background-color: var(--accent-dim); border: 1px solid var(--accent); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                <div style="width: 32px; height: 32px; border-radius: 8px; background-color: var(--accent-dim); border: 1px solid var(--accent-border); color: var(--accent); display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
                     <i class="fas fa-sun"></i>
                 </div>
                 <div>
-                    <strong style="font-size: 0.88rem; color: var(--text-primary); display: block;">Laporan Hari Baru</strong>
+                    <strong style="font-size: 0.88rem; color: var(--text-primary); display: block;">Ringkasan kemarin</strong>
                     <div style="font-size: 0.8rem; color: var(--text-secondary);">
-                        Selamat datang kembali! Seluruh rutinitas kemarin berhasil kamu tuntaskan tanpa penalti.
+                        Semua Habit kemarin selesai tanpa penalti.
                     </div>
                 </div>
             <?php endif; ?>
@@ -547,25 +547,25 @@ $dashOverdrive = !empty($user['overdrive_until']) && strtotime((string) $user['o
     </div>
 <?php endif; ?>
 
-<!-- Daily System Directive (Supply Crate Harian) -->
-<div class="bento-panel spotlight-card mb-4" style="border-top: 1px solid rgba(245, 158, 11, 0.4); background: linear-gradient(180deg, rgba(245, 158, 11, 0.05) 0%, rgba(17, 17, 20, 0.95) 45%);">
+<!-- Daily Supply Crate -->
+<div class="bento-panel mb-4" data-tour-target="dash-crate">
     <div class="panel-header mb-3">
         <div>
-            <h3 class="panel-title"><i class="fas fa-box text-warning"></i> Daily System Directive</h3>
-            <p class="text-muted mb-0" style="font-size: 0.78rem;">Selesaikan dua arahan taktis harian untuk membuka Supply Crate perbekalan.</p>
+            <h3 class="panel-title">Daily Supply Crate</h3>
+            <p class="text-muted mb-0" style="font-size: 0.78rem;">Selesaikan dua target harian ini untuk membuka bonus +20 EXP dan +25 Gold.</p>
         </div>
         <div>
             <?php if ($isCrateClaimedToday): ?>
-                <span class="badge-status accent font-mono" style="font-size: 0.75rem;">
-                    <i class="fas fa-check-double me-1"></i> Crate Terklaim
+                <span class="badge-status accent font-mono" style="font-size: 0.74rem;">
+                    <i class="fas fa-check me-1"></i> Sudah diklaim
                 </span>
             <?php elseif ($target1Met && $target2Met): ?>
-                <span class="badge-status warning font-mono pulse-live" style="font-size: 0.75rem;">
-                    <i class="fas fa-gift me-1"></i> Siap Diklaim!
+                <span class="badge-status warning font-mono" style="font-size: 0.74rem;">
+                    Siap diklaim
                 </span>
             <?php else: ?>
-                <span class="badge-status font-mono" style="font-size: 0.75rem;">
-                    Progres Arahan
+                <span class="badge-status font-mono" style="font-size: 0.74rem;">
+                    <?php echo ($target1Met ? 1 : 0) + ($target2Met ? 1 : 0); ?> / 2 target
                 </span>
             <?php endif; ?>
         </div>
@@ -574,21 +574,21 @@ $dashOverdrive = !empty($user['overdrive_until']) && strtotime((string) $user['o
     <div class="row g-3 align-items-center">
         <div class="col-md-8">
             <div class="d-flex flex-column gap-2">
-                <!-- Directive 1 -->
+                <!-- Target 1 -->
                 <div class="d-flex align-items-center justify-content-between p-2" style="background: var(--bg-surface-hover); border: 1px solid var(--border-hairline); border-radius: var(--radius);">
                     <div class="d-flex align-items-center gap-2">
-                        <i class="fas <?php echo $target1Met ? 'fa-check-circle text-accent' : 'fa-circle text-muted'; ?>" style="font-size: 0.85rem;"></i>
-                        <span style="font-size: 0.82rem; color: var(--text-primary);">Arahan 1: Tuntaskan minimal 2 Rutinitas hari ini</span>
+                        <i class="fas <?php echo $target1Met ? 'fa-check-circle text-accent' : 'fa-circle text-muted'; ?>" style="font-size: 0.82rem;"></i>
+                        <span style="font-size: 0.82rem; color: var(--text-primary);">Selesaikan minimal 2 Habit hari ini</span>
                     </div>
                     <span class="badge-status font-mono <?php echo $target1Met ? 'accent' : ''; ?>" style="font-size: 0.72rem;">
                         <?php echo min(2, $doneHabitsToday); ?> / 2
                     </span>
                 </div>
-                <!-- Directive 2 -->
+                <!-- Target 2 -->
                 <div class="d-flex align-items-center justify-content-between p-2" style="background: var(--bg-surface-hover); border: 1px solid var(--border-hairline); border-radius: var(--radius);">
                     <div class="d-flex align-items-center gap-2">
-                        <i class="fas <?php echo $target2Met ? 'fa-check-circle text-accent' : 'fa-circle text-muted'; ?>" style="font-size: 0.85rem;"></i>
-                        <span style="font-size: 0.82rem; color: var(--text-primary);">Arahan 2: Tuntaskan minimal 1 Misi atau 1 Agenda Time-Block</span>
+                        <i class="fas <?php echo $target2Met ? 'fa-check-circle text-accent' : 'fa-circle text-muted'; ?>" style="font-size: 0.82rem;"></i>
+                        <span style="font-size: 0.82rem; color: var(--text-primary);">Selesaikan minimal 1 Quest atau 1 jadwal time-block</span>
                     </div>
                     <span class="badge-status font-mono <?php echo $target2Met ? 'accent' : ''; ?>" style="font-size: 0.72rem;">
                         <?php echo min(1, ($doneQuestsToday + $doneTbHabits + $doneTbQuests)); ?> / 1
@@ -599,41 +599,39 @@ $dashOverdrive = !empty($user['overdrive_until']) && strtotime((string) $user['o
 
         <div class="col-md-4 text-center">
             <?php if ($isCrateClaimedToday): ?>
-                <div class="p-3" style="background: rgba(16, 185, 129, 0.08); border: 1px solid var(--accent-border); border-radius: var(--radius);">
-                    <i class="fas fa-box-open text-accent fa-2x mb-2"></i>
-                    <div class="font-mono text-accent" style="font-size: 0.85rem; font-weight: 600;">Supply Crate Hari Ini Sudah Diklaim</div>
-                    <div class="text-muted mt-1" style="font-size: 0.72rem;">Kembali lagi besok untuk arahan sistem selanjutnya!</div>
+                <div class="p-3" style="background: var(--bg-surface-hover); border: 1px solid var(--accent-border); border-radius: var(--radius);">
+                    <div class="font-mono text-accent" style="font-size: 0.82rem; font-weight: 500;">Supply Crate sudah diklaim</div>
+                    <div class="text-muted mt-1" style="font-size: 0.72rem;">Target baru tersedia besok.</div>
                 </div>
             <?php elseif ($target1Met && $target2Met): ?>
                 <form method="POST" action="dashboard.php" class="m-0">
                     <?php echo csrf_field(); ?>
                     <button type="submit" name="claim_supply_crate" value="1" class="btn-core btn-accent font-mono w-100 py-3" style="font-size: 0.84rem;">
-                        <i class="fas fa-gift me-1"></i> Klaim Supply Crate<br>
-                        <span style="font-size: 0.72rem; opacity: 0.9;">(+20 EXP &amp; +25 Gold)</span>
+                        Klaim Supply Crate<br>
+                        <span style="font-size: 0.72rem; opacity: 0.9;">+20 EXP · +25 Gold</span>
                     </button>
                 </form>
             <?php else: ?>
                 <div class="p-3" style="background: var(--bg-surface-hover); border: 1px dashed var(--border-hairline); border-radius: var(--radius);">
-                    <i class="fas fa-lock text-muted fa-2x mb-2"></i>
-                    <div class="font-mono text-muted" style="font-size: 0.82rem;">Supply Crate Tersegel</div>
-                    <div class="text-muted mt-1" style="font-size: 0.72rem;">Selesaikan kedua arahan di samping untuk membuka segel crate (+20 EXP &amp; +25 Gold).</div>
+                    <div class="font-mono text-secondary" style="font-size: 0.8rem;">Supply Crate terkunci</div>
+                    <div class="text-muted mt-1" style="font-size: 0.72rem;">Reward: +20 EXP &amp; +25 Gold.</div>
                 </div>
             <?php endif; ?>
         </div>
     </div>
 </div>
 
-<!-- Ringkasan Jadwal Time-Block Hari Ini -->
-<div class="bento-panel spotlight-card mb-4" style="margin-top: 1.5rem;">
+<!-- Ringkasan Jadwal Hari Ini -->
+<div class="bento-panel mb-4" style="margin-top: 1.25rem;">
     <div class="panel-header">
         <div>
-            <h3 class="panel-title"><i class="fas fa-clock text-accent"></i> Jadwal Time-Block Hari Ini</h3>
-            <p class="text-muted mb-0" style="font-size: 0.78rem;">Agenda rutinitas dan misi aktif berdasarkan rentang jam fokus.</p>
+            <h3 class="panel-title">Jadwal Hari Ini</h3>
+            <p class="text-muted mb-0" style="font-size: 0.78rem;">Habit dan Quest yang dijadwalkan hari ini.</p>
         </div>
         <div class="d-flex align-items-center gap-2">
-            <span class="badge-status font-mono" style="font-size: 0.72rem;"><?php echo count($todayTimeBlocks); ?> Agenda</span>
+            <span class="text-muted font-mono" style="font-size: 0.72rem;"><?php echo count($todayTimeBlocks); ?> agenda</span>
             <a href="calendar.php" class="btn-core btn-outline font-mono" style="font-size: 0.75rem;">
-                <i class="fas fa-calendar-alt me-1"></i> Kalender Taktis &rarr;
+                Buka Kalender &rarr;
             </a>
         </div>
     </div>
@@ -654,23 +652,21 @@ $dashOverdrive = !empty($user['overdrive_until']) && strtotime((string) $user['o
                                 <?php echo htmlspecialchars($tb['title']); ?>
                             </div>
                             <div class="data-meta font-mono">
-                                <span class="badge-status font-mono"><?php echo $tb['kind'] === 'quest' ? 'Misi' : 'Habit'; ?></span>
-                                <span class="badge-status"><?php echo htmlspecialchars($tb['category']); ?></span>
+                                <span><?php echo $tb['kind'] === 'quest' ? 'Quest' : 'Habit'; ?></span>
+                                <span>· <?php echo htmlspecialchars($tb['category']); ?></span>
                                 <?php if ($hasTime): ?>
-                                    <span class="badge-status font-mono <?php echo $isLive ? 'accent' : ''; ?>">
-                                        <i class="fas fa-clock me-1"></i><?php echo htmlspecialchars(format_time_block($tb['start_time'], $tb['end_time'])); ?>
-                                    </span>
+                                    <span class="<?php echo $isLive ? 'text-accent' : ''; ?>">· <?php echo htmlspecialchars(format_time_block($tb['start_time'], $tb['end_time'])); ?></span>
                                 <?php else: ?>
-                                    <span class="badge-status font-mono text-muted">Sepanjang Hari</span>
+                                    <span>· Sepanjang hari</span>
                                 <?php endif; ?>
                                 <?php if ($isLive): ?>
-                                    <span class="badge-status accent font-mono pulse-live"><i class="fas fa-circle me-1" style="font-size: 0.45rem;"></i>LIVE NOW</span>
+                                    <span class="timeblock-live-tag">Live</span>
                                 <?php endif; ?>
                             </div>
                         </div>
                     </div>
                     <div class="data-actions">
-                        <span class="badge-status accent font-mono">
+                        <span class="font-mono text-accent" style="font-size: 0.76rem;">
                             +<?php echo htmlspecialchars($tb['exp']); ?> EXP
                         </span>
                     </div>
@@ -682,22 +678,22 @@ $dashOverdrive = !empty($user['overdrive_until']) && strtotime((string) $user['o
                 </div>
             <?php endif; ?>
         <?php else: ?>
-            <div class="text-center py-4 text-muted" style="font-size: 0.85rem;">
-                Belum ada jadwal khusus hari ini. Buka kalender untuk merencanakan time-blocking!
+            <div class="text-center py-4 text-muted" style="font-size: 0.84rem;">
+                Belum ada jadwal hari ini. Tambahkan jam pada Habit atau Quest untuk mulai time-blocking.
             </div>
         <?php endif; ?>
     </div>
 </div>
 
-<!-- 7-Day Activity Velocity Panel -->
-<div class="bento-panel spotlight-card mb-4" style="margin-top: 1.5rem;">
+<!-- 7-Day Activity Panel -->
+<div class="bento-panel mb-4" style="margin-top: 1.25rem;">
     <div class="panel-header">
         <div>
-            <h3 class="panel-title"><i class="fas fa-chart-bar text-accent"></i> Velocity Performa 7 Hari</h3>
-            <p class="text-muted mb-0" style="font-size: 0.78rem;">Akumulasi EXP dari rutinitas dan petualangan.</p>
+            <h3 class="panel-title">Progres 7 Hari</h3>
+            <p class="text-muted mb-0" style="font-size: 0.78rem;">Total EXP harian dari Habit dan Quest.</p>
         </div>
-        <span class="badge-status accent font-mono">
-            <span class="count-up" data-target="<?php echo (int)array_sum($activityData); ?>"><?php echo number_format(array_sum($activityData)); ?></span> EXP TERKUMPUL
+        <span class="text-accent font-mono" style="font-size: 0.78rem;">
+            <span class="count-up" data-target="<?php echo (int)array_sum($activityData); ?>"><?php echo number_format(array_sum($activityData)); ?></span> EXP
         </span>
     </div>
     <div style="height: 180px; width: 100%;">
@@ -708,8 +704,8 @@ $dashOverdrive = !empty($user['overdrive_until']) && strtotime((string) $user['o
 <!-- Recent Completions Stream -->
 <div class="bento-panel">
     <div class="panel-header">
-        <h3 class="panel-title"><i class="fas fa-history text-muted"></i> Penyelesaian Terakhir</h3>
-        <a href="history.php" style="font-size: 0.78rem; color: var(--text-secondary);">Lihat semua →</a>
+        <h3 class="panel-title">Aktivitas Terakhir</h3>
+        <a href="history.php" style="font-size: 0.78rem; color: var(--text-secondary);">Lihat semua &rarr;</a>
     </div>
     
     <div class="data-list">
@@ -724,20 +720,20 @@ $dashOverdrive = !empty($user['overdrive_until']) && strtotime((string) $user['o
                             <div class="data-title"><?php echo htmlspecialchars($act['item_name']); ?></div>
                             <div class="data-meta font-mono">
                                 <span><?php echo indo_short_date($act['completed_at'], true); ?></span>
-                                <span class="badge-status font-mono"><?php echo $act['item_type'] === 'quest' ? 'Misi' : 'Kebiasaan'; ?></span>
+                                <span>· <?php echo $act['item_type'] === 'quest' ? 'Quest' : 'Habit'; ?></span>
                             </div>
                         </div>
                     </div>
                     <div class="data-actions">
-                        <span class="badge-status accent font-mono">
+                        <span class="font-mono text-accent" style="font-size: 0.76rem;">
                             +<?php echo htmlspecialchars($act['exp_reward']); ?> EXP
                         </span>
                     </div>
                 </div>
             <?php endforeach; ?>
         <?php else: ?>
-            <div class="text-center py-4 text-muted" style="font-size: 0.85rem;">
-                Belum ada aktivitas tercatat. Saatnya bergerak!
+            <div class="text-center py-4 text-muted" style="font-size: 0.84rem;">
+                Belum ada aktivitas selesai.
             </div>
         <?php endif; ?>
     </div>

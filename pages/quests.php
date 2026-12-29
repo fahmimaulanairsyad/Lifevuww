@@ -269,7 +269,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 // Set Session untuk Dopamine Toast & Confetti
                 $_SESSION['reward_toast'] = [
                     'type' => $isBoss ? 'boss' : 'quest',
-                    'name' => $isBoss ? "⚔️ BOSS CONQUERED: {$quest['quest_name']} [ ⚡ +1 Mastery Trophy ]" : $quest['quest_name'],
+                    'name' => $isBoss ? "Boss Quest selesai: {$quest['quest_name']} (+1 Trophy)" : $quest['quest_name'],
                     'exp' => $expReward,
                     'gold' => $goldReward,
                     'is_boss' => $isBoss
@@ -487,7 +487,7 @@ try {
 }
 
 // Header baru di-include SETELAH semua handler POST (redirect butuh belum ada output)
-$pageTitle = 'Misi';
+$pageTitle = 'Quest';
 require_once __DIR__ . '/../includes/header.php';
 ?>
 
@@ -499,7 +499,7 @@ require_once __DIR__ . '/../includes/header.php';
                 <?php echo csrf_field(); ?>
                 <input type="hidden" name="add_quest" value="1">
                 <div class="modal-header">
-                    <h5 class="modal-title" style="font-size: 1rem; font-weight: 600;"><i class="fas fa-plus me-2 text-accent"></i> Buat Misi Baru</h5>
+                    <h5 class="modal-title" style="font-size: 1rem; font-weight: 500;">Tambah Quest</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
                 <div class="modal-body">
@@ -557,7 +557,7 @@ require_once __DIR__ . '/../includes/header.php';
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-core btn-ghost" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" name="add_quest" value="1" class="btn-core btn-primary">Mulai Misi</button>
+                    <button type="submit" name="add_quest" value="1" class="btn-core btn-primary">Simpan Quest</button>
                 </div>
             </form>
         </div>
@@ -566,11 +566,11 @@ require_once __DIR__ . '/../includes/header.php';
 
 <div class="page-header">
     <div>
-        <h1 class="page-title">Misi Aktif</h1>
-        <p class="page-subtitle">Target jangka panjang, proyek, dan tantangan ambisius.</p>
+        <h1 class="page-title">Quest</h1>
+        <p class="page-subtitle">Target berbatas waktu dan proyek besar dengan Boss Quest.</p>
     </div>
     <button type="button" class="btn-core btn-primary" data-bs-toggle="modal" data-bs-target="#addQuestModal">
-        <i class="fas fa-plus"></i> Misi Baru
+        <i class="fas fa-plus"></i> Tambah Quest
     </button>
 </div>
 
@@ -602,7 +602,7 @@ require_once __DIR__ . '/../includes/header.php';
     <?php if (empty($quests)): ?>
         <div class="text-center py-5 text-muted">
             <i class="fas fa-map-marked-alt fa-2x mb-3" style="opacity: 0.3;"></i>
-            <p class="mb-0">Belum ada misi berjalan. Mulai petualangan baru!</p>
+            <p class="mb-0">Belum ada Quest aktif. Buat target pertamamu untuk memulai.</p>
         </div>
     <?php else: ?>
         <div class="task-filter-bar mb-3">
@@ -672,7 +672,7 @@ require_once __DIR__ . '/../includes/header.php';
                                 <span class="badge-status"><?php echo htmlspecialchars($quest['category']); ?></span>
                                 <span class="badge-status font-mono"><?php echo htmlspecialchars($quest['difficulty']); ?></span>
                                 <span class="badge-status font-mono <?php echo $daysLeft <= 1 ? 'danger' : ($daysLeft <= 3 ? 'warning' : ''); ?>">
-                                    <i class="fas fa-hourglass-half"></i> <?php echo $daysLeft < 0 ? 'Telat' : ($daysLeft === 0 ? 'Hari Terakhir!' : "Sisa {$daysLeft} hari"); ?>
+                                    <i class="fas fa-hourglass-half"></i> <?php echo $daysLeft < 0 ? 'Telat' : ($daysLeft === 0 ? 'Hari terakhir' : "Sisa {$daysLeft} hari"); ?>
                                 </span>
                                 <span class="text-danger font-mono" title="Penalti jika gagal"><i class="fas fa-heart text-danger"></i> -<?php echo $hpPenalty; ?> HP</span>
                                 <?php if (!empty($quest['start_time']) && !empty($quest['end_time'])): 
@@ -682,14 +682,14 @@ require_once __DIR__ . '/../includes/header.php';
                                         <i class="fas fa-clock me-1"></i><?php echo htmlspecialchars(format_time_block($quest['start_time'], $quest['end_time'])); ?>
                                     </span>
                                     <?php if ($isLive): ?>
-                                        <span class="badge-status accent font-mono pulse-live"><i class="fas fa-circle me-1" style="font-size: 0.45rem;"></i>LIVE NOW</span>
+                                        <span class="timeblock-live-tag">Live</span>
                                     <?php endif; ?>
                                 <?php endif; ?>
                             </div>
 
                             <!-- Boss Quest HP Bar & Subtask Checklist -->
                             <?php if ($totalSub > 0): ?>
-                                <div class="boss-card-container spotlight-card holo-card mt-2 p-3" style="max-width: 520px;">
+                                <div class="boss-card-container mt-2 p-3" style="max-width: 520px;">
                                     <div class="d-flex justify-content-between align-items-center font-mono text-danger mb-1" style="font-size: 0.72rem;">
                                         <span><i class="fas fa-shield-virus me-1"></i> Sisa HP Boss</span>
                                         <span class="boss-hp-label"><?php echo $bossHpPct; ?>% (<?php echo ($totalSub - $doneSub); ?>/<?php echo $totalSub; ?> Fase)</span>
@@ -767,7 +767,7 @@ require_once __DIR__ . '/../includes/header.php';
                                 <input type="hidden" name="edit_quest" value="1">
                                 <input type="hidden" name="quest_id" value="<?php echo $quest['quest_id']; ?>">
                                 <div class="modal-header">
-                                    <h5 class="modal-title" style="font-size: 1rem; font-weight: 600;"><i class="fas fa-edit me-2 text-accent"></i> Ubah Misi</h5>
+                                    <h5 class="modal-title" style="font-size: 1rem; font-weight: 500;">Edit Quest</h5>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                                 </div>
                                 <div class="modal-body">
@@ -850,9 +850,7 @@ require_once __DIR__ . '/../includes/header.php';
 
 <?php if (!empty($completedQuests)): ?>
 <div class="panel-header mt-4 mb-2" style="border-bottom: 1px solid var(--border-hairline); padding-bottom: 0.6rem;">
-    <h3 class="panel-title" style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);">
-        <i class="fas fa-check-double text-accent me-1"></i> Misi Diselesaikan Hari Ini
-    </h3>
+    <h3 class="panel-title" style="font-size: 0.92rem; color: var(--text-primary);">Quest Selesai Hari Ini</h3>
 </div>
 
 <div class="bento-panel">
@@ -958,8 +956,8 @@ document.addEventListener('DOMContentLoaded', function() {
             if (isChecked) {
                 // Attacking Boss
                 const textHtml = (remainingPct === 0)
-                    ? '<span class="text-danger fw-bold"><i class="fas fa-skull text-danger me-1"></i>💀 Pertahanan Boss Hancur!</span>'
-                    : `<span class="text-danger fw-bold"><i class="fas fa-crosshairs text-danger me-1"></i>⚔️ -${stepPct}% HP Boss</span>`;
+                    ? '<span class="text-danger fw-bold"><i class="fas fa-skull text-danger me-1"></i>Boss HP 0%</span>'
+                    : `<span class="text-danger fw-bold"><i class="fas fa-crosshairs text-danger me-1"></i>-${stepPct}% Boss HP</span>`;
                 
                 if (window.spawnFloatingReward) {
                     window.spawnFloatingReward(x, y, textHtml);
@@ -972,7 +970,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (typeof LVSound !== 'undefined') LVSound.coin();
             } else {
                 // Reverting / Healing Boss (amber/warning, no shake)
-                const textHtml = `<span class="text-warning fw-bold"><i class="fas fa-undo-alt text-warning me-1"></i>↺ +${stepPct}% HP Boss Pulih</span>`;
+                const textHtml = `<span class="text-warning fw-bold"><i class="fas fa-undo-alt text-warning me-1"></i>+${stepPct}% Boss HP</span>`;
                 
                 if (window.spawnFloatingReward) {
                     window.spawnFloatingReward(x, y, textHtml);

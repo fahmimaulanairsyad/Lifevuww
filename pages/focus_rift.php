@@ -139,7 +139,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
         header('Content-Type: application/json; charset=utf-8');
         echo json_encode([
             'success' => true,
-            'message' => "⚡ FOCUS RIFT CLEARED! +{$expGain} EXP & +{$goldGain} Gold ({$attribute} dilatih)",
+            'message' => "Focus Rift selesai. +{$expGain} EXP dan +{$goldGain} Gold ({$attribute} +1).",
             'rift_title' => $rift['title'],
             'exp_gain' => $expGain,
             'gold_gain' => $goldGain,

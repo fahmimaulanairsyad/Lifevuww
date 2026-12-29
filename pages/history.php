@@ -121,18 +121,18 @@ function status_badge($status) {
 
 <div class="page-header">
     <div>
-        <h1 class="page-title">Riwayat Aktivitas</h1>
-        <p class="page-subtitle">Jejak penyelesaian habit dan misi per tanggal.</p>
+        <h1 class="page-title">Riwayat</h1>
+        <p class="page-subtitle">Catatan Habit dan Quest yang selesai per tanggal.</p>
     </div>
-    <a href="journal.php" class="btn-core btn-outline font-mono" style="font-size: 0.78rem;"><i class="fas fa-book text-accent me-1"></i> Tulis Jurnal</a>
+    <a href="journal.php" class="btn-core btn-outline font-mono" style="font-size: 0.78rem;">Tulis Jurnal</a>
 </div>
 
-<!-- Heatmap Konsistensi 60 Hari (GitHub Style) -->
-<div class="bento-panel spotlight-card holo-card mb-4 p-4">
+<!-- Heatmap Konsistensi 60 Hari -->
+<div class="bento-panel mb-4 p-4">
     <div class="panel-header flex-wrap gap-2">
         <div>
-            <h3 class="panel-title"><i class="fas fa-th text-accent"></i> Heatmap Konsistensi (60 Hari Terakhir)</h3>
-            <p class="text-muted mb-0" style="font-size: 0.78rem;">Peta visual keteraturan disiplin dan produktivitas harianmu.</p>
+            <h3 class="panel-title">Aktivitas 60 Hari Terakhir</h3>
+            <p class="text-muted mb-0" style="font-size: 0.78rem;">Klik kotak tanggal untuk menyaring log di bawah.</p>
         </div>
         <!-- 3 Mini Summary Metrics -->
         <div class="d-flex flex-wrap gap-2 font-mono" style="font-size: 0.72rem;">
@@ -350,7 +350,7 @@ function status_badge($status) {
                 <?php endforeach; ?>
             </div>
             <div class="btn-group" role="group" aria-label="Tipe">
-                <?php foreach (['all' => 'Semua', 'habit' => 'Kebiasaan', 'quest' => 'Misi'] as $k => $label): ?>
+                <?php foreach (['all' => 'Semua', 'habit' => 'Habit', 'quest' => 'Quest'] as $k => $label): ?>
                     <a href="history.php?range=<?php echo $range; ?>&type=<?php echo $k; ?>"
                        class="btn-core <?php echo $type === $k ? 'btn-primary' : 'btn-outline'; ?>"
                        style="padding: 0.4rem 0.8rem; font-size: 0.78rem; white-space: nowrap;"><?php echo $label; ?></a>
@@ -401,7 +401,7 @@ function status_badge($status) {
                                     <div class="data-title" style="font-size: 0.85rem;"><?php echo htmlspecialchars($it['name']); ?></div>
                                     <div class="data-meta font-mono">
                                         <span><?php echo htmlspecialchars($it['kind'] === 'quest' ? date('H:i', strtotime($it['done_at'])) : indo_short_date($it['done_at'])); ?></span>
-                                        <span><?php echo $it['kind'] === 'quest' ? 'Misi' : 'Kebiasaan'; ?></span>
+                                        <span><?php echo $it['kind'] === 'quest' ? 'Quest' : 'Habit'; ?></span>
                                     </div>
                                 </div>
                             </div>

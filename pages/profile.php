@@ -408,12 +408,12 @@ require_once __DIR__ . '/../includes/header.php';
 
 <div class="page-header d-flex justify-content-between align-items-end flex-wrap gap-2">
     <div>
-        <h1 class="page-title">Profil Karakter</h1>
-        <p class="page-subtitle">Kredensial pengguna, avatar identitas, dan statistik rekor seumur hidup.</p>
+        <h1 class="page-title">Profil</h1>
+        <p class="page-subtitle">Status karakter, spesialisasi, Achievement, dan pengaturan akun.</p>
     </div>
     <div>
-        <button type="button" class="btn-core btn-outline font-mono" id="btnDownloadCard" title="Unduh Kartu Status PNG Resolusi Tinggi">
-            <i class="fas fa-camera text-accent me-1"></i> Unduh Kartu Karakter (PNG)
+        <button type="button" class="btn-core btn-outline font-mono" id="btnDownloadCard" title="Unduh Kartu Karakter PNG">
+            <i class="fas fa-camera text-accent me-1"></i> Kartu Karakter (PNG)
         </button>
     </div>
 </div>
@@ -494,12 +494,12 @@ require_once __DIR__ . '/../includes/header.php';
     <div class="col-md-8">
         <div class="bento-panel h-100 p-4">
             <div class="panel-header">
-                <h3 class="panel-title"><i class="fas fa-chart-line text-accent"></i> Metrik Level & Perkembangan</h3>
+                <h3 class="panel-title">Progres Level</h3>
             </div>
             
             <div class="mb-4">
                 <div class="d-flex justify-content-between mb-1" style="font-size: 0.78rem;">
-                    <span style="font-weight: 500;">Tingkat <?php echo $level; ?></span>
+                    <span style="font-weight: 500;">Level <?php echo $level; ?></span>
                     <span class="font-mono text-accent"><?php echo number_format($totalExp); ?> / <?php echo number_format($level * 100); ?> EXP</span>
                 </div>
                 <div class="vitals-track">
@@ -507,21 +507,21 @@ require_once __DIR__ . '/../includes/header.php';
                     <div class="vitals-fill" style="width: <?php echo $expPercentage; ?>%; background-color: var(--accent);"></div>
                 </div>
                 <div class="d-flex justify-content-between text-muted mt-1 font-mono" style="font-size: 0.7rem;">
-                    <span>Progres ke Tingkat <?php echo $level + 1; ?></span>
-                    <span>SISA <?php echo number_format(max(0, $expToNextLevel)); ?> EXP</span>
+                    <span>Progres ke Level <?php echo $level + 1; ?></span>
+                    <span>Sisa <?php echo number_format(max(0, $expToNextLevel)); ?> EXP</span>
                 </div>
             </div>
 
             <div class="row g-3">
                 <div class="col-6">
                     <div style="padding: 1rem; background-color: var(--bg-surface-hover); border: 1px solid var(--border-hairline); border-radius: var(--radius);">
-                        <div class="text-muted mb-1" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">Misi Tuntas</div>
+                        <div class="text-muted mb-1" style="font-size: 0.72rem;">Quest selesai</div>
                         <div style="font-size: 1.75rem; font-family: var(--font-mono); font-weight: 600; line-height: 1;"><?php echo number_format($questStats['quests_completed'] ?? 0); ?></div>
                     </div>
                 </div>
                 <div class="col-6">
                     <div style="padding: 1rem; background-color: var(--bg-surface-hover); border: 1px solid var(--border-hairline); border-radius: var(--radius);">
-                        <div class="text-muted mb-1" style="font-size: 0.7rem; text-transform: uppercase; letter-spacing: 0.05em;">Kebiasaan Tuntas</div>
+                        <div class="text-muted mb-1" style="font-size: 0.72rem;">Habit selesai</div>
                         <div style="font-size: 1.75rem; font-family: var(--font-mono); font-weight: 600; line-height: 1; color: var(--accent);"><?php echo number_format($habitStats['habits_completed'] ?? 0); ?></div>
                     </div>
                 </div>
@@ -534,8 +534,8 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="bento-panel mt-3 p-4">
     <div class="panel-header mb-3">
         <div>
-            <h3 class="panel-title"><i class="fas fa-wand-magic-sparkles text-accent"></i> Spesialisasi Karakter & Aura Theme</h3>
-            <p class="text-muted mb-0" style="font-size: 0.78rem;">Pilih jalur spesialisasi untuk mengubah tema warna visual dan pancaran aura karaktermu.</p>
+            <h3 class="panel-title">Spesialisasi &amp; Tema</h3>
+            <p class="text-muted mb-0" style="font-size: 0.78rem;">Pilih spesialisasi untuk bonus pasif dan warna aksen aplikasi.</p>
         </div>
         <span class="badge-status accent font-mono" id="currentSpecBadge">
             <i class="fas fa-circle me-1" style="font-size: 0.5rem;"></i><?php echo htmlspecialchars($userSpec); ?>
@@ -606,8 +606,8 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="bento-panel mt-3 p-4">
     <div class="panel-header mb-3">
         <div>
-            <h3 class="panel-title"><i class="fas fa-trophy text-warning"></i> Etalase Trofi Boss (Boss Mastery)</h3>
-            <p class="text-muted mb-0" style="font-size: 0.78rem;">Trofi penaklukan monster misi besar & bonus pasif EXP seumur hidup.</p>
+            <h3 class="panel-title">Boss Trophies</h3>
+            <p class="text-muted mb-0" style="font-size: 0.78rem;">Daftar Boss Quest yang selesai (+2% EXP permanen per trofi, maks. 20%).</p>
         </div>
         <div class="d-flex align-items-center gap-2">
             <span class="badge-status warning font-mono" style="font-size: 0.75rem; padding: 0.25rem 0.65rem;">
@@ -622,7 +622,7 @@ require_once __DIR__ . '/../includes/header.php';
     <?php if (!empty($bossMastery['trophies'])): ?>
         <div class="trophy-grid">
             <?php foreach ($bossMastery['trophies'] as $tr): ?>
-                <div class="trophy-card holo-card">
+                <div class="trophy-card">
                     <div style="width: 40px; height: 40px; border-radius: var(--radius); background: rgba(245, 158, 11, 0.12); border: 1px solid rgba(245, 158, 11, 0.3); color: #f59e0b; display: flex; align-items: center; justify-content: center; font-size: 1.25rem; flex-shrink: 0;">
                         <i class="fas fa-crown"></i>
                     </div>
@@ -645,7 +645,7 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
             <div style="font-size: 0.88rem; font-weight: 500; color: var(--text-secondary);">Belum Ada Boss Quest yang Ditaklukkan</div>
             <p class="text-muted mt-1 mb-3" style="font-size: 0.76rem; max-width: 400px; margin-left: auto; margin-right: auto;">
-                Selesaikan misi bertingkat Hard atau memiliki sub-langkah di menu Misi untuk membuka Trofi Boss dan passive boost +2% EXP permanen!
+                Selesaikan Quest bertingkat Hard atau yang memiliki sub-langkah untuk membuka Boss Trophy dan bonus +2% EXP permanen.
             </p>
             <a href="quests.php" class="btn-core btn-outline font-mono" style="font-size: 0.78rem;">
                 <i class="fas fa-map-signs me-1"></i> Buka Daftar Misi
@@ -658,11 +658,11 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="bento-panel mt-3 p-4">
     <div class="panel-header mb-3">
         <div>
-            <h3 class="panel-title"><i class="fas fa-shield-halved text-accent"></i> Relik & Artefak Terpasang</h3>
-            <p class="text-muted mb-0" style="font-size: 0.78rem;">Perlengkapan permanen yang aktif melindungi dan memperkuat atribut karaktermu.</p>
+            <h3 class="panel-title">Relic Terpasang</h3>
+            <p class="text-muted mb-0" style="font-size: 0.78rem;">Bonus pasif permanen yang aktif di akunmu.</p>
         </div>
         <a href="shop.php" class="btn-core btn-ghost font-mono" style="font-size: 0.75rem;">
-            <i class="fas fa-store me-1"></i> Toko Hadiah →
+            <i class="fas fa-store me-1"></i> Buka Shop &rarr;
         </a>
     </div>
 
@@ -673,7 +673,7 @@ require_once __DIR__ . '/../includes/header.php';
                 if (!$rInfo) continue;
             ?>
                 <div class="col-md-4">
-                    <div class="bento-panel spotlight-card holo-card p-3 h-100" style="background: var(--bg-surface-hover); border-color: var(--accent-border);">
+                    <div class="bento-panel p-3 h-100" style="background: var(--bg-surface-hover); border-color: var(--accent-border);">
                         <div class="d-flex align-items-center justify-content-between mb-2">
                             <?php
                             $hasRelicImg = !empty($rInfo['image']) && file_exists(__DIR__ . '/../' . $rInfo['image']);
@@ -690,7 +690,7 @@ require_once __DIR__ . '/../includes/header.php';
                             <?php echo htmlspecialchars($rInfo['name']); ?>
                         </div>
                         <div class="text-accent mb-2" style="font-size: 0.74rem;">
-                            <i class="fas fa-sparkles me-1"></i><?php echo htmlspecialchars($rInfo['effect']); ?>
+                            <?php echo htmlspecialchars($rInfo['effect']); ?>
                         </div>
                         <div class="text-muted" style="font-size: 0.72rem; line-height: 1.35;">
                             <?php echo htmlspecialchars($rInfo['desc']); ?>
@@ -710,10 +710,10 @@ require_once __DIR__ . '/../includes/header.php';
             </div>
             <div style="font-size: 0.88rem; font-weight: 500; color: var(--text-secondary);">Belum Ada Relik Permanen</div>
             <p class="text-muted mt-1 mb-3" style="font-size: 0.76rem;">
-                Kunjungi Toko Hadiah untuk menempa Obsidian Chrono Blade, Signet of the Archon, atau Aegis Sovereign Mantle!
+                Kunjungi Shop untuk membeli Obsidian Chrono Blade, Signet of the Archon, atau Aegis Sovereign Mantle.
             </p>
             <a href="shop.php" class="btn-core btn-outline font-mono" style="font-size: 0.78rem;">
-                <i class="fas fa-coins text-warning me-1"></i> Kunjungi Toko Hadiah
+                <i class="fas fa-coins text-warning me-1"></i> Buka Shop
             </a>
         </div>
     <?php endif; ?>
@@ -723,17 +723,17 @@ require_once __DIR__ . '/../includes/header.php';
 <div class="bento-panel mt-3 p-4">
     <div class="panel-header mb-3">
         <div>
-            <h3 class="panel-title"><i class="fas fa-medal text-warning"></i> Lencana & Pencapaian (Achievements)</h3>
-            <p class="text-muted mb-0" style="font-size: 0.78rem;">Koleksi tanda kehormatan dan tonggak sejarah kedisiplinanmu.</p>
+            <h3 class="panel-title">Achievements</h3>
+            <p class="text-muted mb-0" style="font-size: 0.78rem;">Pencapaian yang terbuka seiring progresmu.</p>
         </div>
         <span class="badge-status accent font-mono">
-            <?php echo $unlockedBadgesCount; ?> / <?php echo count($achievements); ?> TERBUKA
+            <?php echo $unlockedBadgesCount; ?> / <?php echo count($achievements); ?> terbuka
         </span>
     </div>
 
     <div class="achievements-grid">
         <?php foreach ($achievements as $ach): ?>
-            <div class="achievement-card holo-card spotlight-card" style="background-color: var(--bg-surface-hover); border: 1px solid <?php echo $ach['unlocked'] ? 'var(--accent-border)' : 'var(--border-hairline)'; ?>; border-radius: var(--radius); transition: all 0.15s ease; <?php echo !$ach['unlocked'] ? 'opacity: 0.6;' : 'box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);'; ?>">
+            <div class="achievement-card" style="background-color: var(--bg-surface-hover); border: 1px solid <?php echo $ach['unlocked'] ? 'var(--accent-border)' : 'var(--border-hairline)'; ?>; border-radius: var(--radius); transition: all 0.15s ease; <?php echo !$ach['unlocked'] ? 'opacity: 0.6;' : 'box-shadow: 0 4px 12px rgba(16, 185, 129, 0.08);'; ?>">
                 <div>
                     <div class="d-flex align-items-center justify-content-between mb-2">
                         <div style="width: 36px; height: 36px; border-radius: 50%; background-color: <?php echo $ach['unlocked'] ? 'var(--accent-dim)' : 'rgba(255, 255, 255, 0.04)'; ?>; color: <?php echo $ach['unlocked'] ? 'var(--accent)' : 'var(--text-muted)'; ?>; display: flex; align-items: center; justify-content: center; font-size: 1rem; border: 1px solid <?php echo $ach['unlocked'] ? 'var(--accent)' : 'var(--border-hairline)'; ?>;">
@@ -793,7 +793,7 @@ require_once __DIR__ . '/../includes/header.php';
                            value="<?php echo htmlspecialchars(substr($user['reminder_time'] ?? '20:00:00', 0, 5)); ?>" required>
                     <button type="submit" name="save_reminder" value="1" class="btn-core btn-primary">Simpan</button>
                 </div>
-                <div class="text-muted mt-1" style="font-size: 0.72rem;">Jika rutinitas masih terbuka lewat jam ini, sistem akan mengomelimu.</div>
+                <div class="text-muted mt-1" style="font-size: 0.72rem;">Jika masih ada Habit yang belum selesai lewat jam ini, pengingat akan muncul.</div>
             </form>
         </div>
         <div class="col-md-8">

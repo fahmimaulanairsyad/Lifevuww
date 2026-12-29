@@ -40,13 +40,13 @@ if (isset($_SESSION['user_id'])) {
     <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha384-3B6NwesSXE7YJlcLI9RpRqGf2p/EgVH8BgoKTaUrmKNDkHPStTQ3EyoYjCGXaOTS" crossorigin="anonymous">
-    <link href="assets/css/style.css?v=20261228_01" rel="stylesheet">
+    <link href="assets/css/style.css?v=20261229_01" rel="stylesheet">
 
     <!-- Motion Stack: GSAP + ScrollTrigger + Lenis + Motion -->
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
-    <script defer src="assets/js/lv-motion.js?v=20261228_01"></script>
+    <script defer src="assets/js/lv-motion.js?v=20261229_01"></script>
     <!-- Confetti library for Interactive Preview -->
     <script defer src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js" integrity="sha384-HAH79XdRvHr6axVGh4xQWVCp14kcd32bNk4Xu0sHDHtFQ42n6BAM8ykvB47dGz6D" crossorigin="anonymous"></script>
 
@@ -96,9 +96,9 @@ if (isset($_SESSION['user_id'])) {
 
         <!-- Center Nav Anchor Links (Hidden on < 768px) -->
         <ul class="lp-nav-links d-none d-md-flex">
-            <li><a href="#lp-showcase" class="lp-nav-link">Simulasi Live</a></li>
-            <li><a href="#lp-ranks" class="lp-nav-link">Sistem Rank</a></li>
-            <li><a href="#lp-bento" class="lp-nav-link">Fitur RPG</a></li>
+            <li><a href="#lp-showcase" class="lp-nav-link">Simulasi</a></li>
+            <li><a href="#lp-ranks" class="lp-nav-link">Rank</a></li>
+            <li><a href="#lp-bento" class="lp-nav-link">Fitur</a></li>
         </ul>
 
         <!-- Right CTA Buttons -->
@@ -117,22 +117,21 @@ if (isset($_SESSION['user_id'])) {
 
         <div class="lp-hero-content">
             <h1 class="lp-hero-title" style="line-height: 1.18; overflow: visible !important;">
-                <span class="char-reveal" style="--char-i: 1; line-height: 1.28; padding-bottom: 0.24em; margin-bottom: -0.18em; overflow: visible;">Disiplin</span>
-                <span class="char-reveal" style="--char-i: 2; line-height: 1.28; padding-bottom: 0.24em; margin-bottom: -0.18em; overflow: visible;">Nyata</span>
-                <span class="char-reveal" style="--char-i: 3; line-height: 1.28; padding-bottom: 0.24em; margin-bottom: -0.18em; overflow: visible;">dalam</span>
-                <span class="char-reveal" style="--char-i: 4; line-height: 1.28; padding-bottom: 0.24em; margin-bottom: -0.18em; overflow: visible;">Format</span>
-                <span class="char-reveal" style="--char-i: 5; line-height: 1.28; padding-bottom: 0.24em; margin-bottom: -0.18em; overflow: visible;">Petualangan</span>
+                <span class="char-reveal" style="--char-i: 1; line-height: 1.28; padding-bottom: 0.24em; margin-bottom: -0.18em; overflow: visible;">Kelola</span>
+                <span class="char-reveal" style="--char-i: 2; line-height: 1.28; padding-bottom: 0.24em; margin-bottom: -0.18em; overflow: visible;">Habit</span>
+                <span class="char-reveal" style="--char-i: 3; line-height: 1.28; padding-bottom: 0.24em; margin-bottom: -0.18em; overflow: visible;">Harian</span><br class="d-none d-md-inline">
+                <span class="char-reveal" style="--char-i: 4; line-height: 1.28; padding-bottom: 0.24em; margin-bottom: -0.18em; overflow: visible;">Seperti</span>
+                <span class="char-reveal" style="--char-i: 5; line-height: 1.28; padding-bottom: 0.24em; margin-bottom: -0.18em; overflow: visible;">Progres</span>
                 <span class="char-reveal text-accent" style="--char-i: 6; line-height: 1.28; padding-bottom: 0.24em; margin-bottom: -0.18em; overflow: visible;">RPG</span>
             </h1>
 
             <p class="lp-hero-subtitle">
-                Ubah rutinitas harian jadi misi RPG. Kalahkan Boss Quest dan naikkan levelmu.
+                Catat Habit, selesaikan Quest, dan pantau 5 atribut hidupmu lewat EXP, Gold, dan kalender harian.
             </p>
 
             <div class="lp-cta-group">
                 <a href="register.php" class="lp-btn-adventure" id="btnMulaiPetualangan">
-                    <i class="fas fa-bolt" style="font-size: 0.82rem;"></i>
-                    <span>Mulai Petualangan</span>
+                    <span>Buat Akun Gratis</span>
                     <i class="fas fa-arrow-right" style="font-size: 0.78rem;"></i>
                 </a>
                 <form action="login.php" method="POST" style="margin: 0;">
@@ -169,7 +168,7 @@ if (isset($_SESSION['user_id'])) {
         </div>
 
         <!-- 3. 3D Perspective App Window Showcase (Interactive 3-Tab Mockup) -->
-        <div class="lp-mockup-window spotlight-card" id="lp-showcase">
+        <div class="lp-mockup-window" id="lp-showcase">
             <!-- Window Topbar -->
             <div class="lp-window-topbar">
                 <div class="lp-window-dots">
@@ -181,13 +180,13 @@ if (isset($_SESSION['user_id'])) {
                 <!-- 3 Interactive Tabs -->
                 <div class="lp-window-tabs">
                     <button type="button" class="lp-tab-btn active" data-tab="tab-boss-live" onclick="switchMockTab('tab-boss-live', this)">
-                        <i class="fas fa-dragon me-1 text-danger"></i> <span>Boss & Habit Live</span>
+                        <i class="fas fa-dragon me-1 text-danger"></i> <span>Habit &amp; Boss Quest</span>
                     </button>
                     <button type="button" class="lp-tab-btn" data-tab="tab-radar-stats" onclick="switchMockTab('tab-radar-stats', this)">
-                        <i class="fas fa-brain me-1 text-accent"></i> <span>Matriks 5 Atribut</span>
+                        <i class="fas fa-brain me-1 text-accent"></i> <span>5 Atribut</span>
                     </button>
                     <button type="button" class="lp-tab-btn" data-tab="tab-badges-shop" onclick="switchMockTab('tab-badges-shop', this)">
-                        <i class="fas fa-medal me-1 text-warning"></i> <span>Lencana & Toko</span>
+                        <i class="fas fa-medal me-1 text-warning"></i> <span>Achievement &amp; Shop</span>
                     </button>
                 </div>
 
@@ -210,10 +209,10 @@ if (isset($_SESSION['user_id'])) {
                         <div class="col-md-5">
                             <div class="p-3 h-100" style="background: rgba(255,255,255,0.025); border: 1px solid rgba(255,255,255,0.07); border-radius: 14px;">
                                 <div class="d-flex justify-content-between align-items-center mb-2">
-                                    <span class="text-muted font-mono" style="font-size: 0.7rem; text-transform: uppercase;">Rutinitas Harian</span>
+                                    <span class="text-muted font-mono" style="font-size: 0.7rem;">Rutinitas Harian</span>
                                     <span class="badge-status warning font-mono" style="font-size: 0.65rem;"><i class="fas fa-fire me-1"></i>Streak 4 Hari (1.2x)</span>
                                 </div>
-                                <h4 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.85rem;">Checklist Kebiasaan</h4>
+                                <h4 style="font-size: 0.95rem; font-weight: 600; margin-bottom: 0.85rem;">Checklist Habit</h4>
                                 
                                 <div class="d-flex flex-column gap-2">
                                     <!-- Habit 1: Multi-Count Stepper (1/2) -->
@@ -251,7 +250,7 @@ if (isset($_SESSION['user_id'])) {
                                     </div>
                                 </div>
                                 <div class="text-muted mt-3" style="font-size: 0.7rem;">
-                                    <i class="fas fa-info-circle me-1"></i> Coba klik kebiasaan atau tombol [ - ] [ + ] untuk uji EXP & Gold.
+                                    <i class="fas fa-info-circle me-1"></i> Klik Habit atau tombol [ - ] [ + ] untuk uji EXP & Gold.
                                 </div>
                             </div>
                         </div>
@@ -264,7 +263,7 @@ if (isset($_SESSION['user_id'])) {
                                         <span class="badge-status danger font-mono" style="font-size: 0.65rem; padding: 2px 7px;">
                                             <i class="fas fa-skull me-1"></i> BOSS QUEST
                                         </span>
-                                        <span class="fw-bold" style="font-size: 0.9rem; color: var(--text-primary);">Naga Kemalasan & Distraksi</span>
+                                        <span class="fw-bold" style="font-size: 0.9rem; color: var(--text-primary);">Proyek Mingguan: Selesaikan Portfolio</span>
                                     </div>
                                     <span class="font-mono text-danger" id="mockBossHpLabel" style="font-size: 0.74rem; font-weight: 600;">Sisa HP: 67%</span>
                                 </div>
@@ -375,47 +374,47 @@ if (isset($_SESSION['user_id'])) {
                     <div class="row g-3">
                         <!-- Left: 4 3D Holographic Badges -->
                         <div class="col-md-7">
-                            <span class="text-muted font-mono" style="font-size: 0.7rem; text-transform: uppercase;">Pencapaian RPG (3D Holo Tilt)</span>
-                            <h4 style="font-size: 0.95rem; font-weight: 600; margin: 4px 0 12px 0;">Koleksi Lencana Karakter</h4>
+                            <span class="text-muted font-mono" style="font-size: 0.7rem;">Achievements</span>
+                            <h4 style="font-size: 0.95rem; font-weight: 600; margin: 4px 0 12px 0;">Progres Achievement</h4>
 
                             <div class="row g-2">
                                 <div class="col-6">
-                                    <div class="p-3 holo-card spotlight-card h-100" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(16,185,129,0.3); border-radius: 12px;">
+                                    <div class="p-3 h-100" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(16,185,129,0.3); border-radius: 12px;">
                                         <div class="d-flex justify-content-between align-items-center mb-1">
                                             <i class="fas fa-shoe-prints text-accent"></i>
                                             <span class="badge-status accent font-mono" style="font-size: 0.6rem;">Terbuka</span>
                                         </div>
-                                        <div style="font-weight: 600; font-size: 0.82rem;">Langkah Pertama</div>
+                                        <div style="font-weight: 600; font-size: 0.82rem;">First Step</div>
                                         <div class="text-muted" style="font-size: 0.7rem;">Selesaikan 1 aktivitas</div>
                                     </div>
                                 </div>
                                 <div class="col-6">
-                                    <div class="p-3 holo-card spotlight-card h-100" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(16,185,129,0.3); border-radius: 12px;">
+                                    <div class="p-3 h-100" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(16,185,129,0.3); border-radius: 12px;">
                                         <div class="d-flex justify-content-between align-items-center mb-1">
                                             <i class="fas fa-fire text-warning"></i>
                                             <span class="badge-status accent font-mono" style="font-size: 0.6rem;">Terbuka</span>
                                         </div>
-                                        <div style="font-weight: 600; font-size: 0.82rem;">Penjaga Api</div>
+                                        <div style="font-weight: 600; font-size: 0.82rem;">7-Day Streak</div>
                                         <div class="text-muted" style="font-size: 0.7rem;">Streak 7 hari beruntun</div>
                                     </div>
                                 </div>
                                 <div class="col-6">
-                                    <div class="p-3 holo-card spotlight-card h-100" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(16,185,129,0.3); border-radius: 12px;">
+                                    <div class="p-3 h-100" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(16,185,129,0.3); border-radius: 12px;">
                                         <div class="d-flex justify-content-between align-items-center mb-1">
                                             <i class="fas fa-bolt text-accent"></i>
                                             <span class="badge-status accent font-mono" style="font-size: 0.6rem;">Terbuka</span>
                                         </div>
-                                        <div style="font-weight: 600; font-size: 0.82rem;">Kebangkitan</div>
-                                        <div class="text-muted" style="font-size: 0.7rem;">Mencapai Tingkat 5</div>
+                                        <div style="font-weight: 600; font-size: 0.82rem;">Level 5 Awakened</div>
+                                        <div class="text-muted" style="font-size: 0.7rem;">Naik ke Level 5</div>
                                     </div>
                                 </div>
                                 <div class="col-6">
-                                    <div class="p-3 holo-card spotlight-card h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; opacity: 0.7;">
+                                    <div class="p-3 h-100" style="background: rgba(255,255,255,0.02); border: 1px solid rgba(255,255,255,0.06); border-radius: 12px; opacity: 0.7;">
                                         <div class="d-flex justify-content-between align-items-center mb-1">
                                             <i class="fas fa-coins text-muted"></i>
                                             <span class="badge-status font-mono" style="font-size: 0.6rem;">125/200 G</span>
                                         </div>
-                                        <div style="font-weight: 600; font-size: 0.82rem;">Saudagar Emas</div>
+                                        <div style="font-weight: 600; font-size: 0.82rem;">Gold Hoarder</div>
                                         <div class="text-muted" style="font-size: 0.7rem;">Kumpulkan 200 Gold</div>
                                     </div>
                                 </div>
@@ -424,19 +423,19 @@ if (isset($_SESSION['user_id'])) {
 
                         <!-- Right: Shop Consumables Simulation -->
                         <div class="col-md-5">
-                            <span class="text-muted font-mono" style="font-size: 0.7rem; text-transform: uppercase;">Reward Shop (Belanja Gold)</span>
-                            <h4 style="font-size: 0.95rem; font-weight: 600; margin: 4px 0 12px 0;">Item Pemulih & Perisai</h4>
+                            <span class="text-muted font-mono" style="font-size: 0.7rem;">Shop</span>
+                            <h4 style="font-size: 0.95rem; font-weight: 600; margin: 4px 0 12px 0;">Item Pemulihan</h4>
 
                             <div class="d-flex flex-column gap-2">
-                                <div class="p-3 holo-card spotlight-card" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px;">
+                                <div class="p-3" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px;">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <div class="d-flex align-items-center gap-2">
                                             <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(244,63,94,0.12); color: var(--status-danger); display: flex; align-items: center; justify-content: center;">
                                                 <i class="fas fa-prescription-bottle"></i>
                                             </div>
                                             <div>
-                                                <div style="font-weight: 600; font-size: 0.82rem;">Ramuan HP Minor</div>
-                                                <div class="text-muted" style="font-size: 0.7rem;">+25 HP Seketika</div>
+                                                <div style="font-weight: 600; font-size: 0.82rem;">Minor HP Potion</div>
+                                                <div class="text-muted" style="font-size: 0.7rem;">Pulihkan +25 HP</div>
                                             </div>
                                         </div>
                                         <button type="button" class="btn-core btn-outline font-mono text-warning" style="font-size: 0.75rem; padding: 0.3rem 0.7rem;" onclick="buyMockShopItem('minor', 25)">
@@ -445,15 +444,15 @@ if (isset($_SESSION['user_id'])) {
                                     </div>
                                 </div>
 
-                                <div class="p-3 holo-card spotlight-card" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px;">
+                                <div class="p-3" style="background: rgba(255,255,255,0.03); border: 1px solid rgba(255,255,255,0.07); border-radius: 12px;">
                                     <div class="d-flex justify-content-between align-items-center">
                                         <div class="d-flex align-items-center gap-2">
                                             <div style="width: 32px; height: 32px; border-radius: 8px; background: rgba(6,182,212,0.12); color: var(--status-info); display: flex; align-items: center; justify-content: center;">
                                                 <i class="fas fa-snowflake"></i>
                                             </div>
                                             <div>
-                                                <div style="font-weight: 600; font-size: 0.82rem;">Perisai Streak Freeze</div>
-                                                <div class="text-muted" style="font-size: 0.7rem;">Lindungi Streak 1 Hari</div>
+                                                <div style="font-weight: 600; font-size: 0.82rem;">Streak Freeze</div>
+                                                <div class="text-muted" style="font-size: 0.7rem;">Lindungi streak 1 hari</div>
                                             </div>
                                         </div>
                                         <button type="button" class="btn-core btn-outline font-mono text-warning" style="font-size: 0.75rem; padding: 0.3rem 0.7rem;" onclick="buyMockShopItem('freeze', 50)">
@@ -507,12 +506,12 @@ if (isset($_SESSION['user_id'])) {
     <!-- 4. Re-Engineered Bento Grid with Living Micro-UI Illustrations -->
     <section class="landing-bento-grid" id="lp-bento">
         <!-- Bento Card 1: 7 Ranks (Span 7) -->
-        <div class="landing-bento-item span-7 spotlight-card holo-card">
+        <div class="landing-bento-item span-7">
             <div>
                 <!-- Micro-UI 1: Rank Cycle Badges -->
                 <div class="lp-micro-ui-wrap">
                     <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="text-muted font-mono" style="font-size: 0.68rem; text-transform: uppercase;">Hierarki Gelar & Kenaikan Rank</span>
+                        <span class="text-muted font-mono" style="font-size: 0.68rem;">Progres Rank</span>
                         <span class="font-mono text-accent" id="bentoRankTitle" style="font-size: 0.72rem; font-weight: 600;">D-Rank Explorer</span>
                     </div>
                     <div class="lp-rank-badges-row mb-2">
@@ -529,15 +528,15 @@ if (isset($_SESSION['user_id'])) {
                     </div>
                 </div>
 
-                <h3 class="landing-bento-title">7 Tingkatan Gelar & Level Up</h3>
+                <h3 class="landing-bento-title">7 Tingkat Rank</h3>
                 <p class="landing-bento-desc">
-                    Naik dari F-Rank Novice ke S-Rank Sovereign lewat akumulasi EXP harian.
+                    Naik dari F-Rank Novice sampai S-Rank Sovereign seiring bertambahnya EXP.
                 </p>
             </div>
         </div>
 
         <!-- Bento Card 2: 5 Atribut Radar (Span 5) -->
-        <div class="landing-bento-item span-5 spotlight-card holo-card">
+        <div class="landing-bento-item span-5">
             <div>
                 <!-- Micro-UI 2: Pulsing Radar Chart -->
                 <div class="lp-micro-ui-wrap text-center py-2">
@@ -552,15 +551,15 @@ if (isset($_SESSION['user_id'])) {
                     </div>
                 </div>
 
-                <h3 class="landing-bento-title">5 Atribut Radar Kehidupan</h3>
+                <h3 class="landing-bento-title">5 Atribut Karakter</h3>
                 <p class="landing-bento-desc">
-                    Petakan kebiasaan ke 5 pilar: Intelligence, Physical, Wealth, Health, dan Social.
+                    Setiap Habit dan Quest mengisi Intelligence, Physical, Health, Wealth, atau Social.
                 </p>
             </div>
         </div>
 
         <!-- Bento Card 3: Konsekuensi HP (Span 5) -->
-        <div class="landing-bento-item span-5 spotlight-card holo-card">
+        <div class="landing-bento-item span-5">
             <div>
                 <!-- Micro-UI 3: HP Shield Deflection -->
                 <div class="lp-micro-ui-wrap">
@@ -577,20 +576,20 @@ if (isset($_SESSION['user_id'])) {
                     </div>
                 </div>
 
-                <h3 class="landing-bento-title">Konsekuensi Nyata & Sistem HP</h3>
+                <h3 class="landing-bento-title">Sistem HP &amp; Streak Freeze</h3>
                 <p class="landing-bento-desc">
-                    Kebiasaan terlewat mengurangi HP, tapi EXP dan levelmu tetap aman.
+                    Habit yang terlewat mengurangi HP, tapi EXP dan levelmu tidak hilang.
                 </p>
             </div>
         </div>
 
         <!-- Bento Card 4: Streak Multiplier (Span 7) -->
-        <div class="landing-bento-item span-7 spotlight-card holo-card">
+        <div class="landing-bento-item span-7">
             <div>
                 <!-- Micro-UI 4: Heatmap Sequential Light-up -->
                 <div class="lp-micro-ui-wrap">
                     <div class="d-flex justify-content-between align-items-center mb-2">
-                        <span class="text-muted font-mono" style="font-size: 0.68rem; text-transform: uppercase;">14 Hari Konsistensi Heatmap</span>
+                        <span class="text-muted font-mono" style="font-size: 0.68rem;">Heatmap 14 Hari</span>
                         <span class="badge-status warning font-mono" style="font-size: 0.65rem;"><i class="fas fa-fire me-1"></i>7 Hari Streak • 1.5x Boost</span>
                     </div>
                     <div class="d-flex gap-1" id="miniHeatTrack">
@@ -611,31 +610,31 @@ if (isset($_SESSION['user_id'])) {
                     </div>
                 </div>
 
-                <h3 class="landing-bento-title">Streak Multiplier & Toko Hadiah</h3>
+                <h3 class="landing-bento-title">Streak Multiplier &amp; Shop</h3>
                 <p class="landing-bento-desc">
-                    Jaga streak untuk bonus hingga 1.5x EXP & Gold, lalu tukarkan di Toko.
+                    Jaga streak untuk bonus hingga 1.5x EXP dan Gold, lalu tukar di Shop.
                 </p>
             </div>
         </div>
     </section>
 
     <!-- 5. Closing CTA Section -->
-    <section class="lp-closing-cta spotlight-card holo-card" id="lp-cta">
+    <section class="lp-closing-cta" id="lp-cta">
         <h2 class="lp-closing-title">
-            Siap Mengubah Hidupmu Menjadi Petualangan?
+            Mulai dari satu Habit hari ini
         </h2>
         <p class="lp-closing-desc">
-            Gratis tanpa kartu kredit, atau langsung coba lewat akun demo.
+            Daftar gratis tanpa kartu kredit, atau langsung uji semua fiturnya di akun demo.
         </p>
         <div class="d-flex justify-content-center gap-2 flex-wrap">
             <a href="register.php" class="btn-core btn-primary" style="padding: 0.75rem 1.6rem; font-size: 0.9rem; border-radius: 999px;">
-                <i class="fas fa-user-plus me-1"></i> Buat Karakter Baru
+                <i class="fas fa-user-plus me-1"></i> Buat Akun Gratis
             </a>
             <form action="login.php" method="POST" style="margin: 0;">
                 <?php echo csrf_field(); ?>
                 <input type="hidden" name="login_demo" value="1">
                 <button type="submit" class="btn-core btn-outline" style="padding: 0.75rem 1.5rem; font-size: 0.9rem; border-radius: 999px;">
-                    <i class="fas fa-play text-accent me-1"></i> Langsung Coba Akun Demo
+                    <i class="fas fa-play text-accent me-1"></i> Coba Akun Demo
                 </button>
             </form>
         </div>
@@ -759,11 +758,11 @@ if (isset($_SESSION['user_id'])) {
                     mockStepCompleted = false;
                     mockExp -= 10;
                     mockGold -= 10;
-                    spawnCombatText(posX, posY, `<span class="text-warning fw-bold"><i class="fas fa-undo-alt text-warning me-1"></i>↺ Progres ${mockStepCur}/${mockStepTarget} (-10 EXP)</span>`);
+                    spawnCombatText(posX, posY, `<span class="text-warning fw-bold"><i class="fas fa-undo-alt text-warning me-1"></i>Progres ${mockStepCur}/${mockStepTarget} (-10 EXP)</span>`);
                 } else if (delta > 0) {
-                    spawnCombatText(posX, posY, `<span class="text-primary fw-bold">⚡ Progres ${mockStepCur}/${mockStepTarget}</span>`);
+                    spawnCombatText(posX, posY, `<span class="text-primary fw-bold">Progres ${mockStepCur}/${mockStepTarget}</span>`);
                 } else {
-                    spawnCombatText(posX, posY, `<span class="text-warning fw-bold">↺ Progres ${mockStepCur}/${mockStepTarget}</span>`);
+                    spawnCombatText(posX, posY, `<span class="text-warning fw-bold">Progres ${mockStepCur}/${mockStepTarget}</span>`);
                 }
                 if (text) text.textContent = `${mockStepCur}/${mockStepTarget}`;
             }
@@ -796,7 +795,7 @@ if (isset($_SESSION['user_id'])) {
                 mockExp -= 12;
                 mockGold -= 12;
                 const rect = row.getBoundingClientRect();
-                spawnCombatText(rect.left + rect.width / 2, rect.top, '<span class="text-warning fw-bold"><i class="fas fa-undo-alt text-warning me-1"></i>↺ -12 EXP • -12 Gold</span>');
+                spawnCombatText(rect.left + rect.width / 2, rect.top, '<span class="text-warning fw-bold"><i class="fas fa-undo-alt text-warning me-1"></i>-12 EXP · -12 Gold</span>');
             }
             updateMockCapsule();
         }
@@ -835,21 +834,21 @@ if (isset($_SESSION['user_id'])) {
                 setTimeout(() => card.classList.remove('boss-hit-anim', 'boss-hit-shake'), 300);
 
                 if (pct === 0) {
-                    spawnCombatText(posX, posY, '<span class="text-danger fw-bold"><i class="fas fa-skull text-danger me-1"></i>💀 Pertahanan Boss Hancur!</span>');
+                    spawnCombatText(posX, posY, '<span class="text-danger fw-bold"><i class="fas fa-skull text-danger me-1"></i>Boss HP 0%</span>');
                 } else {
-                    spawnCombatText(posX, posY, '<span class="text-danger fw-bold"><i class="fas fa-crosshairs text-danger me-1"></i>⚔️ -33% HP Boss</span>');
+                    spawnCombatText(posX, posY, '<span class="text-danger fw-bold"><i class="fas fa-crosshairs text-danger me-1"></i>-33% Boss HP</span>');
                 }
             } else {
                 // Unchecking / Healing Boss (amber/warning, without shake)
-                spawnCombatText(posX, posY, '<span class="text-warning fw-bold"><i class="fas fa-undo-alt text-warning me-1"></i>↺ +33% HP Boss Pulih</span>');
+                spawnCombatText(posX, posY, '<span class="text-warning fw-bold"><i class="fas fa-undo-alt text-warning me-1"></i>+33% Boss HP</span>');
             }
 
             if (pct === 0) {
-                hpLabel.innerHTML = '<span class="text-accent fw-bold"><i class="fas fa-trophy"></i> HP 0% - BOSS RUNTUH!</span>';
+                hpLabel.innerHTML = '<span class="text-accent fw-bold"><i class="fas fa-trophy"></i> HP 0% - Boss selesai</span>';
                 hpBar.style.backgroundColor = 'var(--accent)';
                 claimBtn.disabled = false;
                 claimBtn.className = 'btn-core btn-accent font-mono';
-                claimBtn.innerHTML = '<i class="fas fa-crown me-1"></i> KLAIM HADIAH (+45 EXP)';
+                claimBtn.innerHTML = '<i class="fas fa-crown me-1"></i> Klaim +45 EXP';
                 claimBtn.style.opacity = '1';
                 claimBtn.style.cursor = 'pointer';
                 claimBtn.style.boxShadow = '0 0 18px rgba(16, 185, 129, 0.4)';
@@ -875,7 +874,7 @@ if (isset($_SESSION['user_id'])) {
             }
             const rect = btn.getBoundingClientRect();
             spawnCombatText(rect.left + rect.width / 2, rect.top - 10, '<i class="fas fa-dragon text-warning"></i> +45 EXP • +90 GOLD (1.5x BOSS BONUS)');
-            btn.innerHTML = '<i class="fas fa-check me-1"></i> Hadiah Diklaim!';
+            btn.innerHTML = '<i class="fas fa-check me-1"></i> Reward diklaim';
             btn.disabled = true;
         }
 

@@ -261,7 +261,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'success' => true,
                     'id' => $habitId,
                     'is_pinned' => $newPin,
-                    'floating_text' => $newPin ? '📌 Disematkan ke Atas!' : '📌 Sematan Dilepas'
+                    'floating_text' => $newPin ? 'Disematkan ke atas' : 'Sematan dilepas'
                 ]);
                 exit();
             }
@@ -333,7 +333,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         'current_count' => $newCount,
                         'target_count' => $target,
                         'completed_today' => 0,
-                        'floating_text' => "⚡ Progres {$newCount}/{$target}"
+                        'floating_text' => "Progres {$newCount}/{$target}"
                     ]);
                     exit();
                 }
@@ -373,7 +373,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         'user_exp' => $uData['exp'],
                         'user_level' => $uData['level'],
                         'user_gold' => $uData['gold'],
-                        'floating_text' => "+{$finalExp} EXP • +{$earnedGold} Gold (Tuntas {$target}/{$target}!)"
+                        'floating_text' => "+{$finalExp} EXP · +{$earnedGold} Gold ({$target}/{$target})"
                     ]);
                     exit();
                 }
@@ -436,7 +436,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'user_exp' => $uData['exp'],
                     'user_level' => $uData['level'],
                     'user_gold' => $uData['gold'],
-                    'floating_text' => "↺ Progres {$newCount}/{$target}"
+                    'floating_text' => "Progres {$newCount}/{$target}"
                 ]);
                 exit();
             }
@@ -453,7 +453,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                     'current_count' => $newCount,
                     'target_count' => $target,
                     'completed_today' => 0,
-                    'floating_text' => "↺ Progres {$newCount}/{$target}"
+                    'floating_text' => "Progres {$newCount}/{$target}"
                 ]);
                 exit();
             }
@@ -568,7 +568,7 @@ try {
     $habits = $stmt->fetchAll(PDO::FETCH_ASSOC);
 }
 
-$pageTitle = 'Kebiasaan';
+$pageTitle = 'Habit';
 require_once '../includes/header.php';
 ?>
 
@@ -581,7 +581,7 @@ require_once '../includes/header.php';
                 <?php echo csrf_field(); ?>
                 <input type="hidden" name="add_habit" value="1">
                 <div class="modal-header">
-                    <h5 class="modal-title" style="font-size: 1rem; font-weight: 600;"><i class="fas fa-plus me-2 text-accent"></i> Buat Rutinitas Baru</h5>
+                    <h5 class="modal-title" style="font-size: 1rem; font-weight: 500;">Tambah Habit</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                 </div>
                 <div class="modal-body">
@@ -676,13 +676,13 @@ require_once '../includes/header.php';
                             <input type="time" class="form-control font-mono" id="habitEndTime" name="end_time">
                         </div>
                         <div class="col-12">
-                            <div class="text-muted" style="font-size: 0.72rem;">Isi rentang waktu untuk mengaktifkan Time-Blocking pada timeline harian &amp; kalender taktis.</div>
+                            <div class="text-muted" style="font-size: 0.72rem;">Opsional. Isi jam agar muncul di timeline harian Kalender.</div>
                         </div>
                     </div>
                 </div>
                 <div class="modal-footer">
                     <button type="button" class="btn-core btn-ghost" data-bs-dismiss="modal">Batal</button>
-                    <button type="submit" name="add_habit" value="1" class="btn-core btn-primary">Buat Rutinitas</button>
+                    <button type="submit" name="add_habit" value="1" class="btn-core btn-primary">Simpan Habit</button>
                 </div>
             </form>
         </div>
@@ -691,11 +691,11 @@ require_once '../includes/header.php';
 
 <div class="page-header">
     <div>
-        <h1 class="page-title">Rutinitas Harian</h1>
-        <p class="page-subtitle">Lacak, jaga, dan lipatgandakan disiplin harianmu.</p>
+        <h1 class="page-title">Habit</h1>
+        <p class="page-subtitle">Catat dan jaga rutinitas harian maupun berkala.</p>
     </div>
     <button class="btn-core btn-primary" data-bs-toggle="modal" data-bs-target="#addHabitModal">
-        <i class="fas fa-plus"></i> Kebiasaan Baru
+        <i class="fas fa-plus"></i> Tambah Habit
     </button>
 </div>
 
@@ -722,8 +722,8 @@ require_once '../includes/header.php';
     <?php if (empty($habits)): ?>
         <div class="text-center py-5 text-muted">
             <i class="fas fa-seedling fa-2x mb-3 text-accent" style="opacity: 0.6;"></i>
-            <h3 style="font-size: 1.1rem; color: var(--text-primary); margin-bottom: 0.5rem;">Belum ada rutinitas aktif</h3>
-            <p class="mb-4" style="max-width: 450px; margin: 0 auto 1.5rem auto; font-size: 0.85rem;">Bangun fondasi karaktermu sekarang. Buat rutinitas pertamamu atau pasang paket starter langsung.</p>
+            <h3 style="font-size: 1.05rem; color: var(--text-primary); margin-bottom: 0.5rem;">Belum ada Habit</h3>
+            <p class="mb-4" style="max-width: 450px; margin: 0 auto 1.5rem auto; font-size: 0.85rem;">Buat Habit pertamamu atau mulai cepat dengan 5 template harian.</p>
             <div class="d-flex justify-content-center gap-2 flex-wrap">
                 <button class="btn-core btn-primary" data-bs-toggle="modal" data-bs-target="#addHabitModal">
                     <i class="fas fa-plus"></i> Buat Sendiri
@@ -731,7 +731,7 @@ require_once '../includes/header.php';
                 <form method="POST" action="habits.php" style="margin: 0;">
                     <?php echo csrf_field(); ?>
                     <button type="submit" name="install_starter_habits" value="1" class="btn-core btn-outline">
-                        <i class="fas fa-magic text-accent"></i> Pasang 5 Kebiasaan Starter
+                        <i class="fas fa-layer-group text-accent"></i> Pakai 5 Template Harian
                     </button>
                 </form>
             </div>
@@ -810,7 +810,7 @@ require_once '../includes/header.php';
                                         <i class="fas fa-clock me-1"></i><?php echo htmlspecialchars(format_time_block($habit['start_time'], $habit['end_time'])); ?>
                                     </span>
                                     <?php if ($isLive): ?>
-                                        <span class="badge-status accent font-mono pulse-live"><i class="fas fa-circle me-1" style="font-size: 0.45rem;"></i>LIVE NOW</span>
+                                        <span class="timeblock-live-tag">Live</span>
                                     <?php endif; ?>
                                 <?php endif; ?>
                             </div>
@@ -896,7 +896,7 @@ require_once '../includes/header.php';
                                 <input type="hidden" name="edit_habit" value="1">
                                 <input type="hidden" name="habit_id" value="<?php echo $habit['habit_id']; ?>">
                                 <div class="modal-header">
-                                    <h5 class="modal-title" style="font-size: 1rem; font-weight: 600;"><i class="fas fa-edit me-2 text-accent"></i> Ubah Rutinitas</h5>
+                                    <h5 class="modal-title" style="font-size: 1rem; font-weight: 500;">Edit Habit</h5>
                                     <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
                                 </div>
                                 <div class="modal-body">

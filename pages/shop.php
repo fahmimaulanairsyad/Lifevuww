@@ -67,8 +67,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 'potion_type' => $potionType,
                                 'cost' => $cost,
                                 'heal' => $healedGain,
-                                'floating_text' => "<i class='fas fa-heart text-danger'></i> -{$cost} Gold • +{$healedGain} HP",
-                                'message' => "HP berhasil dipulihkan (+{$healedGain} HP)! Karaktermu kembali bugar.",
+                                'floating_text' => "<i class='fas fa-heart text-danger'></i> -{$cost} Gold · +{$healedGain} HP",
+                                'message' => "HP pulih +{$healedGain}.",
                                 'gold' => (int)$updated['gold'],
                                 'hp' => (int)$updated['hp'],
                                 'max_hp' => (int)$updated['max_hp'],
@@ -97,7 +97,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             $stmt->execute([$cost, $userId, $cost]);
             if ($stmt->rowCount() === 0) {
                 $pdo->rollBack();
-                $error = "Gold tidak cukup untuk Perisai Streak Freeze!";
+                $error = "Gold tidak cukup untuk Streak Freeze!";
                 if ($isAjax) shop_json_response(['success' => false, 'message' => $error], 400);
             } else {
                 $pdo->commit();
@@ -109,8 +109,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                         'success' => true,
                         'action' => 'buy_freeze',
                         'cost' => $cost,
-                        'floating_text' => "<i class='fas fa-snowflake text-info'></i> -{$cost} Gold • +1 🛡 Shield",
-                        'message' => "Perisai Streak Freeze didapat! Streak-mu aman 1 hari.",
+                        'floating_text' => "<i class='fas fa-snowflake text-info'></i> -{$cost} Gold · +1 Streak Freeze",
+                        'message' => "Streak Freeze ditambahkan. Streak aman untuk 1 hari absen.",
                         'gold' => (int)$updated['gold'],
                         'hp' => (int)$updated['hp'],
                         'max_hp' => (int)$updated['max_hp'],
@@ -168,8 +168,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                                 'relic_key' => $relicKey,
                                 'relic_name' => $relic['name'],
                                 'cost' => $cost,
-                                'floating_text' => "<i class='fas {$relic['icon']} text-accent'></i> -{$cost} Gold • Relik Terpasang!",
-                                'message' => "Relik '{$relic['name']}' berhasil ditempa dan dipasang!",
+                                'floating_text' => "<i class='fas {$relic['icon']} text-accent'></i> -{$cost} Gold · Relic aktif",
+                                'message' => "Relic {$relic['name']} dibeli dan aktif.",
                                 'gold' => (int)$updated['gold'],
                                 'hp' => (int)$updated['hp'],
                                 'max_hp' => (int)$updated['max_hp'],
@@ -310,7 +310,7 @@ $stmtLogs->execute([$userId]);
 $claimedLogs = $stmtLogs->fetchAll(PDO::FETCH_ASSOC);
 
 // Header baru di-include SETELAH semua handler POST (redirect butuh belum ada output)
-$pageTitle = 'Toko Hadiah';
+$pageTitle = 'Shop';
 require_once __DIR__ . '/../includes/header.php';
 
 $isHpFull = (($navUser['hp'] ?? 100) >= ($navUser['max_hp'] ?? 100));
@@ -318,13 +318,13 @@ $isHpFull = (($navUser['hp'] ?? 100) >= ($navUser['max_hp'] ?? 100));
 
 <div class="page-header d-flex justify-content-between align-items-end">
     <div>
-        <h1 class="page-title">Toko Hadiah</h1>
-        <p class="page-subtitle">Tukarkan gold untuk pemulihan vital, perisai streak, dan hadiah pribadi.</p>
+        <h1 class="page-title">Shop</h1>
+        <p class="page-subtitle">Tukar Gold untuk pemulihan HP, Streak Freeze, Relic permanen, dan hadiah pribadi.</p>
     </div>
     <div class="text-end">
-        <div class="text-muted" style="font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.08em;">Saldo Gold</div>
-        <div style="font-size: 1.8rem; font-weight: 600; color: var(--status-warning); font-family: var(--font-mono); line-height: 1;">
-            <i class="fas fa-coins me-1" style="font-size: 1.3rem;"></i><span id="shopGoldVal"><?php echo number_format($userGold); ?></span>
+        <div class="text-muted" style="font-size: 0.72rem; font-weight: 500;">Saldo Gold</div>
+        <div style="font-size: 1.75rem; font-weight: 500; color: var(--status-warning); font-family: var(--font-mono); line-height: 1;">
+            <i class="fas fa-coins me-1" style="font-size: 1.2rem;"></i><span id="shopGoldVal"><?php echo number_format($userGold); ?></span>
         </div>
     </div>
 </div>
@@ -336,50 +336,48 @@ $isHpFull = (($navUser['hp'] ?? 100) >= ($navUser['max_hp'] ?? 100));
 <?php endif; ?>
 <?php if (isset($_GET['success']) && $_GET['success'] == 'bought'): ?>
     <div class="p-3 mb-4 d-flex align-items-center gap-2" style="background-color: var(--accent-dim); border: 1px solid var(--accent-border); color: var(--accent); border-radius: var(--radius); font-size: 0.85rem;">
-        <i class="fas fa-check-circle"></i> Hadiah berhasil ditebus! Selamat menikmati.
+        <i class="fas fa-check-circle"></i> Hadiah berhasil ditukar.
     </div>
 <?php endif; ?>
 <?php if (isset($_GET['success']) && $_GET['success'] == 'healed'): ?>
     <div class="p-3 mb-4 d-flex align-items-center gap-2" style="background-color: var(--status-danger-dim); border: 1px solid rgba(244, 63, 94, 0.3); color: var(--status-danger); border-radius: var(--radius); font-size: 0.85rem;">
-        <i class="fas fa-heart"></i> HP berhasil dipulihkan! Karaktermu kembali bugar.
+        <i class="fas fa-heart"></i> HP berhasil dipulihkan.
     </div>
 <?php endif; ?>
 <?php if (isset($_GET['success']) && $_GET['success'] == 'frozen'): ?>
     <div class="p-3 mb-4 d-flex align-items-center gap-2" style="background-color: var(--status-info-dim); border: 1px solid rgba(6, 182, 212, 0.3); color: var(--status-info); border-radius: var(--radius); font-size: 0.85rem;">
-        <i class="fas fa-snowflake"></i> Perisai Streak Freeze didapat! Streak-mu aman 1 hari.
+        <i class="fas fa-snowflake"></i> Streak Freeze ditambahkan.
     </div>
 <?php endif; ?>
 <?php if (isset($_GET['success']) && $_GET['success'] == 'relic_bought'): ?>
     <div class="p-3 mb-4 d-flex align-items-center gap-2" style="background-color: var(--accent-dim); border: 1px solid var(--accent-border); color: var(--accent); border-radius: var(--radius); font-size: 0.85rem;">
-        <i class="fas fa-shield-halved"></i> Relik legendaris berhasil ditempa dan dipasang pada karaktermu!
+        <i class="fas fa-shield-halved"></i> Relic berhasil dibeli dan aktif.
     </div>
 <?php endif; ?>
 
 <!-- Section: Consumables & Recovery -->
 <div class="mb-5">
     <div class="panel-header" style="border-bottom: 1px solid var(--border-hairline); padding-bottom: 0.6rem; margin-bottom: 1rem;">
-        <h3 class="panel-title" style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);">
-            <i class="fas fa-prescription-bottle text-danger"></i> Item Sistem
-        </h3>
+        <h3 class="panel-title" style="font-size: 0.92rem; color: var(--text-primary);">Item Pemulihan</h3>
     </div>
     
     <div class="row g-3">
         <!-- Minor Potion -->
         <div class="col-md-4">
-            <div class="bento-panel spotlight-card holo-card d-flex flex-column justify-content-between p-3 h-100">
+            <div class="bento-panel d-flex flex-column justify-content-between p-3 h-100">
                 <div class="d-flex align-items-start gap-3 mb-3">
                     <div style="width: 36px; height: 36px; border-radius: var(--radius); background-color: var(--status-danger-dim); border: 1px solid rgba(244, 63, 94, 0.2); color: var(--status-danger); display: flex; align-items: center; justify-content: center; font-size: 1rem;">
                         <i class="fas fa-prescription-bottle"></i>
                     </div>
                     <div>
-                        <div style="font-weight: 500; font-size: 0.88rem; color: var(--text-primary);">Ramuan HP Minor</div>
-                        <div class="text-muted" style="font-size: 0.75rem;">Memulihkan +25 HP seketika</div>
+                        <div style="font-weight: 500; font-size: 0.88rem; color: var(--text-primary);">Minor HP Potion</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Pulihkan +25 HP langsung</div>
                     </div>
                 </div>
                 <form method="POST" action="shop.php" class="ajax-shop-form m-0">
                     <?php echo csrf_field(); ?>
                     <input type="hidden" name="potion_type" value="minor">
-                    <button type="submit" name="buy_potion" id="btnBuyPotionMinor" data-potion="minor" class="btn-core btn-outline w-100 font-mono shop-buy-btn" <?php echo ($userGold < 25 || $isHpFull) ? 'disabled' : ''; ?> data-confirm="Beli Ramuan HP Minor seharga 25 Gold?" data-confirm-title="Beli Ramuan">
+                    <button type="submit" name="buy_potion" id="btnBuyPotionMinor" data-potion="minor" class="btn-core btn-outline w-100 font-mono shop-buy-btn" <?php echo ($userGold < 25 || $isHpFull) ? 'disabled' : ''; ?> data-confirm="Beli Minor HP Potion seharga 25 Gold?" data-confirm-title="Beli Ramuan">
                         <?php if ($isHpFull): ?>
                             <i class="fas fa-check text-accent me-1"></i> HP Penuh
                         <?php else: ?>
@@ -392,20 +390,20 @@ $isHpFull = (($navUser['hp'] ?? 100) >= ($navUser['max_hp'] ?? 100));
 
         <!-- Full Elixir -->
         <div class="col-md-4">
-            <div class="bento-panel spotlight-card holo-card d-flex flex-column justify-content-between p-3 h-100">
+            <div class="bento-panel d-flex flex-column justify-content-between p-3 h-100">
                 <div class="d-flex align-items-start gap-3 mb-3">
                     <div style="width: 36px; height: 36px; border-radius: var(--radius); background-color: var(--status-danger-dim); border: 1px solid rgba(244, 63, 94, 0.2); color: var(--status-danger); display: flex; align-items: center; justify-content: center; font-size: 1rem;">
                         <i class="fas fa-flask"></i>
                     </div>
                     <div>
-                        <div style="font-weight: 500; font-size: 0.88rem; color: var(--text-primary);">Elixir HP Penuh</div>
-                        <div class="text-muted" style="font-size: 0.75rem;">Memulihkan 100% HP penuh</div>
+                        <div style="font-weight: 500; font-size: 0.88rem; color: var(--text-primary);">Full HP Elixir</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Pulihkan HP sampai penuh</div>
                     </div>
                 </div>
                 <form method="POST" action="shop.php" class="ajax-shop-form m-0">
                     <?php echo csrf_field(); ?>
                     <input type="hidden" name="potion_type" value="full">
-                    <button type="submit" name="buy_potion" id="btnBuyPotionFull" data-potion="full" class="btn-core btn-outline w-100 font-mono shop-buy-btn" <?php echo ($userGold < 75 || $isHpFull) ? 'disabled' : ''; ?> data-confirm="Beli Elixir HP Penuh seharga 75 Gold?" data-confirm-title="Beli Ramuan">
+                    <button type="submit" name="buy_potion" id="btnBuyPotionFull" data-potion="full" class="btn-core btn-outline w-100 font-mono shop-buy-btn" <?php echo ($userGold < 75 || $isHpFull) ? 'disabled' : ''; ?> data-confirm="Beli Full HP Elixir seharga 75 Gold?" data-confirm-title="Beli Ramuan">
                         <?php if ($isHpFull): ?>
                             <i class="fas fa-check text-accent me-1"></i> HP Penuh
                         <?php else: ?>
@@ -418,24 +416,24 @@ $isHpFull = (($navUser['hp'] ?? 100) >= ($navUser['max_hp'] ?? 100));
 
         <!-- Streak Freeze -->
         <div class="col-md-4">
-            <div class="bento-panel spotlight-card holo-card d-flex flex-column justify-content-between p-3 h-100">
+            <div class="bento-panel d-flex flex-column justify-content-between p-3 h-100">
                 <div class="d-flex align-items-start gap-3 mb-3">
                     <div style="width: 36px; height: 36px; border-radius: var(--radius); background-color: var(--status-info-dim); border: 1px solid rgba(6, 182, 212, 0.2); color: var(--status-info); display: flex; align-items: center; justify-content: center; font-size: 1rem;">
                         <i class="fas fa-snowflake"></i>
                     </div>
                     <div class="flex-grow-1">
                         <div class="d-flex align-items-center justify-content-between">
-                            <span style="font-weight: 500; font-size: 0.88rem; color: var(--text-primary);">Perisai Streak Freeze</span>
+                            <span style="font-weight: 500; font-size: 0.88rem; color: var(--text-primary);">Streak Freeze</span>
                             <span class="badge-status info font-mono ms-auto" id="freezeCountBadge" style="font-size: 0.7rem;">
                                 <i class="fas fa-shield-alt me-1"></i><span id="freezeCountVal"><?php echo (int)($navUser['streak_freeze'] ?? 0); ?></span> Dimiliki
                             </span>
                         </div>
-                        <div class="text-muted" style="font-size: 0.75rem;">Melindungi streak selama 1 hari</div>
+                        <div class="text-muted" style="font-size: 0.75rem;">Lindungi streak selama 1 hari absen</div>
                     </div>
                 </div>
                 <form method="POST" action="shop.php" class="ajax-shop-form m-0">
                     <?php echo csrf_field(); ?>
-                    <button type="submit" name="buy_freeze" id="btnBuyFreeze" class="btn-core btn-outline w-100 font-mono shop-buy-btn" <?php echo $userGold < 50 ? 'disabled' : ''; ?> data-confirm="Beli Perisai Streak Freeze seharga 50 Gold?" data-confirm-title="Beli Perisai">
+                    <button type="submit" name="buy_freeze" id="btnBuyFreeze" class="btn-core btn-outline w-100 font-mono shop-buy-btn" <?php echo $userGold < 50 ? 'disabled' : ''; ?> data-confirm="Beli Streak Freeze seharga 50 Gold?" data-confirm-title="Beli Perisai">
                         <i class="fas fa-coins text-warning me-1"></i> 50 Gold
                     </button>
                 </form>
@@ -448,10 +446,8 @@ $isHpFull = (($navUser['hp'] ?? 100) >= ($navUser['max_hp'] ?? 100));
 <div class="mb-5">
     <div class="panel-header" style="border-bottom: 1px solid var(--border-hairline); padding-bottom: 0.6rem; margin-bottom: 1rem;">
         <div>
-            <h3 class="panel-title" style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);">
-                <i class="fas fa-shield-halved text-accent"></i> Relik & Artefak Permanen
-            </h3>
-            <p class="text-muted mb-0" style="font-size: 0.74rem;">Peralatan abadi penempa kedisiplinan dan penguat status karakter.</p>
+            <h3 class="panel-title" style="font-size: 0.92rem; color: var(--text-primary);">Relic Permanen</h3>
+            <p class="text-muted mb-0" style="font-size: 0.75rem;">Beli sekali untuk bonus pasif permanen di akunmu.</p>
         </div>
     </div>
 
@@ -476,7 +472,7 @@ $isHpFull = (($navUser['hp'] ?? 100) >= ($navUser['max_hp'] ?? 100));
             $isOwned = isset($userRelics[$rKey]);
         ?>
             <div class="col-md-4 relic-card-col" data-relic-key="<?php echo $rKey; ?>" data-cost="<?php echo (int)$relic['cost']; ?>">
-                <div class="bento-panel spotlight-card holo-card d-flex flex-column justify-content-between p-3 h-100 position-relative" style="<?php echo $isOwned ? 'border-color: var(--accent-border); background: rgba(16, 185, 129, 0.04);' : ($userGold < $relic['cost'] ? 'opacity: 0.75;' : ''); ?>">
+                <div class="bento-panel d-flex flex-column justify-content-between p-3 h-100 position-relative" style="<?php echo $isOwned ? 'border-color: var(--accent-border); background: rgba(16, 185, 129, 0.04);' : ($userGold < $relic['cost'] ? 'opacity: 0.75;' : ''); ?>">
                     <div>
                         <div class="d-flex align-items-start justify-content-between mb-2">
                             <?php
@@ -496,7 +492,7 @@ $isHpFull = (($navUser['hp'] ?? 100) >= ($navUser['max_hp'] ?? 100));
                             <?php echo htmlspecialchars($relic['name']); ?>
                         </div>
                         <div class="text-accent mb-2" style="font-size: 0.75rem; font-weight: 500;">
-                            <i class="fas fa-sparkles me-1"></i><?php echo htmlspecialchars($relic['effect']); ?>
+                            <?php echo htmlspecialchars($relic['effect']); ?>
                         </div>
                         <div class="text-muted" style="font-size: 0.73rem; line-height: 1.4;">
                             <?php echo htmlspecialchars($relic['desc']); ?>
@@ -505,7 +501,7 @@ $isHpFull = (($navUser['hp'] ?? 100) >= ($navUser['max_hp'] ?? 100));
                     <div class="mt-3">
                         <?php if ($isOwned): ?>
                             <button type="button" class="btn-core btn-outline w-100 font-mono" style="border-color: var(--accent-border); color: var(--accent); background: var(--accent-dim); cursor: default;" disabled>
-                                <i class="fas fa-check-double text-accent me-1"></i> Terpasang (Equipped)
+                                <i class="fas fa-check-double text-accent me-1"></i> Equipped
                             </button>
                         <?php else: ?>
                             <form method="POST" action="shop.php" class="ajax-shop-form m-0">
@@ -526,15 +522,13 @@ $isHpFull = (($navUser['hp'] ?? 100) >= ($navUser['max_hp'] ?? 100));
 <!-- Section: Custom Rewards -->
 <div>
     <div class="panel-header" style="border-bottom: 1px solid var(--border-hairline); padding-bottom: 0.6rem; margin-bottom: 1rem;">
-        <h3 class="panel-title" style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);">
-            <i class="fas fa-gift text-warning"></i> Hadiah Dunia Nyata & Insentif
-        </h3>
+        <h3 class="panel-title" style="font-size: 0.92rem; color: var(--text-primary);">Hadiah Pribadi</h3>
     </div>
 
     <div class="row g-3" id="rewardsRow">
         <?php foreach ($rewards as $reward): ?>
             <div class="col-md-4 reward-card-col" id="rewardCard<?php echo $reward['reward_id']; ?>" data-cost="<?php echo (int)$reward['cost']; ?>">
-                <div class="bento-panel spotlight-card holo-card text-center h-100 position-relative p-4 d-flex flex-column justify-content-between" style="<?php echo $userGold < $reward['cost'] ? 'opacity: 0.55;' : ''; ?>">
+                <div class="bento-panel text-center h-100 position-relative p-4 d-flex flex-column justify-content-between" style="<?php echo $userGold < $reward['cost'] ? 'opacity: 0.55;' : ''; ?>">
                     <form method="POST" action="shop.php" class="ajax-shop-form" style="position: absolute; top: 0.75rem; right: 0.75rem;">
                         <?php echo csrf_field(); ?>
                         <input type="hidden" name="reward_id" value="<?php echo $reward['reward_id']; ?>">
@@ -579,9 +573,7 @@ $isHpFull = (($navUser['hp'] ?? 100) >= ($navUser['max_hp'] ?? 100));
 <!-- Section: Riwayat Penukaran Hadiah -->
 <div class="mt-5" id="claimedLogsSection" style="<?php echo empty($claimedLogs) ? 'display: none;' : ''; ?>">
     <div class="panel-header" style="border-bottom: 1px solid var(--border-hairline); padding-bottom: 0.6rem; margin-bottom: 1rem;">
-        <h3 class="panel-title" style="font-size: 0.82rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted);">
-            <i class="fas fa-history text-accent"></i> Riwayat Klaim Hadiah
-        </h3>
+        <h3 class="panel-title" style="font-size: 0.92rem; color: var(--text-primary);">Riwayat Penukaran</h3>
     </div>
     <div class="bento-panel p-3">
         <div class="data-list" id="claimedLogsList">
@@ -803,7 +795,7 @@ document.addEventListener('DOMContentLoaded', function() {
             };
 
             if (window.showToast) {
-                window.showToast('Toko Hadiah', data.message, iconMap[data.action] || 'fa-check', typeMap[data.action] || 'accent');
+                window.showToast('Shop', data.message, iconMap[data.action] || 'fa-check', typeMap[data.action] || 'accent');
             }
 
             // Update UI State
@@ -823,7 +815,7 @@ document.addEventListener('DOMContentLoaded', function() {
                     }
                     const btnSlot = col.querySelector('.mt-3');
                     if (btnSlot) {
-                        btnSlot.innerHTML = `<button type="button" class="btn-core btn-outline w-100 font-mono" style="border-color: var(--accent-border); color: var(--accent); background: var(--accent-dim); cursor: default;" disabled><i class="fas fa-check-double text-accent me-1"></i> Terpasang (Equipped)</button>`;
+                        btnSlot.innerHTML = `<button type="button" class="btn-core btn-outline w-100 font-mono" style="border-color: var(--accent-border); color: var(--accent); background: var(--accent-dim); cursor: default;" disabled><i class="fas fa-check-double text-accent me-1"></i> Equipped</button>`;
                     }
                 }
             }

@@ -54,6 +54,7 @@
                     } catch (e) {}
                 }
             }
+            window.closeMobileMoreDrawer = function() { closeDrawer(false); };
 
             trigger.addEventListener('click', function(e) {
                 e.preventDefault();
@@ -495,10 +496,10 @@
                 const row = btn.closest('.data-row');
                 const isBoss = row && (row.dataset.isBoss === '1' || row.querySelector('.badge-status.danger'));
                 if (btn.name === 'complete_quest' && isBoss) {
-                    window.spawnFloatingReward(x, y, `<span class="text-warning fw-bold"><i class="fas fa-crown text-warning me-1"></i>⚔️ BOSS CONQUERED! [ ⚡ +1 Mastery Trophy ]</span>`);
+                    window.spawnFloatingReward(x, y, `<span class="text-warning fw-bold"><i class="fas fa-crown text-warning me-1"></i>Boss Quest selesai (+1 Trophy)</span>`);
                     if (typeof LVSound !== 'undefined') LVSound.fanfare();
                 } else {
-                    const expVal = row && row.dataset.exp ? `+${row.dataset.exp} EXP` : '+EXP!';
+                    const expVal = row && row.dataset.exp ? `+${row.dataset.exp} EXP` : '+EXP';
                     window.spawnFloatingReward(x, y, `<i class="fas fa-bolt text-accent"></i> ${expVal}`);
                     if (typeof LVSound !== 'undefined') LVSound.coin();
                 }
@@ -1014,19 +1015,21 @@
         /* ============ Linear Command Palette Logic (Ctrl+K) ============ */
         (function () {
             const commands = [
-                { title: 'Dasbor', category: 'Navigasi', icon: 'fa-home', url: 'dashboard.php', keywords: 'home dasbor utama' },
-                { title: 'Kebiasaan & Rutinitas', category: 'Navigasi', icon: 'fa-check-square', url: 'habits.php', keywords: 'habit kebiasaan rutinitas checklist' },
-                { title: 'Misi & Petualangan', category: 'Navigasi', icon: 'fa-map-signs', url: 'quests.php', keywords: 'quest misi petualangan boss target' },
-                { title: 'Kalender & Time-Blocking', category: 'Navigasi', icon: 'fa-calendar-alt', url: 'calendar.php', keywords: 'kalender calendar time block jadwal schedule agenda timeline' },
-                { title: 'Keahlian & Radar Karakter', category: 'Navigasi', icon: 'fa-book-open', url: 'skills.php', keywords: 'skill keahlian radar atribut stats' },
-                { title: 'Toko Hadiah & Ramuan', category: 'Navigasi', icon: 'fa-store', url: 'shop.php', keywords: 'shop toko belanja potion ramuan reward' },
-                { title: 'Riwayat & Heatmap Konsistensi', category: 'Navigasi', icon: 'fa-history', url: 'history.php', keywords: 'history riwayat log heatmap catatan' },
-                { title: 'Dungeon Raid Boss Mingguan', category: 'Navigasi', icon: 'fa-dungeon', url: 'dungeon.php', keywords: 'dungeon raid boss gate serang damage weekly' },
-                { title: 'Jurnal Taktis & Mood', category: 'Navigasi', icon: 'fa-book', url: 'journal.php', keywords: 'jurnal journal refleksi mood energi catatan harian wisdom' },
-                { title: 'Profil & Kredensial', category: 'Navigasi', icon: 'fa-user-circle', url: 'profile.php', keywords: 'profil profile akun settings kata sandi backup' },
-                { title: 'Buat Kebiasaan Baru', category: 'Aksi Cepat', icon: 'fa-plus', action: 'add_habit', keywords: 'tambah buat habit kebiasaan baru' },
-                { title: 'Buat Misi Baru', category: 'Aksi Cepat', icon: 'fa-plus-circle', action: 'add_quest', keywords: 'tambah buat misi quest baru boss' },
-                { title: '🌀 Focus Rift (Deep Work Raid)', category: 'Aksi Cepat', icon: 'fa-hourglass-half', action: 'open_focus_rift', keywords: 'focus rift pomodoro timer deep work raid fokus konsentrasi' },
+                { title: 'Dashboard', category: 'Navigasi', icon: 'fa-home', url: 'dashboard.php', keywords: 'home dasbor dashboard utama' },
+                { title: 'Habit', category: 'Navigasi', icon: 'fa-check-square', url: 'habits.php', keywords: 'habit kebiasaan rutinitas checklist' },
+                { title: 'Quest & Boss Quest', category: 'Navigasi', icon: 'fa-map-signs', url: 'quests.php', keywords: 'quest misi boss target' },
+                { title: 'Kalender & Time-Block', category: 'Navigasi', icon: 'fa-calendar-alt', url: 'calendar.php', keywords: 'kalender calendar time block jadwal schedule agenda timeline' },
+                { title: 'Journey & World Map', category: 'Navigasi', icon: 'fa-route', url: 'journey.php', keywords: 'journey perjalanan map peta goal milestone break' },
+                { title: 'Skills & Companion', category: 'Navigasi', icon: 'fa-book-open', url: 'skills.php', keywords: 'skill keahlian radar atribut companion pet' },
+                { title: 'Shop & Relic', category: 'Navigasi', icon: 'fa-store', url: 'shop.php', keywords: 'shop toko belanja potion relic reward' },
+                { title: 'Riwayat & Heatmap', category: 'Navigasi', icon: 'fa-history', url: 'history.php', keywords: 'history riwayat log heatmap catatan' },
+                { title: 'Dungeon (Weekly Boss)', category: 'Navigasi', icon: 'fa-dungeon', url: 'dungeon.php', keywords: 'dungeon raid boss gate serang damage weekly' },
+                { title: 'Jurnal', category: 'Navigasi', icon: 'fa-book', url: 'journal.php', keywords: 'jurnal journal refleksi mood energi catatan harian' },
+                { title: 'Profil & Achievements', category: 'Navigasi', icon: 'fa-user-circle', url: 'profile.php', keywords: 'profil profile akun settings achievement kata sandi backup' },
+                { title: 'Tambah Habit Baru', category: 'Aksi Cepat', icon: 'fa-plus', action: 'add_habit', keywords: 'tambah buat habit kebiasaan baru' },
+                { title: 'Tambah Quest Baru', category: 'Aksi Cepat', icon: 'fa-plus-circle', action: 'add_quest', keywords: 'tambah buat misi quest baru boss' },
+                { title: 'Focus Rift (Timer Fokus)', category: 'Aksi Cepat', icon: 'fa-hourglass-half', action: 'open_focus_rift', keywords: 'focus rift pomodoro timer deep work fokus' },
+                { title: 'Panduan Penggunaan (Tour Interaktif)', category: 'Bantuan', icon: 'fa-question-circle', action: 'start_tour', keywords: 'panduan guide tutorial tour bantuan cara pakai' },
                 { title: 'Toggle Efek Suara (On/Off)', category: 'Preferensi', icon: 'fa-volume-up', action: 'toggle_sound', keywords: 'suara sound audio mute senyap toggle' },
                 { title: 'Keluar dari Akun', category: 'Akun', icon: 'fa-sign-out-alt', url: '../logout.php', keywords: 'keluar logout signout exit' }
             ];
@@ -1090,6 +1093,10 @@
                 } else if (cmd.action === 'open_focus_rift') {
                     if (window.openFocusRiftModal) {
                         window.openFocusRiftModal();
+                    }
+                } else if (cmd.action === 'start_tour') {
+                    if (window.startLifevuwwTour) {
+                        window.startLifevuwwTour(true);
                     }
                 } else if (cmd.action === 'toggle_sound') {
                     LVSound.toggle();
@@ -1347,7 +1354,7 @@
 
             function updateDocTitle(secs) {
                 if (isRunning && typeof secs === 'number') {
-                    document.title = `[${formatTime(secs)}] 🌀 Focus Rift - Lifevuww`;
+                    document.title = `[${formatTime(secs)}] Focus Rift - Lifevuww`;
                 } else {
                     document.title = origDocTitle;
                 }
@@ -1722,10 +1729,10 @@
                                 LVSound.fanfare();
                             }
                             if (window.spawnFloatingReward) {
-                                window.spawnFloatingReward(window.innerWidth / 2, window.innerHeight / 2, `<span class="text-accent fw-bold">[ ⚡ FOCUS RIFT CLEARED ]</span>`);
+                                window.spawnFloatingReward(window.innerWidth / 2, window.innerHeight / 2, `<span class="text-accent fw-bold">Focus Rift selesai</span>`);
                             }
                             if (window.showToast) {
-                                window.showToast('Focus Rift Cleared!', data.message, 'fa-hourglass-end', 'accent');
+                                window.showToast('Focus Rift selesai', data.message, 'fa-hourglass-end', 'accent');
                             }
 
                             // Real-time HUD update
@@ -1951,20 +1958,20 @@
             // 9. Equipped Relics Section
             ctx.textAlign = 'left';
             ctx.fillStyle = '#d4d4d8';
-            ctx.font = '700 26px "Geist", sans-serif';
-            ctx.fillText('RELIK & ARTEFAK TERPASANG', 80, 560);
+            ctx.font = '600 24px "Geist", sans-serif';
+            ctx.fillText('Equipped Relics', 80, 560);
 
             const relics = (data.relics && data.relics.length > 0) ? data.relics : ['Obsidian Chrono Blade'];
             let relX = 80;
             relics.forEach(rel => {
                 ctx.font = '500 16px "Geist Mono", monospace';
-                const rw = ctx.measureText(rel).width + 36;
+                const rw = ctx.measureText(rel).width + 28;
                 ctx.fillStyle = 'rgba(255, 255, 255, 0.04)';
                 ctx.strokeStyle = aura.primary;
                 ctx.lineWidth = 1;
                 ctx.beginPath(); ctx.roundRect(relX, 580, rw, 38, 6); ctx.fill(); ctx.stroke();
                 ctx.fillStyle = '#fafafa';
-                ctx.fillText('⚔️ ' + rel, relX + 14, 604);
+                ctx.fillText(rel, relX + 14, 604);
                 relX += rw + 14;
             });
 
@@ -2451,5 +2458,266 @@
                 document.body.style.overflow = '';
                 document.body.style.paddingRight = '';
                 document.documentElement.style.overflow = '';
+            });
+        })();
+
+        /* ============ Interactive Dashboard Onboarding Tour ============ */
+        (function initLifevuwwTour() {
+            const STORAGE_KEY = 'lv_tour_done_v1';
+            const STEPS = [
+                {
+                    target: '[data-tour-target="hud-vitals"]',
+                    title: 'Status Karakter (HP, Level & Gold)',
+                    desc: 'Pantau HP, Level/EXP, dan saldo Gold di bar atas. Selesaikan Habit atau Quest untuk menambah EXP dan Gold. Jika ada Habit terlewat, HP berkurang tapi EXP dan level tetap aman.'
+                },
+                {
+                    target: '[data-tour-target="dash-priorities"]',
+                    title: 'Prioritas Hari Ini',
+                    desc: 'Bagian ini menampilkan hingga 3 agenda terdekat dari Habit dan Quest aktifmu. Klik Kerjakan untuk langsung membuka dan menuntaskannya.'
+                },
+                {
+                    target: '[data-tour-target="dash-crate"]',
+                    title: 'Daily Supply Crate',
+                    desc: 'Selesaikan minimal 2 Habit dan 1 Quest (atau 1 jadwal time-block) dalam sehari untuk klaim bonus +20 EXP dan +25 Gold di sini.'
+                },
+                {
+                    target: '[data-tour-target="hud-focus"]',
+                    title: 'Focus Rift (Timer Fokus)',
+                    desc: 'Gunakan timer Pomodoro 15, 25, atau 45 menit saat butuh kerja tanpa distraksi. Sesi yang tuntas memberi EXP, Gold, dan melatih atribut pilihanmu.'
+                },
+                {
+                    target: '[data-tour-target="dash-companion"]',
+                    title: 'Skills, Companion & Dungeon',
+                    desc: 'Tiap naik level kamu mendapat Skill Point (SP) untuk membuka pasif di halaman Skills. Semua aktivitas juga otomatis menyerang Weekly Boss di Dungeon dan menaikkan Bond Level Companion.'
+                },
+                {
+                    target: '[data-tour-target="floating-dock"]',
+                    title: 'Navigasi Utama',
+                    desc: 'Pindah cepat ke Habit, Quest, Kalender (time-blocking), Journey World Map, Dungeon, Jurnal, Shop, dan Profil lewat dock ini. Buka ulang panduan kapan saja lewat tombol ? di pojok kanan atas.'
+                }
+            ];
+
+            let active = false;
+            let stepIndex = 0;
+            let backdropEl = null;
+            let spotlightEl = null;
+            let popoverEl = null;
+            let currentSteps = [];
+
+            function isDashboardPage() {
+                const p = window.location.pathname || '';
+                return /dashboard\.php$/i.test(p);
+            }
+
+            function isElementVisible(el) {
+                if (!el) return false;
+                const st = window.getComputedStyle(el);
+                if (st.display === 'none' || st.visibility === 'hidden') return false;
+                const r = el.getBoundingClientRect();
+                return r.width > 0 && r.height > 0;
+            }
+
+            function cleanup() {
+                active = false;
+                if (backdropEl) { backdropEl.remove(); backdropEl = null; }
+                if (spotlightEl) { spotlightEl.remove(); spotlightEl = null; }
+                if (popoverEl) { popoverEl.remove(); popoverEl = null; }
+                window.removeEventListener('resize', positionCurrent);
+                window.removeEventListener('scroll', positionCurrent, true);
+                document.removeEventListener('keydown', onKeyDown);
+                if (window.lvLenis && typeof window.lvLenis.start === 'function') {
+                    window.lvLenis.start();
+                }
+            }
+
+            function finishTour() {
+                try { localStorage.setItem(STORAGE_KEY, '1'); } catch (_) {}
+                cleanup();
+            }
+
+            function positionCurrent() {
+                if (!active || !spotlightEl || !popoverEl) return;
+                const step = currentSteps[stepIndex];
+                if (!step || !step.el) return;
+                const rect = step.el.getBoundingClientRect();
+                const pad = 6;
+                const vw = window.innerWidth;
+                const vh = window.innerHeight;
+
+                const sTop = Math.max(4, rect.top - pad);
+                const sLeft = Math.max(4, rect.left - pad);
+                const sWidth = Math.min(vw - sLeft - 4, rect.width + pad * 2);
+                const sHeight = Math.min(vh - sTop - 4, rect.height + pad * 2);
+
+                spotlightEl.style.top = sTop + 'px';
+                spotlightEl.style.left = sLeft + 'px';
+                spotlightEl.style.width = Math.max(24, sWidth) + 'px';
+                spotlightEl.style.height = Math.max(24, sHeight) + 'px';
+
+                const popRect = popoverEl.getBoundingClientRect();
+                const popH = popRect.height || 185;
+                const popW = popRect.width || Math.min(360, vw - 24);
+                const gap = 12;
+
+                let top;
+                if (sTop + sHeight + gap + popH <= vh - 12) {
+                    top = sTop + sHeight + gap;
+                } else if (sTop - gap - popH >= 12) {
+                    top = sTop - gap - popH;
+                } else {
+                    top = Math.max(12, Math.min(vh - popH - 12, vh / 2 - popH / 2));
+                }
+
+                let left = sLeft + (sWidth / 2) - (popW / 2);
+                left = Math.max(12, Math.min(vw - popW - 12, left));
+
+                popoverEl.style.top = Math.round(top) + 'px';
+                popoverEl.style.left = Math.round(left) + 'px';
+            }
+
+            function renderStep() {
+                if (!active || !popoverEl) return;
+                const step = currentSteps[stepIndex];
+                if (!step || !step.el) {
+                    finishTour();
+                    return;
+                }
+
+                const rect = step.el.getBoundingClientRect();
+                const style = window.getComputedStyle(step.el);
+                if (style.position !== 'fixed' && (rect.top < 72 || rect.bottom > window.innerHeight - 96)) {
+                    step.el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+                }
+
+                const total = currentSteps.length;
+                const isLast = stepIndex === total - 1;
+                const dotsHtml = currentSteps.map((_, idx) =>
+                    `<span class="lv-tour-dot ${idx === stepIndex ? 'is-active' : ''}"></span>`
+                ).join('');
+
+                popoverEl.innerHTML = `
+                    <div class="lv-tour-head">
+                        <span class="lv-tour-step-badge">Langkah ${stepIndex + 1} / ${total}</span>
+                        <button type="button" class="lv-tour-close" id="lvTourCloseBtn" aria-label="Tutup panduan">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    <h4 class="lv-tour-title">${step.title}</h4>
+                    <p class="lv-tour-desc">${step.desc}</p>
+                    <div class="lv-tour-footer">
+                        <div class="lv-tour-dots" aria-hidden="true">${dotsHtml}</div>
+                        <div class="lv-tour-actions">
+                            ${stepIndex === 0
+                                ? '<button type="button" class="btn-core btn-ghost" id="lvTourSkipBtn">Lewati</button>'
+                                : '<button type="button" class="btn-core btn-ghost" id="lvTourPrevBtn">Kembali</button>'
+                            }
+                            <button type="button" class="btn-core btn-primary" id="lvTourNextBtn">${isLast ? 'Selesai' : 'Lanjut'}</button>
+                        </div>
+                    </div>
+                `;
+
+                const closeBtn = document.getElementById('lvTourCloseBtn');
+                const skipBtn = document.getElementById('lvTourSkipBtn');
+                const prevBtn = document.getElementById('lvTourPrevBtn');
+                const nextBtn = document.getElementById('lvTourNextBtn');
+
+                if (closeBtn) closeBtn.addEventListener('click', finishTour);
+                if (skipBtn) skipBtn.addEventListener('click', finishTour);
+                if (prevBtn) prevBtn.addEventListener('click', () => {
+                    if (stepIndex > 0) { stepIndex--; renderStep(); }
+                });
+                if (nextBtn) nextBtn.addEventListener('click', () => {
+                    if (stepIndex < currentSteps.length - 1) {
+                        stepIndex++;
+                        renderStep();
+                    } else {
+                        finishTour();
+                    }
+                });
+
+                positionCurrent();
+                setTimeout(positionCurrent, 280);
+            }
+
+            function onKeyDown(e) {
+                if (!active) return;
+                if (e.key === 'Escape') {
+                    e.preventDefault();
+                    finishTour();
+                } else if (e.key === 'ArrowRight') {
+                    e.preventDefault();
+                    if (stepIndex < currentSteps.length - 1) { stepIndex++; renderStep(); }
+                    else finishTour();
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    if (stepIndex > 0) { stepIndex--; renderStep(); }
+                }
+            }
+
+            window.startLifevuwwTour = function(force) {
+                if (!isDashboardPage()) {
+                    window.location.href = 'dashboard.php?tour=1';
+                    return;
+                }
+                if (!force) {
+                    try {
+                        if (localStorage.getItem(STORAGE_KEY) === '1') return;
+                    } catch (_) {}
+                }
+                if (document.querySelector('.modal.show')) return;
+
+                currentSteps = STEPS.map(s => ({
+                    ...s,
+                    el: document.querySelector(s.target)
+                })).filter(s => isElementVisible(s.el));
+
+                if (currentSteps.length === 0) return;
+                cleanup();
+
+                active = true;
+                stepIndex = 0;
+
+                if (window.lvLenis && typeof window.lvLenis.stop === 'function') {
+                    window.lvLenis.stop();
+                }
+
+                backdropEl = document.createElement('div');
+                backdropEl.className = 'lv-tour-backdrop';
+                backdropEl.addEventListener('click', finishTour);
+
+                spotlightEl = document.createElement('div');
+                spotlightEl.className = 'lv-tour-spotlight';
+
+                popoverEl = document.createElement('div');
+                popoverEl.className = 'lv-tour-popover';
+                popoverEl.setAttribute('role', 'dialog');
+                popoverEl.setAttribute('aria-modal', 'true');
+                popoverEl.setAttribute('aria-label', 'Panduan penggunaan Lifevuww');
+
+                document.body.appendChild(backdropEl);
+                document.body.appendChild(spotlightEl);
+                document.body.appendChild(popoverEl);
+
+                window.addEventListener('resize', positionCurrent, { passive: true });
+                window.addEventListener('scroll', positionCurrent, true);
+                document.addEventListener('keydown', onKeyDown);
+
+                renderStep();
+            };
+
+            document.addEventListener('DOMContentLoaded', function() {
+                if (!isDashboardPage()) return;
+                const params = new URLSearchParams(window.location.search);
+                const requested = params.get('tour') === '1';
+                if (requested) {
+                    try {
+                        params.delete('tour');
+                        const qs = params.toString();
+                        window.history.replaceState({}, document.title, window.location.pathname + (qs ? '?' + qs : ''));
+                    } catch (_) {}
+                    setTimeout(() => window.startLifevuwwTour(true), 350);
+                } else {
+                    setTimeout(() => window.startLifevuwwTour(false), 550);
+                }
             });
         })();

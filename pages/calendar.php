@@ -81,7 +81,7 @@ if (isset($_GET['export_ics']) && !empty($_GET['date'])) {
     exit();
 }
 
-$pageTitle = 'Kalender Taktis';
+$pageTitle = 'Kalender';
 require_once __DIR__ . '/../includes/header.php';
 
 // View parameter: 'day', 'week', 'month'
@@ -298,8 +298,8 @@ $nowMinutes = time_to_minutes(date('H:i'));
 
 <div class="page-header d-flex justify-content-between align-items-end flex-wrap gap-2 calendar-page-header">
     <div>
-        <h1 class="page-title"><i class="fas fa-calendar-alt text-accent me-2"></i>Kalender Taktis</h1>
-        <p class="page-subtitle">Pusat kendali jadwal harian, time-blocking presisi, dan sinkronisasi agenda.</p>
+        <h1 class="page-title">Kalender</h1>
+        <p class="page-subtitle">Jadwal harian, time-block, dan ekspor agenda ke kalender.</p>
     </div>
     <div class="calendar-controls-bar d-flex flex-wrap align-items-center gap-2">
         <div class="calendar-tab-pills">
@@ -314,7 +314,7 @@ $nowMinutes = time_to_minutes(date('H:i'));
             </a>
         </div>
         <button type="button" class="btn-core btn-outline font-mono btn-add-agenda" data-bs-toggle="modal" data-bs-target="#quickAddScheduleModal">
-            <i class="fas fa-plus text-accent me-1"></i> <span class="d-none d-sm-inline">Tambah </span>Agenda
+            <i class="fas fa-plus text-accent me-1"></i> <span class="d-none d-sm-inline">Tambah </span>Jadwal
         </button>
     </div>
 </div>
@@ -328,10 +328,10 @@ $nowMinutes = time_to_minutes(date('H:i'));
             <a href="calendar.php?view=day&date=<?php echo date('Y-m-d', strtotime("$selectedDate -1 day")); ?>" class="btn-core btn-ghost p-1" title="Hari Sebelumnya">
                 <i class="fas fa-chevron-left"></i>
             </a>
-            <h2 class="calendar-date-heading" style="font-size: 1.15rem; font-weight: 600; margin: 0;">
+            <h2 class="calendar-date-heading" style="font-size: 1.15rem; font-weight: 500; margin: 0;">
                 <?php echo indo_short_date($selectedDate); ?>
                 <?php if ($selectedDate === $todayDate): ?>
-                    <span class="badge-status accent font-mono ms-1" style="font-size: 0.68rem;">HARI INI</span>
+                    <span class="badge-status accent font-mono ms-1" style="font-size: 0.68rem;">Hari ini</span>
                 <?php endif; ?>
             </h2>
             <a href="calendar.php?view=day&date=<?php echo date('Y-m-d', strtotime("$selectedDate +1 day")); ?>" class="btn-core btn-ghost p-1" title="Hari Berikutnya">
@@ -341,21 +341,21 @@ $nowMinutes = time_to_minutes(date('H:i'));
         <div class="calendar-nav-actions d-flex align-items-center gap-2">
             <?php if ($selectedDate !== $todayDate): ?>
                 <a href="calendar.php?view=day&date=<?php echo $todayDate; ?>" class="btn-core btn-ghost font-mono btn-today-nav" style="font-size: 0.76rem;">
-                    Hari Ini
+                    Hari ini
                 </a>
             <?php endif; ?>
             <a href="calendar.php?export_ics=1&date=<?php echo urlencode($selectedDate); ?>" class="btn-core btn-outline font-mono btn-export-ics" style="font-size: 0.76rem;">
-                <i class="fas fa-download me-1"></i> Export .ics
+                <i class="fas fa-download me-1"></i> Ekspor .ics
             </a>
         </div>
     </div>
 
     <!-- Overlap Warning Banner -->
     <?php if (!empty($dayOverlaps)): ?>
-        <div class="alert alert-warning py-2 px-3 d-flex align-items-center gap-2 mb-3" style="background: rgba(245, 158, 11, 0.1); border: 1px solid rgba(245, 158, 11, 0.3); color: #f59e0b; border-radius: var(--radius); font-size: 0.82rem;">
+        <div class="alert alert-warning py-2 px-3 d-flex align-items-center gap-2 mb-3" style="background: rgba(245, 158, 11, 0.08); border: 1px solid rgba(245, 158, 11, 0.25); color: #f59e0b; border-radius: var(--radius); font-size: 0.82rem;">
             <i class="fas fa-exclamation-triangle"></i>
             <div>
-                Ada <strong><?php echo count($dayOverlaps); ?> bentrok jadwal (overlap)</strong> pada jam yang sama hari ini. Pertimbangkan untuk menyesuaikan jam mulai/selesai.
+                Ada <strong><?php echo count($dayOverlaps); ?> jadwal bentrok</strong> di jam yang sama hari ini. Geser salah satu jamnya bila perlu.
             </div>
         </div>
     <?php endif; ?>
@@ -363,28 +363,28 @@ $nowMinutes = time_to_minutes(date('H:i'));
     <!-- All-Day Items Panel -->
     <div class="bento-panel mb-3 p-3">
         <div class="d-flex align-items-center justify-content-between mb-2">
-            <span class="text-muted" style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.05em; font-weight: 600;">
-                <i class="fas fa-sun text-warning me-1"></i> Sepanjang Hari (All-Day Tasks)
+            <span class="text-secondary" style="font-size: 0.78rem; font-weight: 500;">
+                Sepanjang hari
             </span>
-            <span class="badge-status font-mono allday-count-badge" style="font-size: 0.68rem; white-space: nowrap;"><?php echo count($dayAllDayItems); ?> Agenda</span>
+            <span class="text-muted font-mono allday-count-badge" style="font-size: 0.72rem; white-space: nowrap;"><?php echo count($dayAllDayItems); ?> agenda</span>
         </div>
         <?php if (!empty($dayAllDayItems)): ?>
             <div class="d-flex flex-wrap gap-2">
                 <?php foreach ($dayAllDayItems as $ad): ?>
                     <div class="allday-chip d-inline-flex align-items-center gap-2 px-2 py-1" style="background: var(--bg-surface-hover); border: 1px solid var(--border-hairline); border-radius: 6px; font-size: 0.78rem;">
-                        <span class="badge-status font-mono" style="font-size: 0.62rem;"><?php echo $ad['kind'] === 'quest' ? 'Misi' : 'Habit'; ?></span>
+                        <span class="badge-status font-mono" style="font-size: 0.64rem;"><?php echo $ad['kind'] === 'quest' ? 'Quest' : 'Habit'; ?></span>
                         <span class="allday-title" style="<?php echo $ad['is_done'] ? 'text-decoration: line-through; opacity: 0.6;' : 'color: var(--text-primary);'; ?>"><?php echo htmlspecialchars($ad['title']); ?></span>
                         <span class="text-accent font-mono allday-exp" style="font-size: 0.7rem; white-space: nowrap;">+<?php echo $ad['exp']; ?> EXP</span>
                         <?php if ($selectedDate === $todayDate && !$ad['is_done']): ?>
                             <?php if ($ad['kind'] === 'habit'): ?>
-                                <button type="button" class="btn-core btn-accent btn-sm py-0 px-2 btn-cal-checkin-habit" data-habit-id="<?php echo $ad['id']; ?>" style="font-size: 0.65rem;" title="Selesaikan Habit">
+                                <button type="button" class="btn-core btn-accent btn-sm py-0 px-2 btn-cal-checkin-habit" data-habit-id="<?php echo $ad['id']; ?>" style="font-size: 0.68rem; min-height: 28px;" title="Selesaikan Habit">
                                     <i class="fas fa-check"></i>
                                 </button>
                             <?php else: ?>
-                                <button type="button" class="btn-core btn-ghost btn-sm py-0 px-1" onclick="window.openFocusRiftModal && window.openFocusRiftModal();" style="font-size: 0.65rem;" title="Fokus">
+                                <button type="button" class="btn-core btn-ghost btn-sm py-0 px-1" onclick="window.openFocusRiftModal && window.openFocusRiftModal();" style="font-size: 0.68rem; min-height: 28px;" title="Mulai Focus Rift">
                                     <i class="fas fa-hourglass-half text-warning"></i>
                                 </button>
-                                <button type="button" class="btn-core btn-accent btn-sm py-0 px-2 btn-cal-checkin-quest" data-quest-id="<?php echo $ad['id']; ?>" style="font-size: 0.65rem;" title="Selesaikan Misi">
+                                <button type="button" class="btn-core btn-accent btn-sm py-0 px-2 btn-cal-checkin-quest" data-quest-id="<?php echo $ad['id']; ?>" style="font-size: 0.68rem; min-height: 28px;" title="Selesaikan Quest">
                                     <i class="fas fa-check"></i>
                                 </button>
                             <?php endif; ?>
@@ -393,26 +393,32 @@ $nowMinutes = time_to_minutes(date('H:i'));
                 <?php endforeach; ?>
             </div>
         <?php else: ?>
-            <div class="text-muted" style="font-size: 0.78rem;">Tidak ada agenda sepanjang hari tanpa jam. Semua terjadwal rapi pada timeline!</div>
+            <div class="text-muted" style="font-size: 0.78rem;">Belum ada agenda tanpa jam khusus hari ini.</div>
         <?php endif; ?>
     </div>
 
     <!-- 24-Hour Vertical Time-Block Timeline -->
+    <?php
+        $pxPerHour = 76;
+        $timelineHeightPx = 24 * $pxPerHour;
+        $liveTopPx = (int) round($nowMinutes * $pxPerHour / 60);
+    ?>
     <div class="bento-panel p-0 overflow-hidden position-relative">
         <div class="panel-header p-3 mb-0 d-flex justify-content-between align-items-center flex-wrap gap-2" style="background: var(--bg-surface-hover); border-bottom: 1px solid var(--border-hairline);">
             <div class="d-flex align-items-center gap-2">
-                <span class="text-muted font-mono" style="font-size: 0.74rem; text-transform: uppercase; letter-spacing: 0.06em;">
-                    <i class="fas fa-stream me-1 text-accent"></i> Time-Block Timeline
+                <span class="text-secondary" style="font-size: 0.78rem; font-weight: 500;">
+                    Timeline harian
                 </span>
                 <span class="text-muted font-mono" style="font-size: 0.72rem;">WIB (UTC+7)</span>
             </div>
+            <span class="text-muted" style="font-size: 0.72rem;">Klik slot jam kosong untuk menjadwalkan</span>
         </div>
 
         <div class="timeline-container" id="timelineScrollContainer" style="height: 620px; overflow-y: auto; position: relative;">
-            <div class="timeline-grid position-relative" style="height: 1440px;">
+            <div class="timeline-grid position-relative" style="height: <?php echo $timelineHeightPx; ?>px;">
                 <!-- Live Red Line Indicator (Only shown on today) -->
                 <?php if ($selectedDate === $todayDate): ?>
-                    <div class="timeline-live-line" id="timelineLiveLine" data-now-min="<?php echo $nowMinutes; ?>" style="top: <?php echo $nowMinutes; ?>px;">
+                    <div class="timeline-live-line" id="timelineLiveLine" data-now-min="<?php echo $nowMinutes; ?>" style="top: <?php echo $liveTopPx; ?>px;">
                         <span class="timeline-live-badge font-mono"><?php echo $nowTime; ?></span>
                     </div>
                 <?php endif; ?>
@@ -421,7 +427,7 @@ $nowMinutes = time_to_minutes(date('H:i'));
                 <?php for ($hour = 0; $hour < 24; $hour++): 
                     $hLabel = sprintf('%02d:00', $hour);
                 ?>
-                    <div class="timeline-hour-row" data-hour="<?php echo $hLabel; ?>" data-hour-num="<?php echo $hour; ?>" style="top: <?php echo $hour * 60; ?>px;" title="Klik jam <?php echo $hLabel; ?> untuk menjadwalkan">
+                    <div class="timeline-hour-row" data-hour="<?php echo $hLabel; ?>" data-hour-num="<?php echo $hour; ?>" style="top: <?php echo $hour * $pxPerHour; ?>px; height: <?php echo $pxPerHour; ?>px;" title="Klik jam <?php echo $hLabel; ?> untuk menjadwalkan">
                         <div class="timeline-hour-label font-mono"><?php echo $hLabel; ?></div>
                         <div class="timeline-hour-line"></div>
                         <span class="timeline-schedule-hint font-mono"><i class="fas fa-plus me-1"></i>Jadwalkan</span>
@@ -434,45 +440,41 @@ $nowMinutes = time_to_minutes(date('H:i'));
                     $eMin = time_to_minutes(substr($tItem['end_time'], 0, 5));
                     if ($eMin <= $sMin) $eMin += 1440;
                     $durMin = max(30, $eMin - $sMin);
-                    $topPx = $sMin;
-                    $heightPx = $durMin;
+                    $topPx = (int) round($sMin * $pxPerHour / 60);
+                    $heightPx = max(58, (int) round($durMin * $pxPerHour / 60));
+                    $isCompactBlock = ($durMin <= 75);
                     $isItemLive = ($selectedDate === $todayDate) && is_time_block_active($tItem['start_time'], $tItem['end_time']);
                 ?>
-                    <div class="timeblock-card <?php echo $isItemLive ? 'is-live' : ''; ?> <?php echo $tItem['kind'] === 'quest' ? 'type-quest' : 'type-habit'; ?>" data-start-min="<?php echo $sMin; ?>" data-end-min="<?php echo $eMin; ?>" data-dur-min="<?php echo $durMin; ?>" style="top: <?php echo $topPx; ?>px; height: <?php echo $heightPx; ?>px;">
-                        <div class="d-flex align-items-center justify-content-between mb-1">
-                            <span class="timeblock-time font-mono">
-                                <i class="fas fa-clock me-1"></i><?php echo htmlspecialchars(format_time_block($tItem['start_time'], $tItem['end_time'])); ?>
-                            </span>
-                            <div class="d-flex align-items-center gap-1">
+                    <div class="timeblock-card <?php echo $isCompactBlock ? 'is-compact' : ''; ?> <?php echo $isItemLive ? 'is-live' : ''; ?> <?php echo $tItem['kind'] === 'quest' ? 'type-quest' : 'type-habit'; ?> <?php echo $tItem['is_done'] ? 'is-done' : ''; ?>" data-start-min="<?php echo $sMin; ?>" data-end-min="<?php echo $eMin; ?>" data-dur-min="<?php echo $durMin; ?>" style="top: <?php echo $topPx; ?>px; min-height: <?php echo $heightPx; ?>px; height: <?php echo $heightPx; ?>px;">
+                        <div class="timeblock-main">
+                            <div class="timeblock-top-meta font-mono">
+                                <span class="timeblock-time"><?php echo htmlspecialchars(format_time_block($tItem['start_time'], $tItem['end_time'])); ?></span>
+                                <span class="timeblock-dot" aria-hidden="true">·</span>
+                                <span class="timeblock-cat"><?php echo htmlspecialchars($tItem['category']); ?></span>
+                                <span class="timeblock-dot d-none d-sm-inline" aria-hidden="true">·</span>
+                                <span class="text-accent d-none d-sm-inline">+<?php echo $tItem['exp']; ?> EXP</span>
                                 <?php if ($isItemLive): ?>
-                                    <span class="badge-status accent font-mono" style="font-size: 0.6rem; padding: 0.1rem 0.35rem;"><i class="fas fa-circle me-1" style="font-size: 0.4rem;"></i>LIVE</span>
+                                    <span class="timeblock-live-tag">Live</span>
                                 <?php endif; ?>
-                                <span class="badge-status font-mono" style="font-size: 0.62rem;"><?php echo htmlspecialchars($tItem['category']); ?></span>
                             </div>
+                            <div class="timeblock-title" style="<?php echo $tItem['is_done'] ? 'text-decoration: line-through; opacity: 0.6;' : ''; ?>"><?php echo htmlspecialchars($tItem['title']); ?></div>
                         </div>
-                        <div class="timeblock-title"><?php echo htmlspecialchars($tItem['title']); ?></div>
-                        <div class="timeblock-meta font-mono mt-1 d-flex align-items-center justify-content-between">
-                            <div>
-                                <span>+<?php echo $tItem['exp']; ?> EXP</span>
-                                <?php if ($tItem['is_done']): ?>
-                                    <span class="text-accent ms-2"><i class="fas fa-check-circle"></i> Selesai</span>
+                        <div class="timeblock-actions">
+                            <?php if ($tItem['is_done']): ?>
+                                <span class="badge-status accent font-mono" style="font-size: 0.68rem;"><i class="fas fa-check me-1"></i>Selesai</span>
+                            <?php elseif ($selectedDate === $todayDate): ?>
+                                <?php if ($tItem['kind'] === 'habit'): ?>
+                                    <button type="button" class="btn-core btn-accent btn-cal-checkin-habit timeblock-action-btn" data-habit-id="<?php echo $tItem['id']; ?>" title="Selesaikan Habit">
+                                        <i class="fas fa-check"></i><span>Selesai</span>
+                                    </button>
+                                <?php else: ?>
+                                    <button type="button" class="btn-core btn-outline timeblock-icon-btn" onclick="window.openFocusRiftModal && window.openFocusRiftModal();" title="Mulai Focus Rift" aria-label="Mulai Focus Rift">
+                                        <i class="fas fa-hourglass-half"></i>
+                                    </button>
+                                    <button type="button" class="btn-core btn-accent btn-cal-checkin-quest timeblock-action-btn" data-quest-id="<?php echo $tItem['id']; ?>" title="Selesaikan Quest">
+                                        <i class="fas fa-check"></i><span>Selesai</span>
+                                    </button>
                                 <?php endif; ?>
-                            </div>
-                            <?php if ($selectedDate === $todayDate && !$tItem['is_done']): ?>
-                                <div class="timeblock-actions d-flex align-items-center gap-1">
-                                    <?php if ($tItem['kind'] === 'habit'): ?>
-                                        <button type="button" class="btn-core btn-accent btn-sm p-1 px-2 btn-cal-checkin-habit" data-habit-id="<?php echo $tItem['id']; ?>" style="font-size: 0.68rem;" title="Selesaikan Habit">
-                                            <i class="fas fa-check me-1"></i> Selesai
-                                        </button>
-                                    <?php else: ?>
-                                        <button type="button" class="btn-core btn-outline btn-sm p-1 px-2 me-1" onclick="window.openFocusRiftModal && window.openFocusRiftModal();" style="font-size: 0.68rem;" title="Mulai Sesi Fokus">
-                                            <i class="fas fa-hourglass-half"></i>
-                                        </button>
-                                        <button type="button" class="btn-core btn-accent btn-sm p-1 px-2 btn-cal-checkin-quest" data-quest-id="<?php echo $tItem['id']; ?>" style="font-size: 0.68rem;" title="Tandai Selesai">
-                                            <i class="fas fa-check me-1"></i> Selesai
-                                        </button>
-                                    <?php endif; ?>
-                                </div>
                             <?php endif; ?>
                         </div>
                     </div>
@@ -633,28 +635,28 @@ $nowMinutes = time_to_minutes(date('H:i'));
     <div class="modal-dialog modal-dialog-centered">
         <div class="modal-content">
             <div class="modal-header">
-                <h5 class="modal-title" style="font-size: 1rem; font-weight: 600;"><i class="fas fa-plus text-accent me-2"></i> Tambah Agenda Cepat</h5>
+                <h5 class="modal-title" style="font-size: 1rem; font-weight: 500;">Tambah Jadwal</h5>
                 <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Tutup"></button>
             </div>
             <div class="modal-body p-4 text-center">
-                <p class="text-secondary mb-4" style="font-size: 0.85rem;">Pilih jenis aktivitas yang ingin kamu jadwalkan ke dalam kalender:</p>
+                <p class="text-secondary mb-4" style="font-size: 0.85rem;">Pilih jenis aktivitas yang ingin dijadwalkan:</p>
                 <div class="row g-3">
                     <div class="col-6">
-                        <a href="habits.php?open_modal=1" id="quickAddHabitLink" class="bento-panel spotlight-card d-block p-3 text-center text-decoration-none h-100">
-                            <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--accent-dim); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin: 0 auto 0.5rem auto;">
+                        <a href="habits.php?open_modal=1" id="quickAddHabitLink" class="bento-panel d-block p-3 text-center text-decoration-none h-100">
+                            <div style="width: 40px; height: 40px; border-radius: 10px; background: var(--accent-dim); color: var(--accent); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; margin: 0 auto 0.5rem auto;">
                                 <i class="fas fa-check-square"></i>
                             </div>
-                            <div style="font-weight: 600; color: var(--text-primary); font-size: 0.9rem;">Kebiasaan Baru</div>
-                            <div class="text-muted mt-1" style="font-size: 0.72rem;">Rutinitas harian &amp; mingguan</div>
+                            <div style="font-weight: 500; color: var(--text-primary); font-size: 0.9rem;">Habit Baru</div>
+                            <div class="text-muted mt-1" style="font-size: 0.74rem;">Rutinitas harian atau berkala</div>
                         </a>
                     </div>
                     <div class="col-6">
-                        <a href="quests.php?open_modal=1&start_date=<?php echo urlencode($selectedDate); ?>" id="quickAddQuestLink" class="bento-panel spotlight-card d-block p-3 text-center text-decoration-none h-100">
-                            <div style="width: 44px; height: 44px; border-radius: 50%; background: var(--status-warning-dim); color: var(--status-warning); display: flex; align-items: center; justify-content: center; font-size: 1.25rem; margin: 0 auto 0.5rem auto;">
+                        <a href="quests.php?open_modal=1&start_date=<?php echo urlencode($selectedDate); ?>" id="quickAddQuestLink" class="bento-panel d-block p-3 text-center text-decoration-none h-100">
+                            <div style="width: 40px; height: 40px; border-radius: 10px; background: var(--status-warning-dim); color: var(--status-warning); display: flex; align-items: center; justify-content: center; font-size: 1.05rem; margin: 0 auto 0.5rem auto;">
                                 <i class="fas fa-map-signs"></i>
                             </div>
-                            <div style="font-weight: 600; color: var(--text-primary); font-size: 0.9rem;">Misi Baru</div>
-                            <div class="text-muted mt-1" style="font-size: 0.72rem;">Target &amp; proyek terikat tenggat</div>
+                            <div style="font-weight: 500; color: var(--text-primary); font-size: 0.9rem;">Quest Baru</div>
+                            <div class="text-muted mt-1" style="font-size: 0.74rem;">Target dengan tenggat waktu</div>
                         </a>
                     </div>
                 </div>
@@ -703,18 +705,19 @@ document.addEventListener('DOMContentLoaded', function() {
     // (default pukul 07:00) bila melihat tanggal lain.
     const liveLine = document.getElementById('timelineLiveLine');
     const container = document.getElementById('timelineScrollContainer');
+    const pxPerHour = 76;
     if (container) {
         setTimeout(() => {
-            let targetTop = 420; // default pukul 07:00 (7 x 60px)
+            let targetTop = 7 * pxPerHour;
             if (liveLine) {
-                targetTop = (parseInt(liveLine.style.top, 10) || 0) - 120;
+                targetTop = (parseInt(liveLine.style.top, 10) || 0) - 140;
             } else {
                 let minStart = null;
                 container.querySelectorAll('.timeblock-card[data-start-min]').forEach(card => {
                     const sm = parseInt(card.dataset.startMin, 10);
                     if (!isNaN(sm) && (minStart === null || sm < minStart)) minStart = sm;
                 });
-                if (minStart !== null) targetTop = minStart;
+                if (minStart !== null) targetTop = Math.round(minStart * pxPerHour / 60) - 24;
             }
             container.scrollTo({ top: Math.max(0, targetTop), behavior: 'smooth' });
         }, 150);
@@ -803,7 +806,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (window.lvHaptic) window.lvHaptic(18);
                 if (window.spawnFloatingReward) {
                     const rect = btn.getBoundingClientRect();
-                    window.spawnFloatingReward(rect.left + rect.width / 2, rect.top, '<i class="fas fa-check text-accent"></i> Habit Selesai!');
+                    window.spawnFloatingReward(rect.left + rect.width / 2, rect.top, '<i class="fas fa-check text-accent"></i> Habit selesai');
                 }
             } else {
                 window.location.reload();
@@ -857,7 +860,7 @@ document.addEventListener('DOMContentLoaded', function() {
                 if (window.lvHaptic) window.lvHaptic(28);
                 if (window.spawnFloatingReward) {
                     const rect = btn.getBoundingClientRect();
-                    window.spawnFloatingReward(rect.left + rect.width / 2, rect.top, '<i class="fas fa-crown text-warning"></i> Misi Tuntas!');
+                    window.spawnFloatingReward(rect.left + rect.width / 2, rect.top, '<i class="fas fa-crown text-warning"></i> Quest selesai');
                 }
             } else {
                 window.location.reload();
@@ -884,15 +887,15 @@ function openDateDetails(dateStr) {
     if (!listEl) return;
 
     titleEl.textContent = dateStr;
-    subEl.textContent = 'Agenda & Komitmen Lifevuww';
+    subEl.textContent = 'Jadwal dan target pada tanggal ini';
 
     btnQuest.href = `quests.php?open_modal=1&start_date=${encodeURIComponent(dateStr)}&end_date=${encodeURIComponent(dateStr)}`;
     btnIcs.href = `calendar.php?export_ics=1&date=${encodeURIComponent(dateStr)}`;
 
     // Google Calendar URL Template
     const cleanDate = dateStr.replace(/-/g, '');
-    const gCalText = encodeURIComponent(`Lifevuww Tactical Agenda (${dateStr})`);
-    const gCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${gCalText}&dates=${cleanDate}/${cleanDate}&details=${encodeURIComponent('Agenda disiplin & petualangan RPG dari Lifevuww.')}`;
+    const gCalText = encodeURIComponent(`Jadwal Lifevuww (${dateStr})`);
+    const gCalUrl = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${gCalText}&dates=${cleanDate}/${cleanDate}&details=${encodeURIComponent('Jadwal habit dan quest dari Lifevuww.')}`;
     btnGoogle.href = gCalUrl;
 
     // XSS-Safe DOM construction

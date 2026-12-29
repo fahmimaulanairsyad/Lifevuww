@@ -51,7 +51,7 @@ $activeHtmlAura = $serverAura ?: 'emerald';
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-1BmE4kWBq78iYhFldvKuhfTAU6auU8tT94WrHftjDbrCEXSU1oBoqyl2QvZ6jIW3" crossorigin="anonymous">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" integrity="sha384-3B6NwesSXE7YJlcLI9RpRqGf2p/EgVH8BgoKTaUrmKNDkHPStTQ3EyoYjCGXaOTS" crossorigin="anonymous">
     <!-- Unified Stylesheet (desktop + mobile + APK via media queries) -->
-    <link href="../assets/css/style.css?v=20261228_01" rel="stylesheet">
+    <link href="../assets/css/style.css?v=20261229_01" rel="stylesheet">
     <!-- Cache-proof mobile v3 fix: inline di head agar tidak pernah tertahan
          cache CSS eksternal di WebView APK / browser HP -->
     <style id="lv-mobile-v3-fix">
@@ -77,7 +77,7 @@ $activeHtmlAura = $serverAura ?: 'emerald';
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
     <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.3.32/dist/lenis.min.js"></script>
-    <script defer src="../assets/js/lv-motion.js?v=20261228_01"></script>
+    <script defer src="../assets/js/lv-motion.js?v=20261229_01"></script>
     <style>
         /* Scoped resilience styles for filters & heatmap */
         .filter-pills-category { display: flex; gap: 0.5rem; overflow-x: auto; padding-bottom: 0.4rem; margin-bottom: 1.25rem; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
@@ -180,13 +180,6 @@ $activeHtmlAura = $serverAura ?: 'emerald';
             $navExpPct = min(100, max(0, (($navExp - $navCurBase) / max(1, ($navNextExp - $navCurBase))) * 100));
             $userRankTitle = calculateRank($navLevel);
         ?>
-        <!-- Film Grain Noise Overlay (Cinematic physical depth) -->
-        <div class="film-grain"></div>
-
-        <!-- Custom Magnetic Cursor Follower (Desktop only) -->
-        <div class="cursor-dot" id="cursorDot"></div>
-        <div class="cursor-ring" id="cursorRing"></div>
-
         <!-- Top Vignette Blur Shield for HUD -->
         <div class="top-vignette-shield"></div>
 
@@ -198,7 +191,7 @@ $activeHtmlAura = $serverAura ?: 'emerald';
                     <img src="../assets/images/logo.svg" alt="Logo" class="hud-logo">
                     <span class="hud-title">Lifevuww</span>
                     <span class="hud-rank-pill font-mono d-none d-sm-inline-block">
-                        <?php echo htmlspecialchars($userRankTitle); ?> · <?php echo htmlspecialchars(game_world_label('ranks',$userRankTitle)); ?>
+                        <?php echo htmlspecialchars($userRankTitle); ?>
                     </span>
                 </a>
 
@@ -208,14 +201,14 @@ $activeHtmlAura = $serverAura ?: 'emerald';
                 $isMoreActive = in_array($currentPage, ['journey.php', 'dungeon.php', 'journal.php', 'skills.php', 'shop.php', 'history.php', 'profile.php'], true);
                 ?>
                 <div class="hud-telemetry">
-                    <!-- Unified Glass Status Capsule -->
-                    <div class="hud-unified-capsule">
-                        <div class="hud-cap-item text-danger" title="Poin Kesehatan (HP)">
+                    <!-- Unified Status Capsule -->
+                    <div class="hud-unified-capsule" data-tour-target="hud-vitals">
+                        <div class="hud-cap-item text-danger" title="Health Points (HP)">
                             <i class="fas fa-heart"></i>
                             <span class="font-mono" id="hudHpVal"><?php echo $navUser['hp'] ?? 100; ?></span>
                         </div>
                         <div class="hud-cap-divider"></div>
-                        <div class="hud-cap-item text-accent" title="Tingkat <?php echo $navLevel; ?> (<?php echo $navExp; ?>/<?php echo $navNextExp; ?> EXP)">
+                        <div class="hud-cap-item text-accent" title="Level <?php echo $navLevel; ?> (<?php echo $navExp; ?>/<?php echo $navNextExp; ?> EXP)">
                             <i class="fas fa-bolt"></i>
                             <span class="font-mono" id="hudLevelVal">Lv.<?php echo $navLevel; ?></span>
                             <span class="hud-cap-sub d-none d-md-inline font-mono"><?php echo $navExp; ?>/<?php echo $navNextExp; ?></span>
@@ -227,22 +220,27 @@ $activeHtmlAura = $serverAura ?: 'emerald';
                         </div>
                     </div>
 
-                    <!-- Kalender Taktis Pintasan Cepat (Desktop only in top nav) -->
-                    <a href="calendar.php" class="hud-cmd-trigger d-none-mobile nav-hide-mobile <?php echo $currentPage == 'calendar.php' ? 'active' : ''; ?>" title="Kalender & Time-Blocking">
+                    <!-- Kalender Pintasan Cepat (Desktop only in top nav) -->
+                    <a href="calendar.php" class="hud-cmd-trigger d-none-mobile nav-hide-mobile <?php echo $currentPage == 'calendar.php' ? 'active' : ''; ?>" title="Kalender & Time-Block">
                         <i class="fas fa-calendar-alt text-accent"></i>
                         <span class="font-mono d-none d-lg-inline ms-1" style="font-size: 0.72rem;">Kalender</span>
                     </a>
 
                     <!-- Focus Rift Timer Trigger (Always visible on mobile & desktop) -->
-                    <button type="button" class="hud-cmd-trigger" onclick="window.openFocusRiftModal && window.openFocusRiftModal();" title="🌀 Focus Rift - Pomodoro Battle Timer">
+                    <button type="button" class="hud-cmd-trigger" data-tour-target="hud-focus" onclick="window.openFocusRiftModal && window.openFocusRiftModal();" title="Focus Rift - Timer Fokus">
                         <i class="fas fa-hourglass-half text-accent"></i>
-                        <span class="font-mono d-none d-lg-inline ms-1" style="font-size: 0.72rem;">Fokus</span>
+                        <span class="font-mono d-none d-lg-inline ms-1" style="font-size: 0.72rem;">Focus</span>
                     </button>
 
-                    <!-- Quick Command Trigger [Ctrl+K / ⌘K] -->
-                    <button type="button" class="hud-cmd-trigger d-none-mobile nav-hide-mobile" onclick="window.openCommandPalette && window.openCommandPalette();" title="Menu Pintasan & Pencarian Cepat (Ctrl+K)">
+                    <!-- Quick Command Trigger [Ctrl+K] -->
+                    <button type="button" class="hud-cmd-trigger d-none-mobile nav-hide-mobile" onclick="window.openCommandPalette && window.openCommandPalette();" title="Pencarian Cepat (Ctrl+K)">
                         <i class="fas fa-search"></i>
                         <kbd class="font-mono d-none d-md-inline ms-1 cmd-shortcut-kbd">Ctrl+K</kbd>
+                    </button>
+
+                    <!-- Interactive Guide / Tour Trigger -->
+                    <button type="button" class="hud-btn-icon" id="btnStartGuideTour" onclick="window.startLifevuwwTour && window.startLifevuwwTour(true);" aria-label="Panduan penggunaan" title="Panduan Penggunaan">
+                        <i class="fas fa-question-circle"></i>
                     </button>
 
                     <!-- Sound Toggle -->
@@ -263,23 +261,23 @@ $activeHtmlAura = $serverAura ?: 'emerald';
             </div>
         </header>
 
-        <!-- Floating Magnetic Glass Dock -->
-        <nav class="floating-magnetic-dock" id="floatingDock">
+        <!-- Floating Navigation Dock -->
+        <nav class="floating-magnetic-dock" id="floatingDock" data-tour-target="floating-dock">
             <div class="dock-container">
-                <!-- 1. Dasbor -->
-                <a href="dashboard.php" class="dock-item <?php echo $currentPage == 'dashboard.php' ? 'active' : ''; ?>" data-tooltip="Dasbor">
+                <!-- 1. Dashboard -->
+                <a href="dashboard.php" class="dock-item <?php echo $currentPage == 'dashboard.php' ? 'active' : ''; ?>" data-tooltip="Dashboard">
                     <i class="fas fa-home"></i>
-                    <span class="dock-label">Dasbor</span>
+                    <span class="dock-label">Dashboard</span>
                 </a>
-                <!-- 2. Kebiasaan -->
-                <a href="habits.php" class="dock-item <?php echo $currentPage == 'habits.php' ? 'active' : ''; ?>" data-tooltip="Kebiasaan">
+                <!-- 2. Habit -->
+                <a href="habits.php" class="dock-item <?php echo $currentPage == 'habits.php' ? 'active' : ''; ?>" data-tooltip="Habit">
                     <i class="fas fa-check-square"></i>
-                    <span class="dock-label">Kebiasaan</span>
+                    <span class="dock-label">Habit</span>
                 </a>
-                <!-- 3. Misi -->
-                <a href="quests.php" class="dock-item <?php echo $currentPage == 'quests.php' ? 'active' : ''; ?>" data-tooltip="Misi">
+                <!-- 3. Quest -->
+                <a href="quests.php" class="dock-item <?php echo $currentPage == 'quests.php' ? 'active' : ''; ?>" data-tooltip="Quest">
                     <i class="fas fa-map-signs"></i>
-                    <span class="dock-label">Misi</span>
+                    <span class="dock-label">Quest</span>
                 </a>
                 <!-- 4. Kalender -->
                 <a href="calendar.php" class="dock-item <?php echo $currentPage == 'calendar.php' ? 'active' : ''; ?>" data-tooltip="Kalender">
@@ -294,9 +292,9 @@ $activeHtmlAura = $serverAura ?: 'emerald';
                 </button>
 
                 <!-- Desktop items remain inside the mobile drawer at small sizes. -->
-                <a href="journey.php" class="dock-item dock-desktop-only dock-mobile-secondary <?php echo $currentPage == 'journey.php' ? 'active' : ''; ?>" data-tooltip="Perjalanan">
+                <a href="journey.php" class="dock-item dock-desktop-only dock-mobile-secondary <?php echo $currentPage == 'journey.php' ? 'active' : ''; ?>" data-tooltip="Journey">
                     <i class="fas fa-route"></i>
-                    <span class="dock-label">Perjalanan</span>
+                    <span class="dock-label">Journey</span>
                 </a>
                 <a href="dungeon.php" class="dock-item dock-desktop-only dock-mobile-secondary <?php echo $currentPage == 'dungeon.php' ? 'active' : ''; ?>" data-tooltip="Dungeon">
                     <i class="fas fa-dungeon"></i>
@@ -306,13 +304,13 @@ $activeHtmlAura = $serverAura ?: 'emerald';
                     <i class="fas fa-feather-pointed"></i>
                     <span class="dock-label">Jurnal</span>
                 </a>
-                <a href="skills.php" class="dock-item dock-desktop-only dock-mobile-secondary <?php echo $currentPage == 'skills.php' ? 'active' : ''; ?>" data-tooltip="Keahlian">
+                <a href="skills.php" class="dock-item dock-desktop-only dock-mobile-secondary <?php echo $currentPage == 'skills.php' ? 'active' : ''; ?>" data-tooltip="Skills">
                     <i class="fas fa-book-open"></i>
-                    <span class="dock-label">Keahlian</span>
+                    <span class="dock-label">Skills</span>
                 </a>
-                <a href="shop.php" class="dock-item dock-desktop-only dock-mobile-secondary <?php echo $currentPage == 'shop.php' ? 'active' : ''; ?>" data-tooltip="Toko">
+                <a href="shop.php" class="dock-item dock-desktop-only dock-mobile-secondary <?php echo $currentPage == 'shop.php' ? 'active' : ''; ?>" data-tooltip="Shop">
                     <i class="fas fa-store"></i>
-                    <span class="dock-label">Toko</span>
+                    <span class="dock-label">Shop</span>
                 </a>
                 <a href="history.php" class="dock-item dock-desktop-only dock-mobile-secondary <?php echo $currentPage == 'history.php' ? 'active' : ''; ?>" data-tooltip="Riwayat">
                     <i class="fas fa-history"></i>

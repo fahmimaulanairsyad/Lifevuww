@@ -89,16 +89,16 @@ $regionProgress=get_user_attribute_progress($pdo,$uid);
 $worldRegions=game_world()['regions'];
 $selectedRegionKey=(string)($_GET['region']??array_key_first($worldRegions));
 if(!isset($worldRegions[$selectedRegionKey]))$selectedRegionKey=array_key_first($worldRegions);
-$worldStateLabels=['quiet'=>'Tenang','awakening'=>'Terbangun','flourishing'=>'Berkembang'];
-$pageTitle='Perjalanan';require_once __DIR__.'/../includes/header.php';
+$worldStateLabels=['quiet'=>'Quiet','awakening'=>'Awakening','flourishing'=>'Flourishing'];
+$pageTitle='Journey';require_once __DIR__.'/../includes/header.php';
 function journey_escape($value): string { return htmlspecialchars((string)$value,ENT_QUOTES,'UTF-8'); }
 ?>
 <div class="page-header journey-heading">
-    <div><p class="dashboard-date font-mono">RENCANA &amp; PROGRES</p><h1 class="page-title">Perjalananmu</h1><p class="page-subtitle">Ubah tujuan besar menjadi langkah yang bisa dilakukan.</p></div>
-    <a class="btn-core btn-primary" href="#new-goal"><i class="fas fa-plus me-2" aria-hidden="true"></i>Tujuan Baru</a>
+    <div><p class="dashboard-date font-mono">Goals &amp; World Map</p><h1 class="page-title">Journey</h1><p class="page-subtitle">Pecah target besar jadi milestone yang jelas, lalu pantau perkembangan 5 wilayah atributmu.</p></div>
+    <a class="btn-core btn-primary" href="#new-goal"><i class="fas fa-plus me-2" aria-hidden="true"></i>Goal Baru</a>
 </div>
 <section class="world-atlas" aria-labelledby="world-atlas-title">
-    <div class="world-atlas-heading"><div><p class="dashboard-date font-mono">PETA NAWASELA</p><h2 id="world-atlas-title">Duniamu tumbuh bersamamu</h2><p>Pilih wilayah untuk melihat hubungan antara aktivitas dan perubahan duniamu.</p></div><span class="world-atlas-key">0 aktivitas: Tenang<br>1-4: Terbangun · 5+: Berkembang</span></div>
+    <div class="world-atlas-heading"><div><p class="dashboard-date font-mono">World Map</p><h2 id="world-atlas-title">5 Wilayah Atribut</h2><p>Klik salah satu pulau untuk melihat progres atributnya.</p></div><span class="world-atlas-key">0 aktivitas: Quiet<br>1-4: Awakening · 5+: Flourishing</span></div>
     <div class="world-atlas-map">
         <img src="../assets/images/world/nawasela_sea.png" alt="" width="1920" height="1024" class="world-atlas-sea">
         <?php foreach($worldRegions as $regionKey=>$region): $regionCount=max(0,(int)($regionProgress[$region['attribute']]??0));$regionState=game_world_visual_state($regionCount); ?>
@@ -111,22 +111,22 @@ function journey_escape($value): string { return htmlspecialchars((string)$value
     <?php $selectedRegion=$worldRegions[$selectedRegionKey];$selectedCount=max(0,(int)($regionProgress[$selectedRegion['attribute']]??0));$selectedState=game_world_visual_state($selectedCount); ?>
     <div class="world-region-detail" id="world-detail">
         <div class="world-region-detail-art"><img src="../assets/images/world/<?php echo htmlspecialchars($selectedRegionKey.'_'.$selectedState); ?>.png" width="768" height="576" alt="<?php echo htmlspecialchars($selectedRegion['label'].': '.$worldStateLabels[$selectedState]); ?>"></div>
-        <div class="world-region-detail-copy"><p class="world-state-label"><?php echo htmlspecialchars($selectedRegion['attribute'].' / '.$worldStateLabels[$selectedState]); ?></p><h3><?php echo htmlspecialchars($selectedRegion['label']); ?></h3><p><?php echo htmlspecialchars($selectedRegion['purpose']); ?></p><p class="world-real-progress"><strong><?php echo $selectedCount; ?></strong> aktivitas tercatat · Tingkat <?php echo intdiv($selectedCount,5)+1; ?></p><p class="world-progress-explanation"><?php echo $selectedState==='quiet'?'Wilayah masih tenang. Satu aktivitas akan menyalakan tanda kehidupan pertamanya.':($selectedState==='awakening'?'Wilayah mulai terbangun. Capai lima aktivitas agar bangunan dan jalurnya berkembang.':'Wilayah sudah berkembang. Tingkat atribut terus bertambah setiap lima aktivitas, meskipun ilustrasi telah mencapai tahap akhirnya.'); ?> Tidak perlu menaikkan semua atribut sama cepat.</p><a href="habits.php?new_cat=<?php echo urlencode($selectedRegion['attribute']); ?>" class="btn-core btn-outline">Rawat <?php echo htmlspecialchars($selectedRegion['attribute']); ?> <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a></div>
+        <div class="world-region-detail-copy"><p class="world-state-label"><?php echo htmlspecialchars($selectedRegion['attribute'].' · '.$worldStateLabels[$selectedState]); ?></p><h3><?php echo htmlspecialchars($selectedRegion['label']); ?></h3><p><?php echo htmlspecialchars($selectedRegion['purpose']); ?></p><p class="world-real-progress"><strong><?php echo $selectedCount; ?></strong> aktivitas selesai · Lv.<?php echo intdiv($selectedCount,5)+1; ?></p><p class="world-progress-explanation"><?php echo $selectedState==='quiet'?'Belum ada aktivitas di atribut ini. Selesaikan 1 aktivitas untuk mulai menghidupkan pulaunya.':($selectedState==='awakening'?'Pulau mulai aktif. Capai 5 aktivitas untuk membuka tampilan tahap berkembang.':'Pulau sudah mencapai tahap berkembang. Level atribut tetap naik setiap 5 aktivitas.'); ?></p><a href="habits.php?new_cat=<?php echo urlencode($selectedRegion['attribute']); ?>" class="btn-core btn-outline">Rawat <?php echo htmlspecialchars($selectedRegion['attribute']); ?> <i class="fas fa-arrow-right ms-1" aria-hidden="true"></i></a></div>
     </div>
-    <details class="world-story"><summary>Cerita Lima Poros &amp; cara membaca peta</summary><p><?php echo htmlspecialchars(game_world()['intro']); ?></p><p>Peta memakai jumlah progres atribut yang sudah tersimpan, bukan persentase pemulihan yang dibuat-buat. Visual hanya memiliki tiga tahap. Physical tetap opsional; wilayah tidak terkunci dan tidak rusak ketika kamu mengambil jeda.</p></details>
+    <details class="world-story"><summary>Cara kerja World Map</summary><p><?php echo htmlspecialchars(game_world()['intro']); ?></p><p>Visual pulau berubah di 3 tahap: Quiet (0), Awakening (1-4), dan Flourishing (5+). Kamu bebas fokus ke atribut yang paling dibutuhkan sekarang.</p></details>
 </section>
 <?php if($error): ?><p role="alert" class="alert alert-danger"><?=journey_escape($error)?></p><?php endif; ?>
 <section class="journey-goal-create" id="new-goal">
     <details <?php echo !$goals ? 'open' : ''; ?>>
-        <summary><span class="journey-create-mark"><i class="fas fa-plus" aria-hidden="true"></i></span><span><strong>Buat tujuan baru</strong><small>Tentukan arah sebelum menambahkan langkah.</small></span><i class="fas fa-chevron-down journey-create-chevron" aria-hidden="true"></i></summary>
+        <summary><span class="journey-create-mark"><i class="fas fa-plus" aria-hidden="true"></i></span><span><strong>Buat Goal Baru</strong><small>Tentukan target utamanya dulu, baru pecah jadi milestone.</small></span><i class="fas fa-chevron-down journey-create-chevron" aria-hidden="true"></i></summary>
         <form method="post" class="journey-create-form"><?=csrf_field()?><input type="hidden" name="action" value="goal">
-            <label for="goal-title">Apa yang ingin kamu capai?</label><input class="form-control" id="goal-title" name="title" required maxlength="180" placeholder="Contoh: Selesaikan proyek akhir">
+            <label for="goal-title">Target yang ingin dicapai</label><input class="form-control" id="goal-title" name="title" required maxlength="180" placeholder="Contoh: Selesaikan proyek akhir">
             <label for="goal-category">Atribut utama</label><select class="form-select" id="goal-category" name="category"><?php foreach($cats as $key=>$cat): ?><option value="<?=journey_escape($key)?>"><?=journey_escape($cat['label'])?></option><?php endforeach;?></select>
-            <button class="btn-core btn-primary" type="submit">Simpan Tujuan</button>
+            <button class="btn-core btn-primary" type="submit">Simpan Goal</button>
         </form>
     </details>
 </section>
-<?php if(!$goals): ?><section class="journey-empty"><span><i class="fas fa-route" aria-hidden="true"></i></span><h2>Mulai dari satu tujuan</h2><p>Pilih sesuatu yang penting bagimu. Setelah itu, pecah menjadi langkah kecil yang realistis.</p><a class="btn-core btn-primary" href="#new-goal">Buat Tujuan Pertama</a></section><?php endif;?>
+<?php if(!$goals): ?><section class="journey-empty"><span><i class="fas fa-route" aria-hidden="true"></i></span><h2>Mulai dari satu Goal</h2><p>Pilih satu target penting, lalu pecah jadi langkah kecil yang bisa dicicil lewat Habit dan Quest.</p><a class="btn-core btn-primary" href="#new-goal">Buat Goal Pertama</a></section><?php endif;?>
 <?php foreach($goals as $goal):
 $gid=(int)$goal['goal_id'];$ms=$pdo->prepare('SELECT * FROM goal_milestones WHERE goal_id=? ORDER BY milestone_id');$ms->execute([$gid]);$steps=$ms->fetchAll();
 $done=count(array_filter($steps,fn($step)=>(int)$step['completed']===1));$pct=game_goal_progress($done,count($steps));
@@ -138,23 +138,23 @@ $linkedActivities=$links->fetchAll();?>
     <div class="journey-goal-stats"><div><strong><?=$done?>/<?=(int)count($steps)?></strong><span>langkah selesai</span></div><div><strong><?=$focusMinutes?></strong><span>menit fokus</span></div><div><strong><?=$pct?>%</strong><span>progres</span></div></div>
     <div class="journey-progress-track" role="progressbar" aria-label="Progres tujuan <?=journey_escape($goal['title'])?>" aria-valuemin="0" aria-valuemax="100" aria-valuenow="<?=$pct?>"><span style="width: <?=$pct?>%"></span></div>
     <form method="post" class="journey-deadline-form"><?=csrf_field()?><input type="hidden" name="action" value="goal_date"><input type="hidden" name="goal_id" value="<?=$gid?>"><label for="target-<?=$gid?>">Tanggal target</label><input class="form-control" id="target-<?=$gid?>" type="date" name="target_date" value="<?=journey_escape($goal['target_date']??'')?>"><button class="btn-core btn-quiet" type="submit">Simpan Tanggal</button></form>
-    <div class="journey-section-heading"><h3>Langkah tujuan</h3><span><?=count($steps)?> total</span></div>
-    <?php if($steps):?><ol class="journey-milestones"><?php foreach($steps as $step):?><li class="<?=$step['completed']?'is-complete':''?>"><form method="post"><?=csrf_field()?><input type="hidden" name="action" value="toggle"><input type="hidden" name="goal_id" value="<?=$gid?>"><input type="hidden" name="milestone_id" value="<?=(int)$step['milestone_id']?>"><input type="hidden" name="completed" value="<?=$step['completed']?'0':'1'?>"><button type="submit" class="journey-milestone-toggle" aria-label="<?=$step['completed']?'Tandai belum selesai':'Tandai selesai'?>: <?=journey_escape($step['title'])?>"><i class="fas <?=$step['completed']?'fa-check':'fa-circle'?>" aria-hidden="true"></i></button><span><?=journey_escape($step['title'])?></span></form></li><?php endforeach;?></ol><?php else:?><p class="journey-section-empty">Tambahkan langkah pertama yang paling dekat untuk dikerjakan.</p><?php endif;?>
-    <form method="post" class="journey-add-milestone"><?=csrf_field()?><input type="hidden" name="action" value="milestone"><input type="hidden" name="goal_id" value="<?=$gid?>"><label class="visually-hidden" for="milestone-<?=$gid?>">Nama langkah baru</label><input class="form-control" id="milestone-<?=$gid?>" name="title" required maxlength="180" placeholder="Tambahkan langkah berikutnya"><button class="btn-core btn-outline" type="submit"><i class="fas fa-plus me-1" aria-hidden="true"></i>Tambah Langkah</button></form>
+    <div class="journey-section-heading"><h3>Milestone</h3><span><?=count($steps)?> total</span></div>
+    <?php if($steps):?><ol class="journey-milestones"><?php foreach($steps as $step):?><li class="<?=$step['completed']?'is-complete':''?>"><form method="post"><?=csrf_field()?><input type="hidden" name="action" value="toggle"><input type="hidden" name="goal_id" value="<?=$gid?>"><input type="hidden" name="milestone_id" value="<?=(int)$step['milestone_id']?>"><input type="hidden" name="completed" value="<?=$step['completed']?'0':'1'?>"><button type="submit" class="journey-milestone-toggle" aria-label="<?=$step['completed']?'Tandai belum selesai':'Tandai selesai'?>: <?=journey_escape($step['title'])?>"><i class="fas <?=$step['completed']?'fa-check':'fa-circle'?>" aria-hidden="true"></i></button><span><?=journey_escape($step['title'])?></span></form></li><?php endforeach;?></ol><?php else:?><p class="journey-section-empty">Tambahkan milestone pertama yang paling dekat untuk dikerjakan.</p><?php endif;?>
+    <form method="post" class="journey-add-milestone"><?=csrf_field()?><input type="hidden" name="action" value="milestone"><input type="hidden" name="goal_id" value="<?=$gid?>"><label class="visually-hidden" for="milestone-<?=$gid?>">Nama milestone baru</label><input class="form-control" id="milestone-<?=$gid?>" name="title" required maxlength="180" placeholder="Tambah milestone berikutnya"><button class="btn-core btn-outline" type="submit"><i class="fas fa-plus me-1" aria-hidden="true"></i>Tambah</button></form>
     <details class="journey-linked">
-        <summary>Aktivitas pendukung <span><?=count($linkedActivities)?></span></summary>
+        <summary>Habit &amp; Quest terhubung <span><?=count($linkedActivities)?></span></summary>
         <div class="journey-linked-body">
-            <p>Menautkan aktivitas tidak memberikan reward tambahan.</p>
+            <p>Menghubungkan Habit atau Quest akan otomatis mencentang milestone saat aktivitasnya selesai.</p>
             <?php foreach ($linkedActivities as $link): ?>
                 <?php if (!$link['title']) $link['title']='Aktivitas sudah dihapus'; ?>
-                <div class="journey-linked-item"><a href="<?=$link['kind']==='habit'?'habits.php':'quests.php'?>"><i class="fas <?=$link['kind']==='habit'?'fa-check-square':'fa-scroll'?>" aria-hidden="true"></i><span><?=journey_escape($link['title'])?><small>Langkah: <?=journey_escape($link['milestone_title']??'Tidak ditentukan')?></small></span></a><?php if(empty($link['advanced_at'])): ?><form method="post"><?=csrf_field()?><input type="hidden" name="action" value="delete_link"><input type="hidden" name="goal_id" value="<?=$gid?>"><input type="hidden" name="kind" value="<?=journey_escape($link['kind'])?>"><input type="hidden" name="activity_id" value="<?=(int)$link['activity_id']?>"><button class="journey-link-remove" type="submit" aria-label="Lepaskan tautan aktivitas"><i class="fas fa-unlink" aria-hidden="true"></i></button></form><?php endif; ?></div>
+                <div class="journey-linked-item"><a href="<?=$link['kind']==='habit'?'habits.php':'quests.php'?>"><i class="fas <?=$link['kind']==='habit'?'fa-check-square':'fa-scroll'?>" aria-hidden="true"></i><span><?=journey_escape($link['title'])?><small>Milestone: <?=journey_escape($link['milestone_title']??'Tidak ditentukan')?></small></span></a><?php if(empty($link['advanced_at'])): ?><form method="post"><?=csrf_field()?><input type="hidden" name="action" value="delete_link"><input type="hidden" name="goal_id" value="<?=$gid?>"><input type="hidden" name="kind" value="<?=journey_escape($link['kind'])?>"><input type="hidden" name="activity_id" value="<?=(int)$link['activity_id']?>"><button class="journey-link-remove" type="submit" aria-label="Lepaskan tautan aktivitas"><i class="fas fa-unlink" aria-hidden="true"></i></button></form><?php endif; ?></div>
             <?php endforeach; ?>
             <?php foreach (['habit' => $habits, 'quest' => $quests] as $kind => $items): ?>
                 <?php if (!$items) continue; ?>
                 <form method="post" class="journey-link-form">
                     <?=csrf_field()?><input type="hidden" name="action" value="link"><input type="hidden" name="goal_id" value="<?=$gid?>"><input type="hidden" name="kind" value="<?=$kind?>">
-                    <label><?=$kind === 'habit' ? 'Kebiasaan' : 'Misi'?><select class="form-select" name="activity_id" required><?php foreach ($items as $item): ?><option value="<?=(int)$item[$kind.'_id']?>"><?=journey_escape($item[$kind.'_name'])?></option><?php endforeach; ?></select></label>
-                    <?php if ($steps): ?><label>Langkah tujuan<select class="form-select" name="milestone_id" required><?php foreach ($steps as $step): if ((int)$step['completed'] === 1) continue; ?><option value="<?=(int)$step['milestone_id']?>"><?=journey_escape($step['title'])?></option><?php endforeach; ?></select></label><?php else: ?><span class="text-muted small">Tambahkan langkah tujuan sebelum menautkan aktivitas.</span><?php endif; ?>
+                    <label><?=$kind === 'habit' ? 'Habit' : 'Quest'?><select class="form-select" name="activity_id" required><?php foreach ($items as $item): ?><option value="<?=(int)$item[$kind.'_id']?>"><?=journey_escape($item[$kind.'_name'])?></option><?php endforeach; ?></select></label>
+                    <?php if ($steps): ?><label>Milestone<select class="form-select" name="milestone_id" required><?php foreach ($steps as $step): if ((int)$step['completed'] === 1) continue; ?><option value="<?=(int)$step['milestone_id']?>"><?=journey_escape($step['title'])?></option><?php endforeach; ?></select></label><?php else: ?><span class="text-muted small">Tambahkan milestone dulu sebelum menghubungkan aktivitas.</span><?php endif; ?>
                     <button class="btn-core btn-quiet" type="submit" <?php echo !$steps ? 'disabled' : ''; ?>>Hubungkan</button>
                 </form>
             <?php endforeach; ?>
@@ -164,15 +164,15 @@ $linkedActivities=$links->fetchAll();?>
 <?php endforeach;?>
 <section class="journey-secondary">
     <details class="journey-secondary-panel">
-        <summary><span><i class="fas fa-calendar-minus me-2" aria-hidden="true"></i>Jeda terencana</span><small><?=count($breaks)?> aktif</small></summary>
+        <summary><span><i class="fas fa-calendar-minus me-2" aria-hidden="true"></i>Planned Break</span><small><?=count($breaks)?> aktif</small></summary>
         <div class="journey-secondary-body">
-            <p>Jeda melindungi kebiasaan yang jatuh tempo dan memperpanjang tenggat misi sesuai hari yang beririsan. Catat sebelum jeda dimulai.</p>
+            <p>Jadwalkan hari libur agar Habit tidak kena penalti HP dan deadline Quest otomatis mundur selama jeda.</p>
             <?php foreach ($breaks as $break): ?>
                 <div class="journey-break-row"><span><?=journey_escape($break['start_date'])?> <i class="fas fa-arrow-right" aria-hidden="true"></i> <?=journey_escape($break['end_date'])?></span>
                     <?php if ($break['start_date'] > date('Y-m-d')): ?><form method="post"><?=csrf_field()?><input type="hidden" name="action" value="cancel_break"><input type="hidden" name="break_id" value="<?=(int)$break['break_id']?>"><button class="btn-core btn-quiet" type="submit">Batalkan</button></form><?php endif; ?>
                 </div>
             <?php endforeach; ?>
-            <form method="post" class="journey-break-form"><?=csrf_field()?><input type="hidden" name="action" value="break"><label>Mulai<input class="form-control" type="date" name="start_date" min="<?=date('Y-m-d',strtotime('+1 day'))?>" required></label><label>Selesai<input class="form-control" type="date" name="end_date" required></label><button class="btn-core btn-outline" type="submit">Rencanakan Jeda</button></form>
+            <form method="post" class="journey-break-form"><?=csrf_field()?><input type="hidden" name="action" value="break"><label>Mulai<input class="form-control" type="date" name="start_date" min="<?=date('Y-m-d',strtotime('+1 day'))?>" required></label><label>Selesai<input class="form-control" type="date" name="end_date" required></label><button class="btn-core btn-outline" type="submit">Simpan Jeda</button></form>
         </div>
     </details>
 <?php
@@ -185,7 +185,7 @@ $mood = $moods->fetch();
 $hasMood = (int) ($mood['entries'] ?? 0) > 0;
 ?>
 <details class="journey-secondary-panel journey-review">
-    <summary><span><i class="fas fa-chart-line me-2" aria-hidden="true"></i>Evaluasi tujuh hari</span><small><?=count(array_unique($reviewDays))?>/7 hari aktif</small></summary>
+    <summary><span><i class="fas fa-chart-line me-2" aria-hidden="true"></i>Ringkasan 7 Hari</span><small><?=count(array_unique($reviewDays))?>/7 hari aktif</small></summary>
     <div class="journey-secondary-body">
         <div class="journey-review-stats">
             <div><strong><?=count($reviewDays)?></strong><span>aktivitas selesai</span></div>
@@ -193,13 +193,13 @@ $hasMood = (int) ($mood['entries'] ?? 0) > 0;
             <div><strong><?=$hasMood ? number_format((float)$mood['mood'], 1) . '/5' : '-'?></strong><span>rata-rata mood</span></div>
             <div><strong><?=$hasMood ? number_format((float)$mood['energy'], 1) . '/5' : '-'?></strong><span>rata-rata energi</span></div>
         </div>
-        <p>Ringkasan catatan, bukan diagnosis atau bukti sebab-akibat. Apa yang terasa mudah? Target mana yang perlu diringankan?</p>
-        <a href="journal.php" class="journey-linked-item"><i class="fas fa-feather-pointed" aria-hidden="true"></i>Tulis Refleksi</a>
+        <p>Lihat pola seminggu terakhir: rutinitas mana yang berjalan mulus dan mana yang perlu disesuaikan.</p>
+        <a href="journal.php" class="journey-linked-item"><i class="fas fa-feather-pointed" aria-hidden="true"></i>Tulis catatan di Jurnal</a>
     </div>
 </details>
 <details class="journey-secondary-panel">
-    <summary><span><i class="fas fa-compass me-2" aria-hidden="true"></i>Panduan atribut</span><small>5 atribut</small></summary>
-    <div class="journey-attribute-guide"><div><strong>Intelligence</strong><span>Belajar dan pemecahan masalah</span></div><div><strong>Physical</strong><span>Gerak dan kebugaran</span></div><div><strong>Health</strong><span>Tidur, nutrisi, dan pemulihan</span></div><div><strong>Wealth</strong><span>Keuangan dan pekerjaan</span></div><div><strong>Social</strong><span>Hubungan dan komunitas</span></div></div>
+    <summary><span><i class="fas fa-compass me-2" aria-hidden="true"></i>Ringkasan 5 Atribut</span><small>5 atribut</small></summary>
+    <div class="journey-attribute-guide"><div><strong>Intelligence</strong><span>Belajar dan pemecahan masalah</span></div><div><strong>Physical</strong><span>Olahraga dan gerak tubuh</span></div><div><strong>Health</strong><span>Tidur, nutrisi, dan pemulihan</span></div><div><strong>Wealth</strong><span>Keuangan dan pekerjaan</span></div><div><strong>Social</strong><span>Relasi dan komunitas</span></div></div>
 </details>
 </section>
 <?php require_once __DIR__.'/../includes/footer.php';?>

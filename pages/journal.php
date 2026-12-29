@@ -53,7 +53,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                 $newRank = calculateRank($newLvl);
                 $pdo->prepare("UPDATE users SET exp = ?, gold = ?, level = ?, `rank` = ? WHERE user_id = ?")
                     ->execute([$newExp, $newGold, $newLvl, $newRank, $userId]);
-                $_SESSION['journal_toast'] = 'Wisdom Bonus: +10 EXP & +5 Gold untuk refleksi pertama hari ini!';
+                $_SESSION['journal_toast'] = 'Bonus harian: +10 EXP dan +5 Gold untuk catatan pertama hari ini.';
             } else {
                 $_SESSION['journal_toast'] = 'Catatan tersimpan.';
             }
@@ -173,10 +173,10 @@ unset($_SESSION['journal_toast']);
 
 <div class="page-header d-flex justify-content-between align-items-end flex-wrap gap-2">
     <div>
-        <h1 class="page-title"><i class="fas fa-book text-accent me-1"></i> Jurnal Taktis</h1>
-        <p class="page-subtitle">Refleksi harian mood & energi — entri pertama tiap hari memberi Wisdom Bonus +10 EXP & +5 Gold.</p>
+        <h1 class="page-title">Jurnal</h1>
+        <p class="page-subtitle">Catat refleksi, mood, dan energi harian. Entri pertama tiap hari memberi +10 EXP dan +5 Gold.</p>
     </div>
-    <a href="dungeon.php" class="btn-core btn-outline font-mono" style="font-size: 0.76rem;"><i class="fas fa-dungeon text-danger me-1"></i> Boss Mingguan</a>
+    <a href="dungeon.php" class="btn-core btn-outline font-mono" style="font-size: 0.76rem;">Dungeon Boss</a>
 </div>
 
 <?php if ($journalToast !== ''): ?>
@@ -192,7 +192,7 @@ unset($_SESSION['journal_toast']);
         <div class="d-flex flex-wrap gap-2 font-mono" style="font-size: 0.72rem;">
             <span class="badge-status accent">Mood rata-rata: <?php echo $avgMood ?? '-'; ?>/5</span>
             <span class="badge-status warning">Energi rata-rata: <?php echo $avgEnergy ?? '-'; ?>/5</span>
-            <span class="badge-status">Korelasi mood↔produksi: <?php echo $correlation !== null ? number_format($correlation, 2) : '-'; ?></span>
+            <span class="badge-status">Korelasi mood & aktivitas: <?php echo $correlation !== null ? number_format($correlation, 2) : '-'; ?></span>
         </div>
     </div>
     <div class="d-flex gap-1 flex-wrap" style="padding: 0.25rem 0;">
@@ -210,7 +210,7 @@ unset($_SESSION['journal_toast']);
             </div>
         <?php endforeach; ?>
     </div>
-    <div class="text-muted mt-2" style="font-size: 0.7rem;">Bar atas = Mood (hijau baik, merah rendah), bar bawah = Energi (kuning). Angka = jumlah Habit+Misi selesai hari itu.</div>
+    <div class="text-muted mt-2" style="font-size: 0.7rem;">Bar atas = Mood (hijau baik, merah rendah), bar bawah = Energi (kuning). Angka = jumlah Habit + Quest selesai hari itu.</div>
 </div>
 
 <!-- Form tulis / edit -->
@@ -291,7 +291,7 @@ unset($_SESSION['journal_toast']);
     <?php if (empty($entries)): ?>
         <div class="text-center py-4 text-muted">
             <i class="fas fa-book-open fa-2x mb-3" style="opacity: 0.3;"></i>
-            <p class="mb-0">Belum ada catatan<?php echo ($keyword !== '' || $tagFilter !== '') ? ' yang cocok dengan filter' : ''; ?>. Mulai refleksi pertamamu!</p>
+            <p class="mb-0">Belum ada catatan<?php echo ($keyword !== '' || $tagFilter !== '') ? ' yang cocok dengan filter' : ''; ?>.</p>
         </div>
     <?php else: ?>
         <div class="data-list">
@@ -299,7 +299,7 @@ unset($_SESSION['journal_toast']);
                 <div class="data-row" style="padding: 0.8rem 0;">
                     <div class="data-main" style="align-items: flex-start;">
                         <div style="width: 34px; height: 34px; border-radius: var(--radius); background: var(--bg-surface-hover); border: 1px solid var(--border-hairline); display: flex; align-items: center; justify-content: center; font-size: 0.85rem; flex-shrink: 0;">
-                            <?php echo (int) $en['mood_score'] >= 4 ? '😄' : ((int) $en['mood_score'] == 3 ? '🙂' : '😞'); ?>
+                            <?php echo (int) $en['mood_score'] >= 4 ? '<i class="fas fa-smile text-accent"></i>' : ((int) $en['mood_score'] == 3 ? '<i class="fas fa-meh text-warning"></i>' : '<i class="fas fa-frown text-danger"></i>'); ?>
                         </div>
                         <div style="flex: 1; min-width: 0;">
                             <div class="data-title d-flex align-items-center flex-wrap gap-2">
